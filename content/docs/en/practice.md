@@ -1,8 +1,8 @@
 ---
-title: "In practice: one statistics table, three places"
-desc: "A real project's code statistics: the counting script emits a spec, and the terminal, the release notes and the table each take what they need."
-group: guide
-order: 2
+title: "One table, into the terminal and the release notes"
+desc: "Real code statistics from a Go project: the counting script emits a spec, and the terminal, the release notes and the table each take what they need — with the same numbers everywhere."
+group: practice
+order: 3
 ---
 
 

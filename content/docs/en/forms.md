@@ -1,122 +1,114 @@
 ---
-title: "The catalog of forms"
-desc: "Twelve character charts: what each one draws, what it looks like, when not to use it, and what it is called in the spec."
-group: reference
+title: "What your numbers can look like"
+desc: "Twelve character charts, picked by what your data is: a ranking, a composition, a trend, a spread, a plan, a target — each with a smallest example and when not to use it."
+group: textchart
 order: 1
 ---
 
+<!--
+读者画像：初级=手里有一组数，想知道能画成什么样；高级=要给 agent 选形式。
+价值：按"手里是什么数据"选，不用背 12 个 API。
+目标：读者下次拿到数据能立刻挑出一种形式。
+-->
 
+You have a set of numbers. Before you go looking for a charting library, **ask what the numbers are**: a few amounts to rank? One whole made of parts? A series over time?
 
-Twelve of them. Every block below is the backend's own output, not a hand-placed sample — the site build re-runs the character backend, so the chart on the page is what it draws today.
-
-Each form is one shape in the spec: `{"type": "<form>", …}`.
+Twelve forms, grouped by the shape of the data. Every block below is the character backend's own output, not a hand-placed sample — the site build re-runs the backend, so the chart on the page is what it draws today.
 
 <div class="gallery">
-  <a class="gallery-cell" href="#1-bar--ranking-shares">
+  <a class="gallery-cell" href="#a-few-numbers-ranked">
     <p class="fig-label">Bar <span class="k">bar</span></p>
     {{chart:gonet-code-stats::mini}}
   </a>
-  <a class="gallery-cell" href="#2-stacked-bar--composition">
+  <a class="gallery-cell" href="#one-whole-made-of-parts">
     <p class="fig-label">Stacked bar <span class="k">stacked</span></p>
     {{chart:gonet-share::mini}}
   </a>
-  <a class="gallery-cell" href="#3-sparkline--the-most-valuable-one-in-a-table">
+  <a class="gallery-cell" href="#a-series-over-time">
     <p class="fig-label">Sparkline <span class="k">sparkline</span></p>
     {{chart:build-times::mini}}
   </a>
-  <a class="gallery-cell" href="#4-dot-plot--the-distribution-of-discrete-data">
+  <a class="gallery-cell" href="#how-two-measures-relate">
     <p class="fig-label">Dot plot <span class="k">dot</span></p>
     {{chart:scatter::mini}}
   </a>
-  <a class="gallery-cell" href="#5-heatmap--a-two-dimensional-spread">
+  <a class="gallery-cell" href="#a-two-dimensional-spread">
     <p class="fig-label">Heatmap <span class="k">heatmap</span></p>
     {{chart:commit-hours::mini}}
   </a>
-  <a class="gallery-cell" href="#6-pictogram--counting">
+  <a class="gallery-cell" href="#a-count">
     <p class="fig-label">Pictogram <span class="k">pictogram</span></p>
     {{chart:release-cadence::mini}}
   </a>
-  <a class="gallery-cell" href="#7-state-matrix--feature-against-platform">
+  <a class="gallery-cell" href="#who-supports-what">
     <p class="fig-label">State matrix <span class="k">matrix</span></p>
     {{chart:platform-matrix::mini}}
   </a>
-  <a class="gallery-cell" href="#8-text-gantt--a-schedule">
+  <a class="gallery-cell" href="#a-plan">
     <p class="fig-label">Text gantt <span class="k">gantt</span></p>
     {{chart:roadmap::mini}}
   </a>
-  <a class="gallery-cell" href="#9-bullet-graph--a-value-against-a-target">
+  <a class="gallery-cell" href="#a-value-and-a-target">
     <p class="fig-label">Bullet graph <span class="k">bullet</span></p>
     {{chart:gonet-ratio::mini}}
   </a>
-  <a class="gallery-cell" href="#10-diverging-bar--change-with-a-sign">
+  <a class="gallery-cell" href="#change-with-a-sign">
     <p class="fig-label">Diverging bar <span class="k">diverging</span></p>
     {{chart:latency-sla::mini}}
   </a>
-  <a class="gallery-cell" href="#11-funnel--step-by-step-loss">
+  <a class="gallery-cell" href="#a-series-of-stages">
     <p class="fig-label">Funnel <span class="k">funnel</span></p>
     {{chart:funnel::mini}}
   </a>
-  <a class="gallery-cell" href="#12-box-plot--a-distribution">
+  <a class="gallery-cell" href="#the-spread-of-one-measure">
     <p class="fig-label">Box plot <span class="k">boxplot</span></p>
     {{chart:response-times::mini}}
   </a>
 </div>
-## The names
 
-| form | `type` in the spec | draw has one |
-|---|---|---|
-| [Bar](#1-bar--ranking-shares) | `bar` | yes (`bar`) |
-| [Stacked bar](#2-stacked-bar--composition) | `stacked` | yes (`pie` — but a pie is not a bar) |
-| [Sparkline](#3-sparkline--the-most-valuable-one-in-a-table) | `sparkline` | yes (`line`) |
-| [Dot plot](#4-dot-plot--the-distribution-of-discrete-data) | `dot` | yes (`scatter`) |
-| [Heatmap](#5-heatmap--a-two-dimensional-spread) | `heatmap` | no |
-| [Pictogram](#6-pictogram--counting) | `pictogram` | no |
-| [State matrix](#7-state-matrix--feature-against-platform) | `matrix` | no |
-| [Text gantt](#8-text-gantt--a-schedule) | `gantt` | no |
-| [Bullet graph](#9-bullet-graph--a-value-against-a-target) | `bullet` | no |
-| [Diverging bar](#10-diverging-bar--change-with-a-sign) | `diverging` | no |
-| [Funnel](#11-funnel--step-by-step-loss) | `funnel` | no |
-| [Box plot](#12-box-plot--a-distribution) | `boxplot` | no |
-
-The full field list is in [`spec/README.md`](https://github.com/textchart/textchart.github.io/blob/main/spec/README.md); runnable examples are in [`demos/`](https://github.com/textchart/textchart.github.io/tree/main/demos).
+> The full field list is in [`spec/README.md`](https://github.com/textchart/textchart.github.io/blob/main/spec/README.md); runnable examples are in [`demos/`](https://github.com/textchart/textchart.github.io/tree/main/demos).
 
 ---
 
-## 1. Bar — ranking, shares <span class="chip-type">bar</span>
+## A few numbers, ranked
 
 {{fig:gonet-code-stats}}
 
 Data: {{datalink:gonet-code-stats}}
 
-**Draws**: how big one quantity is against another.
+**Use it for**: ranking, shares, who is bigger than whom.
 
 **Rules**: a bar carries no scale, so **the value follows it**; a share too small to see still gets a cell (or the reader reads it as zero); a percentage only means something when there is more than one row.
 
 **Do not use when**: you need a scale, interaction, or more than a dozen rows.
 
+**Take away**: the number on the right of the bar is not decoration — it is the only exact information in the chart.
+
 ---
 
-## 2. Stacked bar — composition <span class="chip-type">stacked</span>
+## One whole made of parts
 
 {{fig:gonet-share}}
 
 Data: {{datalink:gonet-share}}
 
-**Draws**: what one whole is made of, in one bar.
+**Use it for**: composition — "what are all these things in proportion".
 
 **Rules**: one glyph per segment, and **the legend must name every segment** — the segments sit in order, and nobody knows which is which without it. The legend carries both the share and the absolute value.
 
 **Do not use when**: there are more than five or six categories (the legend gets longer than the chart), or the reader wants to compare two segments in the middle.
 
+**Take away**: where a stacked bar beats a pie — it is one line, so it fits in a table and stays aligned in a terminal.
+
 ---
 
-## 3. Sparkline — the most valuable one in a table <span class="chip-type">sparkline</span>
+## A series over time
 
 {{fig:build-times}}
 
 Data: {{datalink:build-times}}
 
-**Draws**: a trend. `▁▂▃▄▅▆▇█` is eight levels of height, one glyph per point.
+**Use it for**: trends. `▁▂▃▄▅▆▇█` is eight levels of height, one glyph per point.
 
 **Why it is worth a row of its own**: a trend would otherwise take a whole chart; a sparkline turns it into **one column of a table** — one row per object, one column per trend, so a reader compares eight lines side by side instead of flipping between eight charts.
 
@@ -124,29 +116,33 @@ Data: {{datalink:build-times}}
 
 **Do not use when**: fewer than four points (the shape is noise), or the points are not a continuous process (do not connect discrete data).
 
+**Take away**: one column of sparklines is worth a stack of line charts.
+
 ---
 
-## 4. Dot plot — the distribution of discrete data <span class="chip-type">dot</span>
+## How two measures relate
 
 {{fig:scatter}}
 
 Data: {{datalink:scatter}}
 
-**Draws**: how two quantities relate, as points.
+**Use it for**: scatter — whether two quantities have anything to do with each other.
 
 **Rules**: **discrete data is not connected**. Drawing a line between points says something the data does not say (a slope is information). And once the lines are gone, the few verticals still look like data — so keep the axis line thin.
 
 **Do not use when**: the data is continuous (then it wants a line).
 
+**Take away**: a line is a claim. With no claim to make, draw points.
+
 ---
 
-## 5. Heatmap — a two-dimensional spread <span class="chip-type">heatmap</span>
+## A two-dimensional spread
 
 {{fig:commit-hours}}
 
 Data: {{datalink:commit-hours}}
 
-**Draws**: time against time, or object against dimension. The value in a cell is a **level** (0 to `levels`), not a raw count.
+**Use it for**: time against time, or object against dimension. The value in a cell is a **level** (0 to `levels`), not a raw count.
 
 **Rules**:
 
@@ -158,107 +154,123 @@ Data: {{datalink:commit-hours}}
 
 **Do not use when**: you really need 24 cells or more (use SVG), or the reader wants exact values (a heatmap cannot give them).
 
+**Take away**: a heatmap is for seeing the shape. If the reader wants numbers, give them a table.
+
 ---
 
-## 6. Pictogram — counting <span class="chip-type">pictogram</span>
+## A count
 
 {{fig:release-cadence}}
 
 Data: {{datalink:release-cadence}}
 
-**Draws**: a quantity, one glyph per fixed amount.
+**Use it for**: quantities. One glyph per fixed amount.
 
 **Rules**: **the legend is mandatory**, otherwise the reader cannot tell what a glyph is worth; pick the amount so the longest row stays within ten to twelve glyphs.
 
 **Do not use when**: the values are wildly different (a few of them blow the row up), or the reader wants a proportion rather than a count.
 
+**Take away**: a pictogram gives a feeling of "roughly this many". The exact number goes elsewhere.
+
 ---
 
-## 7. State matrix — feature against platform <span class="chip-type">matrix</span>
+## Who supports what
 
 {{fig:platform-matrix}}
 
 Data: {{datalink:platform-matrix}}
 
-**Draws**: support matrices, compatibility tables — things that should be tables in the first place.
+**Use it for**: support matrices, compatibility tables — things that should be tables in the first place.
 
 **Rules**: the symbols come with a legend, and **colour is never the only encoding** — a colour-blind reader cannot tell 🟩 from 🟥.
 
 **Do not use when**: hardly ever — but remind yourself: **this should be a table, not a chart.**
 
+**Take away**: a matrix is a table in disguise. Do not colour it.
+
 ---
 
-## 8. Text gantt — a schedule <span class="chip-type">gantt</span>
+## A plan
 
 {{fig:roadmap}}
 
 Data: {{datalink:roadmap}}
 
-**Draws**: where tasks sit in time.
+**Use it for**: where tasks sit in time.
 
 **Rules**: the scale header and the bars share one cell width, or the ticks drift off; **an entry without a fixed date is not drawn** — drawing an undecided date as a decided one is making things up. Mark such an entry `"tentative": true` in the spec, and the backend skips it and says how many it skipped.
 
 **Do not use when**: there are more than ten entries, or the scale is harder to read than the bars.
 
+**Take away**: on a gantt, leaving one row out is safer than drawing one that lies.
+
 ---
 
-## 9. Bullet graph — a value against a target <span class="chip-type">bullet</span>
+## A value and a target
 
 {{fig:gonet-ratio}}
 
 Data: {{datalink:gonet-ratio}}
 
-**Draws**: how a value stands against a target. Less noise than a progress bar plus a goal line.
+**Use it for**: how a value stands against a target. Less noise than a progress bar plus a goal line.
 
 **Rules**: the target is a **marker** (`▏`), not a second bar; the target, the value and the maximum all get numbers.
 
 **Do not use when**: there is no target (then it is just a bar).
 
+**Take away**: the target is one vertical mark, not another bar.
+
 ---
 
-## 10. Diverging bar — change with a sign <span class="chip-type">diverging</span>
+## Change with a sign
 
 {{fig:latency-sla}}
 
 Data: {{datalink:latency-sla}}
 
-**Draws**: a change against a baseline, up or down.
+**Use it for**: a change against a baseline, up or down.
 
 **Rules**: the zero line sits in the middle, and **both bars grow away from it** — a negative bar ends at the line; one pinned to the left edge reads as a smaller change than it is. The two directions are drawn differently, not only coloured differently.
 
 **Do not use when**: every value has the same sign (the diverging shape buys you nothing — use a bar).
 
+**Take away**: the value of a diverging bar is on the negative side. A negative bar that does not touch the zero line was drawn for nothing.
+
 ---
 
-## 11. Funnel — step by step loss <span class="chip-type">funnel</span>
+## A series of stages
 
 {{fig:funnel}}
 
 Data: {{datalink:funnel}}
 
-**Draws**: how much is left at each step.
+**Use it for**: how much is left at each step.
 
 **Rules**: the percentage is **against the first step**, not against the previous one — readers assume the latter, so either say which it is or give absolute values only.
 
 **Do not use when**: the steps are not strict subsets of each other (parallel sources, for instance).
 
+**Take away**: say what the percentage is a percentage *of*, or the reader will invent a denominator.
+
 ---
 
-## 12. Box plot — a distribution <span class="chip-type">boxplot</span>
+## The spread of one measure
 
 {{fig:response-times}}
 
 Data: {{datalink:response-times}}
 
-**Draws**: median, quartiles, extremes.
+**Use it for**: median, quartiles, extremes.
 
 **Rules**: min / q1 / med / q3 / max all get numbers — the box itself is only a shape.
 
 **Do not use when**: the sample is too small to have meaningful quartiles.
 
+**Take away**: a box plot is five numbers pressed into a shape. Give the five numbers.
+
 ---
 
-## Two habits that hold up
+## The last step in picking a form
 
 1. **Exact values plus a sense of proportion: put a bar in the table** (a table should carry exact values anyway). To get the glyphs for one cell:
 

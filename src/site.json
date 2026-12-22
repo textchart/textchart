@@ -8,14 +8,19 @@
   "repo": "https://github.com/textchart/textchart.github.io",
   "groups": [
     {
-      "id": "guide",
-      "en": "Guide",
-      "zh": "指南"
+      "id": "textchart",
+      "en": "textchart",
+      "zh": "textchart 本体"
     },
     {
-      "id": "reference",
-      "en": "Reference",
-      "zh": "参考"
+      "id": "practice",
+      "en": "In practice",
+      "zh": "实战"
+    },
+    {
+      "id": "limits",
+      "en": "Where it ends",
+      "zh": "它的边界"
     }
   ],
   "nav": {

@@ -8,12 +8,19 @@ The site: https://textchart.github.io
 
 ## Pages
 
-- https://textchart.github.io/ — one dataset, four backends, side by side
-- https://textchart.github.io/docs/survive-data/ — how data survives in text, and how to pick a way out
-- https://textchart.github.io/docs/catalog/ — the twelve character charts: what each draws, and when not to use it
+- https://textchart.github.io/ — what your numbers can look like without a renderer
+- https://textchart.github.io/docs/forms/ — the twelve character charts, picked by the shape of your data
+- https://textchart.github.io/docs/rules/ — the traps that have actually bitten us, and the fix for each
 - https://textchart.github.io/docs/practice/ — one statistics table through three places
-- https://textchart.github.io/docs/pitfalls/ — the traps that have actually bitten us
+- https://textchart.github.io/docs/limits/ — where characters stop working, and what to use instead (draw)
 - Chinese: https://textchart.github.io/zh/ and https://textchart.github.io/zh/docs/
+
+## The skill (for agents)
+
+The offline-readable version of the rules above — what to pick, when, and how:
+
+- https://github.com/edwinjhlee/ai/blob/main/skills/textchart/SKILL.md
+
 
 ## The spec
 

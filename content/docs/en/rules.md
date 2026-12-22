@@ -1,13 +1,15 @@
 ---
-title: "The traps that bite"
-desc: "Twelve traps that have actually bitten us — width, colour, connecting lines, counting rules, dates — and why each one became a rule."
-group: reference
+title: "Draw it so nobody reads it wrong"
+desc: "Twelve traps that have actually bitten us — width, colour, connecting lines, counting rules, dates — each with the fix, so you do not walk into it twice."
+group: textchart
 order: 2
 ---
 
 
 
-Every one of these has bitten us. They are here not to look thorough, but so that next time we do not step on them again.
+A character chart is one column wide and one line tall. No scale, no colour, no second chance — **get one detail wrong and the reader draws a wrong conclusion.**
+
+All twelve of these have bitten us. They are here not to look thorough, but so that next time we do not step on them again. Each one comes with the fix.
 
 ## 1. Emoji are not the same width in a monospace font
 
@@ -98,3 +100,11 @@ If a table already carries a bar, do not put a chart of the same thing on the sa
 We hand-wrote an ASCII line chart once. It was uglier than asciichart and its numbers were off. **Do not hand-roll a line chart.**
 
 Use asciichart ([npm](https://www.npmjs.com/package/asciichart)) or asciigraph ([Go](https://github.com/guptarohit/asciigraph)). The character backend sticks to the shapes that have no library, or that a library cannot draw.
+
+---
+
+## The one line to remember
+
+Every fault of a character chart comes from the same thing: **it is lossy**. So the only question is: **can the reader get the number they need out of this chart?**
+
+If not, add a number. If you cannot add one, use SVG instead.

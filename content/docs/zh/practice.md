@@ -1,8 +1,8 @@
 ---
-title: "实战：一张发版统计表走完三个地方"
-desc: "一个真实项目的代码统计：取数脚本吐出一份 spec，终端、release notes、表格三处各取所需。"
-group: guide
-order: 2
+title: "一张表，进终端也进 release notes"
+desc: "同一个 Go 项目的真实代码统计：取数脚本吐出一份 spec，终端、release notes、表格三处各取所需，数字永远一致。"
+group: practice
+order: 3
 ---
 
 
