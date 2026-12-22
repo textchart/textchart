@@ -50,6 +50,9 @@ for (const file of specs) {
   // the same chart drawn with emoji
   const emoji = execFileSync(bin, ['render', join(DEMOS, file), '--mode', 'emoji'], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.emoji.txt`), emoji.trimEnd() + '\n');
+  // the bar alone, for a table cell that has its own columns
+  const cell = execFileSync(bin, ['render', join(DEMOS, file), '--mode', 'emoji', '--cell'], { encoding: 'utf8' });
+  writeFileSync(join(OUT, `${name}.cell.txt`), cell.trimEnd() + '\n');
   count += 1;
 }
 

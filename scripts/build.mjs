@@ -192,7 +192,7 @@ function expand(content) {
   // {{chart:<backend>:<name>}}    the same, bare — for grids
   // {{fig:<name>::<caption>}}     a caption of your own
   return content.replace(
-    /\{\{(fig|chart)(?::(demo|emoji|asciichart|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
+    /\{\{(fig|chart)(?::(demo|emoji|cell|asciichart|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
     (_, kind, backend, name, caption) => {
       if (!name) return '';
       backend = backend || 'demo';
@@ -223,9 +223,13 @@ function expand(content) {
         return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(JSON.stringify(spec, null, 2))}</code></pre></div>`);
       }
 
-      const out = backend === 'asciichart'
+      let out = backend === 'asciichart'
         ? asciichartOutput(name)
-        : demoOutput(name, backend === 'emoji' ? 'emoji' : mini ? 'mini' : '');
+        : demoOutput(name, backend === 'emoji' ? 'emoji' : backend === 'cell' ? 'cell' : mini ? 'mini' : '');
+      // a table cell holds one row of the bar — pick it by index
+      if (backend === 'cell' && /^[0-9]+$/.test(caption || '')) {
+        out = (out || '').split('\n')[Number(caption)] || '';
+      }
       if (out === null) return `<!-- missing ${backend}: ${name} -->`;
       return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(out)}</code></pre></div>`);
     },

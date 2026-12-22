@@ -30,6 +30,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 1. Bar
 
+
+{{fig:emoji:repo-langs}}
 {{fig:emoji:gonet-code-stats}}
 
 **The cost**: a glyph is twice as wide as a character, so the emoji bar is half as many glyphs — the same visual width.
@@ -38,6 +40,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 2. Stacked bar
 
+
+{{fig:emoji:release-notes}}
 {{fig:emoji:gonet-share}}
 
 **The cost**: one colour per segment, and the legend has to say which is which — colour is the only encoding here.
@@ -46,6 +50,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 3. Sparkline
 
+
+{{fig:emoji:test-duration}}
 {{fig:build-times}}
 
 **The emoji version is the character version**: a trend is carried by **height** (`▁▂▃▄▅▆▇█`), and emoji has no height. This one cannot be done in emoji.
@@ -54,6 +60,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 4. Dot plot
 
+
+{{fig:emoji:review-scatter}}
 {{fig:scatter}}
 
 **The emoji version is the character version**: dots have to be small and dense; an emoji is two cells wide and the plot becomes a wall.
@@ -62,6 +70,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 5. Heatmap
 
+
+{{fig:emoji:ci-duration}}
 {{fig:emoji:commit-hours}}
 
 **The cost**: emoji has no ramp of one hue, only ⬜🟦🟩🟨🟧 — a **rainbow scale**. That is the inherent price of the emoji version; the character version uses ░▒▓█, which is one hue.
@@ -70,6 +80,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 6. Pictogram
 
+
+{{fig:emoji:weekly-commits}}
 {{fig:emoji:release-cadence}}
 
 **The cost**: one glyph is two cells, so pick the amount so the longest row stays within five or six glyphs.
@@ -78,6 +90,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 7. State matrix
 
+
+{{fig:emoji:support-matrix}}
 {{fig:emoji:platform-matrix}}
 
 **The cost**: the emoji state symbols (✅⚠️❌) are all two cells — so the columns need **no alignment at all**: every cell is two cells wide, and the column lines itself up.
@@ -86,6 +100,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 8. Text gantt
 
+
+{{fig:emoji:release-plan}}
 {{fig:emoji:roadmap}}
 
 **The cost**: one emoji per time slot (two cells), so the scale label only gets two cells — "W1" fits exactly, a Chinese word fits one character.
@@ -94,12 +110,16 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 9. Bullet graph
 
+
+{{fig:emoji:coverage-budget}}
 {{fig:emoji:gonet-ratio}}
 
 **The cost**: the target marker inside an emoji bar is a `▏`, one cell wide, sitting among two-cell emoji — so it is half a cell narrower than its neighbours. Fine in a table cell, half a cell off in a code block.
 
 ### 10. Diverging bar
 
+
+{{fig:emoji:pr-diff}}
 {{fig:emoji:latency-sla}}
 
 **The cost**: the sign is carried by **colour** (🟦 / 🟥) *and* **direction** (left or right of the zero line) — two encodings, because colour must never be the only one.
@@ -108,17 +128,33 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 ### 11. Funnel
 
+
+{{fig:emoji:release-stages}}
 {{fig:emoji:funnel}}
 
 **The cost**: same as a bar — two cells wide, so the bar is half as many glyphs.
 
 ### 12. Box plot
 
+
+{{fig:emoji:bench-latency}}
 {{fig:response-times}}
 
 **The emoji version is the character version**: a box plot is carried by **box-drawing characters** (`├─┤▮`), and emoji has no thin lines — you could only fake it with squares, and it would stop looking like a box plot at all.
 
 **This is the one emoji should give up on**: use characters.
+
+## A bar inside a table: where emoji shines
+
+| language | lines | share | |
+|---|---|---|---|
+| Go | 18,420 | 55.7% | {{cell:repo-langs::0}} |
+| TypeScript | 9,310 | 28.2% | {{cell:repo-langs::1}} |
+| Shell | 2,740 | 8.3% | {{cell:repo-langs::2}} |
+| Python | 1,610 | 4.9% | {{cell:repo-langs::3}} |
+| docs | 980 | 3.0% | {{cell:repo-langs::4}} |
+
+**The cell holds only the shape; the numbers have their own columns** — aligning is the table's job, so the emoji never has to worry about being two cells wide.
 
 ## When to go back to characters entirely
 

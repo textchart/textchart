@@ -1,0 +1,12 @@
+{
+  "spec": "textchart/v1",
+  "type": "bullet",
+  "title": "各包的覆盖率与目标线（%）",
+  "max": 100,
+  "rows": [
+    { "label": "internal/conn", "value": 94, "target": 90 },
+    { "label": "internal/session", "value": 78, "target": 85 },
+    { "label": "internal/tun", "value": 61, "target": 80 },
+    { "label": "cmd", "value": 42, "target": 70 }
+  ]
+}

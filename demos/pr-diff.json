@@ -1,0 +1,13 @@
+{
+  "spec": "textchart/v1",
+  "type": "diverging",
+  "title": "这个 PR 各文件的增删行数",
+  "data": [
+    { "label": "internal/session.go", "value": 412 },
+    { "label": "internal/tun.go", "value": 168 },
+    { "label": "internal/conn.go", "value": 74 },
+    { "label": "cmd/root.go", "value": -37 },
+    { "label": "test/session_test.go", "value": -126 },
+    { "label": "dist/stats.sh", "value": 21 }
+  ]
+}

@@ -30,6 +30,8 @@ order: 2
 
 ### 1. 横条
 
+
+{{fig:emoji:repo-langs}}
 {{fig:emoji:gonet-code-stats}}
 
 **代价**：格子宽度是字符版的两倍，所以 emoji 版的条宽取一半——视觉宽度才一样。
@@ -38,6 +40,8 @@ order: 2
 
 ### 2. 堆叠条
 
+
+{{fig:emoji:release-notes}}
 {{fig:emoji:gonet-share}}
 
 **代价**：一段一个颜色，图例必须写清哪段是谁——颜色是这里唯一的编码。
@@ -46,6 +50,8 @@ order: 2
 
 ### 3. 迷你趋势
 
+
+{{fig:emoji:test-duration}}
 {{fig:build-times}}
 
 **emoji 版就是字符版**：趋势靠的是**高度**（`▁▂▃▄▅▆▇█`），emoji 没有高度。这一种用 emoji 是做不出来的。
@@ -54,6 +60,8 @@ order: 2
 
 ### 4. 点图
 
+
+{{fig:emoji:review-scatter}}
 {{fig:scatter}}
 
 **emoji 版就是字符版**：点要小而密，emoji 一个占两格，画出来是一堵墙。
@@ -62,6 +70,8 @@ order: 2
 
 ### 5. 热力网格
 
+
+{{fig:emoji:ci-duration}}
 {{fig:emoji:commit-hours}}
 
 **代价**：emoji 没有同色系的深浅，只有 ⬜🟦🟩🟨🟧 这种**彩虹色阶**。这是 emoji 版的固有代价——字符版用 ░▒▓█ 是单色阶。
@@ -70,6 +80,8 @@ order: 2
 
 ### 6. 象形图
 
+
+{{fig:emoji:weekly-commits}}
 {{fig:emoji:release-cadence}}
 
 **代价**：一个字形两格，所以一格的量要选得让最长的一行不超过五六格。
@@ -78,6 +90,8 @@ order: 2
 
 ### 7. 状态矩阵
 
+
+{{fig:emoji:support-matrix}}
 {{fig:emoji:platform-matrix}}
 
 **代价**：emoji 状态符号（✅⚠️❌）每个都是两格——**所以格子之间不用对齐，天然对齐**：一整列都是两格的符号，列自己就齐了。
@@ -86,6 +100,8 @@ order: 2
 
 ### 8. 文本甘特
 
+
+{{fig:emoji:release-plan}}
 {{fig:emoji:roadmap}}
 
 **代价**：每个时间格一个 emoji（两格），所以刻度表头的标签只能占两格（"W1" 刚好，中文只能放一个字）。
@@ -94,12 +110,16 @@ order: 2
 
 ### 9. 子弹图
 
+
+{{fig:emoji:coverage-budget}}
 {{fig:emoji:gonet-ratio}}
 
 **代价**：目标标记在 emoji 条里是个 `▏`，一格宽，夹在两格宽的 emoji 中间——所以它比别的字符窄半格。放在表格单元格里没问题，放在代码块里会错半格。
 
 ### 10. 发散条
 
+
+{{fig:emoji:pr-diff}}
 {{fig:emoji:latency-sla}}
 
 **代价**：正负靠**颜色**（🟦 / 🟥）加**方向**（零线左右）两重编码——这是 emoji 版的正确做法，因为颜色不能是唯一编码。
@@ -108,17 +128,33 @@ order: 2
 
 ### 11. 漏斗
 
+
+{{fig:emoji:release-stages}}
 {{fig:emoji:funnel}}
 
 **代价**：跟横条一样，两格宽 → 条宽取一半。
 
 ### 12. 箱线图
 
+
+{{fig:emoji:bench-latency}}
 {{fig:response-times}}
 
 **emoji 版就是字符版**：箱线靠的是**框线字符**（`├─┤▮`），emoji 没有细线——用 emoji 画箱线图，只能用方块硬凑，一眼看不出是箱线。
 
 **这是 emoji 最该放弃的一种**：老老实实用字符版。
+
+## 表格里嵌条形：emoji 版的看家本领
+
+| 语言 | 行数 | 占比 | |
+|---|---|---|---|
+| Go | 18,420 | 55.7% | {{cell:repo-langs::0}} |
+| TypeScript | 9,310 | 28.2% | {{cell:repo-langs::1}} |
+| Shell | 2,740 | 8.3% | {{cell:repo-langs::2}} |
+| Python | 1,610 | 4.9% | {{cell:repo-langs::3}} |
+| 文档 | 980 | 3.0% | {{cell:repo-langs::4}} |
+
+**格子只放图形，数字在自己的列里**——对齐是表格的事，emoji 不用管自己两格宽。
 
 ## 什么时候整个换回字符版
 

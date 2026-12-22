@@ -1,0 +1,15 @@
+{
+  "spec": "textchart/v1",
+  "type": "pictogram",
+  "title": "一周七天的提交数（每格 10）",
+  "unit": 10,
+  "rows": [
+    { "label": "周一", "value": 34 },
+    { "label": "周二", "value": 41 },
+    { "label": "周三", "value": 28 },
+    { "label": "周四", "value": 47 },
+    { "label": "周五", "value": 52 },
+    { "label": "周六", "value": 9 },
+    { "label": "周日", "value": 4 }
+  ]
+}

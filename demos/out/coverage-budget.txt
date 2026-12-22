@@ -1,0 +1,4 @@
+internal/conn    █████████████████████▏█░       94  target 90  max 100
+internal/session ███████████████████▏░░░░       78  target 85  max 100
+internal/tun     ███████████████▏░░░░░░░░       61  target 80  max 100
+cmd              ██████████▏░░░░░░░░░░░░░       42  target 70  max 100

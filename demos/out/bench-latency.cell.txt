@@ -1,0 +1,4 @@
+/api/list   ├─█▮███────────┤  min 12  q1 34  med 58  q3 91  max 210
+/api/fetch  ├█▮██──────────┤  min 20  q1 61  med 120  q3 240  max 890
+/api/search ├█▮██──────────┤  min 48  q1 140  med 310  q3 720  max 2,400
+/api/report ├█▮██──────────┤  min 90  q1 280  med 620  q3 1,400  max 5,100

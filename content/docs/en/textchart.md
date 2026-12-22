@@ -90,6 +90,10 @@ Data: {{datalink:gonet-code-stats}}
 
 **Do not use when**: you need a scale, interaction, or more than a dozen rows.
 
+**A real case**: the top of a README, showing what a repository is written in — more to the reader than "written in Go".
+
+{{fig:repo-langs}}
+
 **Take away**: the number on the right of the bar is not decoration — it is the only exact information in the chart.
 
 ---
@@ -105,6 +109,10 @@ Data: {{datalink:gonet-share}}
 **Rules**: one glyph per segment, and **the legend must name every segment** — the segments sit in order, and nobody knows which is which without it. The legend carries both the share and the absolute value.
 
 **Do not use when**: there are more than five or six categories (the legend gets longer than the chart), or the reader wants to compare two segments in the middle.
+
+**A real case**: a release note saying this release adds mostly, edits some, deletes little — one stacked bar says that faster than three lines.
+
+{{fig:release-notes}}
 
 **Take away**: where a stacked bar beats a pie — it is one line, so it fits in a table and stays aligned in a terminal.
 
@@ -124,6 +132,10 @@ Data: {{datalink:build-times}}
 
 **Do not use when**: fewer than four points (the shape is noise), or the points are not a continuous process (do not connect discrete data).
 
+**A real case**: the test duration of four packages in the CI log — the `tun` row is climbing, and that is the whole point.
+
+{{fig:test-duration}}
+
 **Take away**: one column of sparklines is worth a stack of line charts.
 
 ---
@@ -139,6 +151,10 @@ Data: {{datalink:scatter}}
 **Rules**: **discrete data is not connected**. Drawing a line between points says something the data does not say (a slope is information). And once the lines are gone, the few verticals still look like data — so keep the axis line thin.
 
 **Do not use when**: the data is continuous (then it wants a line).
+
+**A real case**: PR size against review time — big changes take longer to review, obviously, but only the scatter shows how many are exceptions.
+
+{{fig:review-scatter}}
 
 **Take away**: a line is a claim. With no claim to make, draw points.
 
@@ -162,6 +178,10 @@ Data: {{datalink:commit-hours}}
 
 **Do not use when**: you really need 24 cells or more (use SVG), or the reader wants exact values (a heatmap cannot give them).
 
+**A real case**: when CI runs during the week, to decide whether to stagger the batch jobs.
+
+{{fig:ci-duration}}
+
 **Take away**: a heatmap is for seeing the shape. If the reader wants numbers, give them a table.
 
 ---
@@ -177,6 +197,10 @@ Data: {{datalink:release-cadence}}
 **Rules**: **the legend is mandatory**, otherwise the reader cannot tell what a glyph is worth; pick the amount so the longest row stays within ten to twelve glyphs.
 
 **Do not use when**: the values are wildly different (a few of them blow the row up), or the reader wants a proportion rather than a count.
+
+**A real case**: a week of commit rhythm in an issue — "busy Monday, nothing at the weekend" says more than "recently active".
+
+{{fig:weekly-commits}}
 
 **Take away**: a pictogram gives a feeling of "roughly this many". The exact number goes elsewhere.
 
@@ -194,6 +218,10 @@ Data: {{datalink:platform-matrix}}
 
 **Do not use when**: hardly ever — but remind yourself: **this should be a table, not a chart.**
 
+**A real case**: the support matrix pasted in an issue — one symbol per cell, and the missing platform shows up at a glance.
+
+{{fig:support-matrix}}
+
 **Take away**: a matrix is a table in disguise. Do not colour it.
 
 ---
@@ -209,6 +237,10 @@ Data: {{datalink:roadmap}}
 **Rules**: the scale header and the bars share one cell width, or the ticks drift off; **an entry without a fixed date is not drawn** — drawing an undecided date as a decided one is making things up. Mark such an entry `"tentative": true` in the spec, and the backend skips it and says how many it skipped.
 
 **Do not use when**: there are more than ten entries, or the scale is harder to read than the bars.
+
+**A real case**: the release schedule in an issue. Note that "waiting for a third party" has no fixed date — it was skipped.
+
+{{fig:release-plan}}
 
 **Take away**: on a gantt, leaving one row out is safer than drawing one that lies.
 
@@ -226,6 +258,10 @@ Data: {{datalink:gonet-ratio}}
 
 **Do not use when**: there is no target (then it is just a bar).
 
+**A real case**: each package's coverage against its target; the target is a vertical mark, not a second bar.
+
+{{fig:coverage-budget}}
+
 **Take away**: the target is one vertical mark, not another bar.
 
 ---
@@ -241,6 +277,10 @@ Data: {{datalink:latency-sla}}
 **Rules**: the zero line sits in the middle, and **both bars grow away from it** — a negative bar ends at the line; one pinned to the left edge reads as a smaller change than it is. The two directions are drawn differently, not only coloured differently.
 
 **Do not use when**: every value has the same sign (the diverging shape buys you nothing — use a bar).
+
+**A real case**: which files this PR touched and how much it added or removed — the negative bars end at the zero line, so the deletions stand out.
+
+{{fig:pr-diff}}
 
 **Take away**: the value of a diverging bar is on the negative side. A negative bar that does not touch the zero line was drawn for nothing.
 
@@ -258,6 +298,10 @@ Data: {{datalink:funnel}}
 
 **Do not use when**: the steps are not strict subsets of each other (parallel sources, for instance).
 
+**A real case**: where a release gets to — merge, CI, artifacts, signing, announcement. The stage it stalls at is obvious.
+
+{{fig:release-stages}}
+
 **Take away**: say what the percentage is a percentage *of*, or the reader will invent a denominator.
 
 ---
@@ -274,9 +318,29 @@ Data: {{datalink:response-times}}
 
 **Do not use when**: the sample is too small to have meaningful quartiles.
 
+**A real case**: benchmark latency distributions — when the medians are close, the tail is the difference.
+
+{{fig:bench-latency}}
+
 **Take away**: a box plot is five numbers pressed into a shape. Give the five numbers.
 
 ---
+
+## A bar inside a table
+
+The most common shape of all: **the table carries the exact values, the characters in the cell carry the proportion**.
+
+| language | lines | share | |
+|---|---|---|---|
+| Go | 18,420 | 55.7% | {{cell:repo-langs::0}} |
+| TypeScript | 9,310 | 28.2% | {{cell:repo-langs::1}} |
+| Shell | 2,740 | 8.3% | {{cell:repo-langs::2}} |
+| Python | 1,610 | 4.9% | {{cell:repo-langs::3}} |
+| docs | 980 | 3.0% | {{cell:repo-langs::4}} |
+
+Data: {{datalink:repo-langs}}
+
+**Why this is the cheapest form**: a table should carry exact values anyway, and one cell adds a sense of proportion, so the reader does not have to cross-reference two places. **The cell holds only the shape; the numbers have their own columns** — an emoji is two cells wide, so the cell's width is the shape's width.
 
 ## Lines: use a library, do not hand-roll
 

@@ -1,0 +1,12 @@
+{
+  "spec": "textchart/v1",
+  "type": "stacked",
+  "title": "一个多语言仓的代码构成（行）",
+  "data": [
+    { "label": "Go", "value": 18420 },
+    { "label": "TypeScript", "value": 9310 },
+    { "label": "Shell", "value": 2740 },
+    { "label": "Python", "value": 1610 },
+    { "label": "文档", "value": 980 }
+  ]
+}

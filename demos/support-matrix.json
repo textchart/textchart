@@ -1,0 +1,18 @@
+{
+  "spec": "textchart/v1",
+  "type": "matrix",
+  "title": "特性 × 平台（issue 里贴的那张）",
+  "cols": ["linux", "darwin", "windows"],
+  "rows": [
+    { "label": "按行统计" },
+    { "label": "表格嵌条" },
+    { "label": "热力网格" },
+    { "label": "文本甘特" }
+  ],
+  "cells": [
+    ["ok", "ok", "ok"],
+    ["ok", "ok", "no"],
+    ["ok", "ok", "no"],
+    ["ok", "ok", "warn"]
+  ]
+}

@@ -187,12 +187,18 @@ pub fn render(spec: &Spec, opts: &Options) -> String {
 
 fn render_bar(spec: &Spec, opts: &Options) -> String {
     let data = spec.data.as_ref().unwrap();
-    let max = spec.max.unwrap_or_else(|| {
-        data.iter()
-            .map(|d| d.value.abs())
-            .fold(0.0f64, |a, b| if b > a { b } else { a })
-    });
     let total: f64 = data.iter().map(|d| d.value).sum();
+    // a bar can be measured against the largest value (a ranking) or against
+    // the total (a share) — the number beside it has to mean the same thing
+    let max = spec.max.unwrap_or_else(|| {
+        if spec.basis.as_deref() == Some("total") {
+            total
+        } else {
+            data.iter()
+                .map(|d| d.value.abs())
+                .fold(0.0f64, |a, b| if b > a { b } else { a })
+        }
+    });
     let label_w = data.iter().map(|d| display_width(&d.label)).max().unwrap_or(0);
     let mut out = String::new();
 
@@ -855,6 +861,7 @@ pub fn render_labeled(data: &[Labeled], opts: &Options) -> String {
         tasks: None,
         scale: None,
         max: None,
+        basis: None,
         unit: None,
         levels: None,
         width: None,
@@ -879,6 +886,7 @@ pub fn render_tasks(tasks: &[Task], scale: &[String], opts: &Options) -> String 
         tasks: Some(tasks.to_vec()),
         scale: Some(scale.to_vec()),
         max: None,
+        basis: None,
         unit: None,
         levels: None,
         width: None,
@@ -903,6 +911,7 @@ pub fn render_row_rows(rows: &[Row], opts: &Options) -> String {
         tasks: None,
         scale: None,
         max: None,
+        basis: None,
         unit: None,
         levels: None,
         width: None,

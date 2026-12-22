@@ -79,6 +79,10 @@ pub struct Spec {
     /// Upper bound of the value axis. Defaults to the largest value.
     #[serde(default)]
     pub max: Option<f64>,
+    /// What the bars are measured against: "max" (the largest value, the
+    /// default) or "total" (the sum, so a bar is the share of the whole).
+    #[serde(default)]
+    pub basis: Option<String>,
     /// How much one pictogram glyph stands for.
     #[serde(default)]
     pub unit: Option<f64>,

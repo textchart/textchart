@@ -1,0 +1,10 @@
+{
+  "spec": "textchart/v1",
+  "type": "stacked",
+  "title": "这一版的改动构成（行）",
+  "data": [
+    { "label": "新增", "value": 1840 },
+    { "label": "修改", "value": 620 },
+    { "label": "删除", "value": 310 }
+  ]
+}

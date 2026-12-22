@@ -1,0 +1,12 @@
+{
+  "spec": "textchart/v1",
+  "type": "funnel",
+  "title": "一次发版从合并到公告的留存",
+  "data": [
+    { "label": "合并到 main", "value": 128 },
+    { "label": "跑完全部 CI", "value": 124 },
+    { "label": "打出产物", "value": 121 },
+    { "label": "签名并上传", "value": 118 },
+    { "label": "发布公告", "value": 96 }
+  ]
+}

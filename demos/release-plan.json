@@ -1,0 +1,14 @@
+{
+  "spec": "textchart/v1",
+  "type": "gantt",
+  "title": "这一版的排期",
+  "scale": ["W1", "W2", "W3", "W4", "W5"],
+  "tasks": [
+    { "label": "设计", "start": 0, "len": 1 },
+    { "label": "后端", "start": 1, "len": 2 },
+    { "label": "前端", "start": 1, "len": 2 },
+    { "label": "文档", "start": 3, "len": 1 },
+    { "label": "回归", "start": 4, "len": 1 },
+    { "label": "等三方回复", "start": 2, "len": 2, "tentative": true }
+  ]
+}

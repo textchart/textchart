@@ -122,8 +122,8 @@ fn render_cmd(args: &[String]) -> ExitCode {
         opts.width = w;
     }
     if opts.cell && spec.width.is_none() {
-        // a table cell is narrow: eight emoji are already sixteen columns
-        opts.width = 8;
+        // a table cell is narrow, but eight emoji (sixteen cells) still reads
+        opts.width = 16;
     }
     if let Some(legend) = spec.legend {
         opts.legend = legend;
