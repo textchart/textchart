@@ -51,14 +51,20 @@ unknown type "nope" — this backend draws: bar, stacked, sparkline, dot, heatma
 
 ### Shared with draw
 
-These use draw's own shapes, so the document goes to draw unchanged.
+These four use draw's own shapes, so they turn into a draw link with a
+one-line translation.
 
-| `type` | shape | notes |
-|---|---|---|
-| `bar` | horizontal bars | one row per item, value and share travel with the bar |
-| `stacked` | one bar, split by share | a legend names every share |
-| `sparkline` | one row per series | `▁▂▃▄▅▆▇█`, one glyph per point |
-| `dot` | scatter plot | discrete points, nothing connected |
+| `type` | shape | draw's type | notes |
+|---|---|---|---|
+| `bar` | horizontal bars | `bar` | one row per item, value and share travel with the bar |
+| `stacked` | one bar, split by share | `pie` | a legend names every share, with the absolute value |
+| `sparkline` | one row per series | `line` | `▁▂▃▄▅▆▇█`, one glyph per point |
+| `dot` | scatter plot | `scatter` | discrete points, nothing connected |
+
+The draw column is a translation, not an identity: `stacked` becomes a pie on
+draw's side, and draw's line wants x labels the spec may not have. The other
+eight types have no draw counterpart at all — characters are their only road
+out.
 
 ```json
 { "type": "bar", "data": [{ "label": "开发", "value": 10192 }] }
@@ -77,7 +83,7 @@ backend that cannot draw one refuses it by name.
 | `heatmap` | two-dimensional distribution | one row per line, never one cell per column |
 | `pictogram` | counts | a legend says what one glyph is worth |
 | `matrix` | feature × platform | `✓` / `▲` / `✗`, always with a legend |
-| `gantt` | schedule | a scale header; no entry without a date |
+| `gantt` | schedule | a scale header; an entry without a fixed date is skipped, not drawn |
 | `bullet` | value against a target | the target is a marker inside the bar |
 | `diverging` | signed change | the zero line sits in the middle |
 | `funnel` | stages | each stage a share of the first |
@@ -102,7 +108,7 @@ Every option is optional; the defaults are the ones the examples use.
 |---|---|---|
 | `max` | the largest value | the upper bound of the value axis |
 | `unit` | a round number near `max / 8` | what one pictogram glyph stands for |
-| `levels` | 4 | how many shades a heatmap has |
+| `levels` | 4 | how many shades a heatmap has — at most 4, the glyph set has four shades and two levels sharing a glyph is a lie |
 | `width` | 24 | the width of the drawn area, in cells |
 | `mode` | `block` | `block` (safe in code blocks) or `emoji` (table cells) |
 | `legend` | `true` | whether to print the legend |
@@ -115,7 +121,7 @@ does the aligning and emoji widths differ from font to font.
 
 ```text
 block:  开发 ███████████████████░░░░░     10,192   42.9%
-emoji:  开发 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜     10,192   42.9%
+emoji:  开发 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜     10,192   42.9%
 ```
 
 Wide labels count as two cells. The backend measures display width, not
@@ -137,6 +143,14 @@ ignores that is a chart that leans.
 5. **A share too small to see is still a share.** A non-zero value always gets
    at least one cell.
 
+## What the backend refuses
+
+- a type it cannot draw, by name;
+- a spec version it does not speak;
+- a heatmap with more levels than the glyph set has shades;
+- a task without a fixed date in a gantt — that entry is skipped, and the
+  output says how many it skipped.
+
 ## The CLI
 
 ```console
@@ -146,10 +160,15 @@ $ textchart render demos/gonet-code-stats.json
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
 
 $ textchart render demos/gonet-code-stats.json --mode emoji
-$ textchart render demos/gonet-code-stats.json --with-source
+$ textchart render demos/gonet-code-stats.json --mode emoji --cell   # just the bar, for a table cell
+$ textchart render demos/gonet-code-stats.json --with-source         # the chart and the document
 $ textchart validate demos/gonet-code-stats.json
 $ textchart kinds
 ```
+
+`--cell` prints the bar glyphs and nothing else, so the label and the numbers
+can sit in their own table columns — which is the "bar inside a table" form
+the whole site is built around.
 
 ## See also
 

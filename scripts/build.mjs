@@ -137,8 +137,62 @@ function asciichartOutput(name) {
   return asciichart.plot(values).trimEnd();
 }
 
+/**
+ * The mermaid source of the same document, generated here so it cannot drift
+ * away from the numbers the other backends show.
+ */
+function mermaidSource(name) {
+  const spec = demoSpec(name);
+  if (!spec) return null;
+  const title = (spec.title || name).replace(/"/g, "'");
+  if (spec.type === 'sparkline') {
+    const s = spec.series?.[0];
+    if (!s) return null;
+    const labels = spec.labels ?? s.values.map((_, i) => String(i + 1));
+    const max = Math.ceil(Math.max(...s.values) * 1.2);
+    return [
+      'xychart-beta',
+      `    title "${title}"`,
+      `    x-axis [${labels.map((l) => `"${l}"`).join(', ')}]`,
+      `    y-axis "min" 0 --> ${max}`,
+      `    line [${s.values.join(', ')}]`,
+    ].join('\n');
+  }
+  if (spec.type === 'bar') {
+    const max = Math.ceil(Math.max(...spec.data.map((d) => d.value)) * 1.2);
+    return [
+      'xychart-beta',
+      `    title "${title}"`,
+      `    x-axis [${spec.data.map((d) => `"${d.label}"`).join(', ')}]`,
+      `    y-axis "value" 0 --> ${max}`,
+      `    bar [${spec.data.map((d) => d.value).join(', ')}]`,
+    ].join('\n');
+  }
+  return null;
+}
+
+/**
+ * A link to the document itself. A chart that carries no numbers needs this
+ * next to it — the numbers are in the document, not in the picture.
+ */
+function datalink(name) {
+  const spec = demoSpec(name);
+  if (!spec) return null;
+  return `https://github.com/textchart/textchart.github.io/blob/main/demos/${name}.json`;
+}
+
 function expand(content) {
-  return content.replace(/\{\{(demo|draw|spec|asciichart):([a-z0-9-]+)\}\}/g, (_, kind, name) => {
+  return content.replace(/\{\{(demo|draw|spec|asciichart|mermaid|datalink):([a-z0-9-]+)\}\}/g, (_, kind, name) => {
+    if (kind === 'mermaid') {
+      const out = mermaidSource(name);
+      if (out === null) return `<!-- missing mermaid source: ${name} -->`;
+      return '```mermaid\n' + out + '\n```';
+    }
+    if (kind === 'datalink') {
+      const url = datalink(name);
+      if (!url) return `<!-- missing datalink: ${name} -->`;
+      return `<a class="datalink" href="${url}">数据原文</a>`;
+    }
     if (kind === 'asciichart') {
       const out = asciichartOutput(name);
       if (out === null) return `<!-- missing asciichart source: ${name} -->`;

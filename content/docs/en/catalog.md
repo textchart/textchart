@@ -1,6 +1,6 @@
 ---
 title: "The catalog of forms"
-desc: "Twelve character charts: what each one draws, what it looks like, and when not to use it."
+desc: "Twelve character charts: what each one draws, what it looks like, when not to use it, and what it is called in the spec."
 group: reference
 order: 1
 ---
@@ -9,13 +9,34 @@ order: 1
 
 Twelve of them. Every block below is the backend's own output, not a hand-placed sample — the site build re-runs the character backend, so the chart on the page is what it draws today.
 
-Each form is one shape in the spec: `{"type": "<form>", …}`. The full definition is in [`spec/README.md`](https://github.com/textchart/textchart.github.io/tree/main/spec).
+Each form is one shape in the spec: `{"type": "<form>", …}`.
+
+## The names
+
+| form | `type` in the spec | draw has one |
+|---|---|---|
+| [Bar](#1-bar--ranking-shares) | `bar` | yes (`bar`) |
+| [Stacked bar](#2-stacked-bar--composition) | `stacked` | yes (`pie` — but a pie is not a bar) |
+| [Sparkline](#3-sparkline--the-most-valuable-one-in-a-table) | `sparkline` | yes (`line`) |
+| [Dot plot](#4-dot-plot--the-distribution-of-discrete-data) | `dot` | yes (`scatter`) |
+| [Heatmap](#5-heatmap--a-two-dimensional-spread) | `heatmap` | no |
+| [Pictogram](#6-pictogram--counting) | `pictogram` | no |
+| [State matrix](#7-state-matrix--feature-against-platform) | `matrix` | no |
+| [Text gantt](#8-text-gantt--a-schedule) | `gantt` | no |
+| [Bullet graph](#9-bullet-graph--a-value-against-a-target) | `bullet` | no |
+| [Diverging bar](#10-diverging-bar--change-with-a-sign) | `diverging` | no |
+| [Funnel](#11-funnel--step-by-step-loss) | `funnel` | no |
+| [Box plot](#12-box-plot--a-distribution) | `boxplot` | no |
+
+The full field list is in [`spec/README.md`](https://github.com/textchart/textchart.github.io/blob/main/spec/README.md); runnable examples are in [`demos/`](https://github.com/textchart/textchart.github.io/tree/main/demos).
 
 ---
 
 ## 1. Bar — ranking, shares
 
 {{demo:gonet-code-stats}}
+
+Data: {{datalink:gonet-code-stats}}
 
 **Draws**: how big one quantity is against another.
 
@@ -29,9 +50,11 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:gonet-share}}
 
+Data: {{datalink:gonet-share}}
+
 **Draws**: what one whole is made of, in one bar.
 
-**Rules**: one glyph per segment, and **the legend must name every segment** — the segments sit in order, and nobody knows which is which without it.
+**Rules**: one glyph per segment, and **the legend must name every segment** — the segments sit in order, and nobody knows which is which without it. The legend carries both the share and the absolute value.
 
 **Do not use when**: there are more than five or six categories (the legend gets longer than the chart), or the reader wants to compare two segments in the middle.
 
@@ -41,11 +64,13 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:build-times}}
 
+Data: {{datalink:build-times}}
+
 **Draws**: a trend. `▁▂▃▄▅▆▇█` is eight levels of height, one glyph per point.
 
 **Why it is worth a row of its own**: a trend would otherwise take a whole chart; a sparkline turns it into **one column of a table** — one row per object, one column per trend, so a reader compares eight lines side by side instead of flipping between eight charts.
 
-**Rules**: the block glyphs are monospaced, so they are safe in a code block; it shows a shape only, so **the numbers get their own column**; eight to sixteen points at most.
+**Rules**: the block glyphs are monospaced, so they are safe in a code block; it shows a shape only, so **the numbers get their own column** (the output carries the last value and the range; the middle values are in the source document); eight to sixteen points at most.
 
 **Do not use when**: fewer than four points (the shape is noise), or the points are not a continuous process (do not connect discrete data).
 
@@ -54,6 +79,8 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 ## 4. Dot plot — the distribution of discrete data
 
 {{demo:scatter}}
+
+Data: {{datalink:scatter}}
 
 **Draws**: how two quantities relate, as points.
 
@@ -67,13 +94,16 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:commit-hours}}
 
-**Draws**: time against time, or object against dimension.
+Data: {{datalink:commit-hours}}
+
+**Draws**: time against time, or object against dimension. The value in a cell is a **level** (0 to `levels`), not a raw count.
 
 **Rules**:
 
 - **Do not give every cell a column.** The glyphs are the cell boundaries; the table's rules would cut the heatmap into confetti. A whole row goes in **one cell**.
-- The scale must be monotone (light to dark). No rainbow.
-- Do not put numbers in the cells — if you need numbers, that is another table.
+- The scale must be monotone (light to dark), no rainbow. So a heatmap **always uses the block glyphs** (`░▒▓█`) — the emoji ramp is a rainbow, and a heatmap does not use it.
+- `levels` is at most 4 — four glyphs, and past that two levels would share one, which makes the legend lie. The backend refuses it.
+- Do not put numbers in the cells — if you need numbers, that is another table (they are in the source document).
 - More than twelve to sixteen cells in a row wraps on a narrow screen.
 
 **Do not use when**: you really need 24 cells or more (use SVG), or the reader wants exact values (a heatmap cannot give them).
@@ -83,6 +113,8 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 ## 6. Pictogram — counting
 
 {{demo:release-cadence}}
+
+Data: {{datalink:release-cadence}}
 
 **Draws**: a quantity, one glyph per fixed amount.
 
@@ -96,6 +128,8 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:platform-matrix}}
 
+Data: {{datalink:platform-matrix}}
+
 **Draws**: support matrices, compatibility tables — things that should be tables in the first place.
 
 **Rules**: the symbols come with a legend, and **colour is never the only encoding** — a colour-blind reader cannot tell 🟩 from 🟥.
@@ -108,9 +142,11 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:roadmap}}
 
+Data: {{datalink:roadmap}}
+
 **Draws**: where tasks sit in time.
 
-**Rules**: the scale header must line up; **an entry without a fixed date does not go into a gantt** — drawing an undecided date as a decided one is making things up.
+**Rules**: the scale header and the bars share one cell width, or the ticks drift off; **an entry without a fixed date is not drawn** — drawing an undecided date as a decided one is making things up. Mark such an entry `"tentative": true` in the spec, and the backend skips it and says how many it skipped.
 
 **Do not use when**: there are more than ten entries, or the scale is harder to read than the bars.
 
@@ -119,6 +155,8 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 ## 9. Bullet graph — a value against a target
 
 {{demo:gonet-ratio}}
+
+Data: {{datalink:gonet-ratio}}
 
 **Draws**: how a value stands against a target. Less noise than a progress bar plus a goal line.
 
@@ -132,9 +170,11 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:latency-sla}}
 
+Data: {{datalink:latency-sla}}
+
 **Draws**: a change against a baseline, up or down.
 
-**Rules**: the zero line sits in the middle; the two directions are drawn differently, not only coloured differently.
+**Rules**: the zero line sits in the middle, and **both bars grow away from it** — a negative bar ends at the line; one pinned to the left edge reads as a smaller change than it is. The two directions are drawn differently, not only coloured differently.
 
 **Do not use when**: every value has the same sign (the diverging shape buys you nothing — use a bar).
 
@@ -143,6 +183,8 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 ## 11. Funnel — step by step loss
 
 {{demo:funnel}}
+
+Data: {{datalink:funnel}}
 
 **Draws**: how much is left at each step.
 
@@ -156,6 +198,8 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 {{demo:response-times}}
 
+Data: {{datalink:response-times}}
+
 **Draws**: median, quartiles, extremes.
 
 **Rules**: min / q1 / med / q3 / max all get numbers — the box itself is only a shape.
@@ -166,7 +210,15 @@ Each form is one shape in the spec: `{"type": "<form>", …}`. The full definiti
 
 ## Two habits that hold up
 
-1. **Exact values plus a sense of proportion: put a bar in the table** (a table should carry exact values anyway).
+1. **Exact values plus a sense of proportion: put a bar in the table** (a table should carry exact values anyway). To get the glyphs for one cell:
+
+   ```console
+   $ textchart render demos/gonet-code-stats.json --mode emoji --cell
+   🟦🟦🟦🟦🟦🟦⬜⬜
+   🟦🟦🟦🟦🟦🟦🟦🟦
+   🟦⬜⬜⬜⬜⬜⬜⬜⬜
+   ```
+
 2. **Need interaction or a scale: use SVG.**
 
 Draw the same fact once. A bar in a table and an SVG chart saying the same thing read as two different facts, and the reader starts looking for the discrepancy.

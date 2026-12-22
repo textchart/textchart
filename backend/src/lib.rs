@@ -139,6 +139,10 @@ pub struct Task {
     pub start: usize,
     /// How long it runs, in scale units.
     pub len: usize,
+    /// The date is not decided yet. Such a task is not drawn: putting an
+    /// undecided date on a chart makes it look decided.
+    #[serde(default)]
+    pub tentative: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -208,7 +212,16 @@ impl Spec {
                     return Err("dot needs \"points\": [[x, y], …]".to_string());
                 }
             }
-            "heatmap" | "pictogram" | "boxplot" => {
+            "heatmap" => {
+                if let Some(levels) = self.levels {
+                    if levels > 4 {
+                        return Err(format!(
+                            "heatmap levels must be 1..=4 — the glyph set has four shades, and two levels sharing a glyph is a lie"
+                        ));
+                    }
+                }
+            }
+            "pictogram" | "boxplot" => {
                 if self.rows.as_ref().map(|r| r.is_empty()).unwrap_or(true) {
                     return Err(format!("{} needs \"rows\": [{{\"label\":…}}]", self.kind).to_string());
                 }

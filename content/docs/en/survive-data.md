@@ -32,6 +32,33 @@ Lossy is not a defect — in a terminal it is already the best carrier there is.
 
 That rule turns "the exact value needs its own column" from a matter of taste into a matter of survival: a bar has no scale, and neither does `🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜`.
 
+## How to build a datalink
+
+A datalink is a link that carries the data. The simplest form is to encode the
+data as JSON into the URL's parameters:
+
+```
+https://x-cmd.com/draw?type=bar&d=<URL-encoded JSON>
+```
+
+`d=` **is** the data, so the link is reversible: whoever has the link has the
+data.
+
+One thing to know: **draw only speaks its own chart types.** Of the twelve
+textchart forms, only four turn into a draw link, and two of them change shape
+on the way:
+
+| textchart | draw | note |
+|---|---|---|
+| `bar` | `bar` | the same |
+| `stacked` | `pie` | a pie on draw's side — a different shape |
+| `sparkline` | `line` | draw's line wants x labels; without them, the numbers stand in |
+| `dot` | `scatter` | the same |
+
+The other eight (heatmap, pictogram, matrix, gantt, bullet, diverging, funnel,
+boxplot) have **no draw counterpart** — characters are the only road out, which
+is exactly why the character backend exists.
+
 ## How to pick the way out
 
 Three steps, not "what forms are there":

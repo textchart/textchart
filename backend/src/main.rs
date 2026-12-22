@@ -1,6 +1,6 @@
 //! `textchart` — render a data spec as characters.
 //!
-//!     textchart render spec.json [--mode block|emoji] [--width N] [--no-legend] [--with-source]
+//!     textchart render spec.json [--mode block|emoji] [--width N] [--cell] [--with-source]
 //!     textchart validate spec.json
 //!     textchart kinds
 
@@ -45,7 +45,9 @@ OPTIONS
     --mode block|emoji   glyph set: block (safe in code blocks) or emoji (table cells)
     --width N            width of the drawn area, in cells
     --no-legend          leave the legend out
-    --with-source        append the source document, so the data is never lost"
+    --with-source        append the source document, so the data is never lost
+    --cell               print the bar glyphs only, for a table cell that has
+                         its own columns for the label and the numbers"
         .to_string()
 }
 
@@ -85,6 +87,7 @@ fn render_cmd(args: &[String]) -> ExitCode {
                 }
             }
             "--no-legend" => opts.legend = false,
+            "--cell" => opts.cell = true,
             "--with-source" => with_source = true,
             other => {
                 if other.starts_with("--") {
@@ -115,6 +118,10 @@ fn render_cmd(args: &[String]) -> ExitCode {
 
     if let Some(w) = spec.width {
         opts.width = w;
+    }
+    if opts.cell && spec.width.is_none() {
+        // a table cell is narrow: eight emoji are already sixteen columns
+        opts.width = 8;
     }
     if let Some(legend) = spec.legend {
         opts.legend = legend;

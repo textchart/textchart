@@ -115,10 +115,71 @@ fn gantt_leaves_room_for_the_scale_header() {
 }
 
 #[test]
-fn emoji_mode_gives_each_row_its_own_colour() {
+fn emoji_mode_uses_one_colour_for_the_whole_chart() {
+    // a colour per row would be decoration nobody can decode: the label says
+    // which row this is
     let out = draw_emoji(r#"{"type":"bar","data":[{"label":"a","value":1},{"label":"b","value":2}]}"#);
     assert!(out.contains('🟦'), "{out}");
-    assert!(out.contains('🟩'), "{out}");
+    for other in ['🟩', '🟨', '🟥'] {
+        assert!(!out.contains(other), "one colour per chart: {out}");
+    }
+}
+
+#[test]
+fn a_gantt_with_a_wide_scale_label_does_not_panic() {
+    let out = draw(r#"{"type":"gantt","scale":["开发","测试"],"tasks":[{"label":"x","start":0,"len":1}]}"#);
+    assert!(out.contains("开发"), "{out}");
+}
+
+#[test]
+fn a_task_without_a_fixed_date_is_not_drawn() {
+    let out = draw(
+        r#"{"type":"gantt","scale":["W1"],"tasks":[{"label":"定了","start":0,"len":1},{"label":"没定","start":0,"len":1,"tentative":true}]}"#,
+    );
+    assert!(out.contains("定了"), "{out}");
+    assert!(!out.contains("没定"), "an undecided date must not be drawn:\n{out}");
+    assert!(out.contains("skipped"), "{out}");
+}
+
+#[test]
+fn a_heatmap_with_more_levels_than_shades_is_refused() {
+    let err = Spec::parse(r#"{"type":"heatmap","levels":8,"rows":[{"label":"a","values":[1]}]}"#).unwrap_err();
+    assert!(err.contains("levels"), "{err}");
+}
+
+#[test]
+fn a_heatmap_scale_is_one_hue() {
+    let out = draw(r#"{"type":"heatmap","levels":4,"rows":[{"label":"a","values":[0,1,2,3,4]}]}"#);
+    for glyph in ["🟦", "🟩", "🟨", "🟧", "🟥"] {
+        assert!(!out.contains(glyph), "a heat scale must not be a rainbow: {out}");
+    }
+}
+
+#[test]
+fn a_negative_bar_ends_at_the_zero_line() {
+    let out = draw(r#"{"type":"diverging","width":20,"data":[{"label":"a","value":-10},{"label":"b","value":10}]}"#);
+    let neg = out.lines().next().unwrap();
+    let pos = out.lines().nth(1).unwrap();
+    // the column the zero line sits in, counted in display cells
+    let zero = |line: &str| {
+        let idx = line.find('\u{2502}').unwrap();
+        display_width(&line[..idx])
+    };
+    // the negative bar reaches the line, the positive one starts there
+    assert_eq!(zero(neg), zero(pos), "{out}");
+    assert!(neg.contains('\u{25c0}'), "{out}");
+}
+
+#[test]
+fn a_cell_holds_the_bar_and_nothing_else() {
+    let spec = Spec::parse(r#"{"type":"bar","data":[{"label":"a","value":1}]}"#).unwrap();
+    let opts = Options {
+        cell: true,
+        ..Options::default()
+    };
+    let out = render(&spec, &opts);
+    assert!(!out.contains('a'), "a cell is just the bar: {out}");
+    assert!(out.contains('█'), "{out}");
 }
 
 #[test]

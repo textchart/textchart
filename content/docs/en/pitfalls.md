@@ -1,6 +1,6 @@
 ---
 title: "The traps that bite"
-desc: "Ten traps that have actually bitten us — width, colour, connecting lines, counting rules, dates — and why each one became a rule."
+desc: "Twelve traps that have actually bitten us — width, colour, connecting lines, counting rules, dates — and why each one became a rule."
 group: reference
 order: 2
 ---
@@ -13,16 +13,21 @@ Every one of these has bitten us. They are here not to look thorough, but so tha
 
 The same 🟦 can be one cell in one terminal and two in another. **A bar aligned with spaces leans as soon as one emoji is wider than the others.**
 
-So: **put bars in table cells** (the table does the aligning), and **keep code blocks to block glyphs and box drawing** (`▁▂▃▄▅▆▇█`, `█░▒▓`) — those are monospaced.
+So: **put bars in table cells** (the table does the aligning), and **keep code blocks to glyphs that are one cell wide** — the block elements and box drawing (`▁▂▃▄▅▆▇█`, `█░▒▓`, `│─├┤`), plus the `●` of a dot plot and the `·` of a heatmap. They all take one cell in a monospace font.
 
 The character backend has two modes; that rule, in code:
 
 ```text
-block:  development ███████████████████░░░░░     10,192   42.9%
-emoji:  development 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜     10,192   42.9%
+block:  开发 ███████████████████░░░░░     10,192   42.9%
+emoji:  开发 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜     10,192   42.9%
 ```
 
-`block` for code blocks, `emoji` for table cells.
+`block` for code blocks. `emoji` for a table cell, and it wants `--cell` — the bar glyphs only, so the label and the numbers get their own table columns:
+
+```console
+$ textchart render demos/gonet-code-stats.json --mode emoji --cell
+🟦🟦🟦🟦🟦🟦⬜⬜
+```
 
 ## 2. Chinese characters are twice as wide
 
@@ -47,6 +52,8 @@ A colour-blind reader cannot tell 🟩 from 🟥. Give every state a **symbol** 
 ```
 
 Or use symbols outright: `✓ ok · ▲ warn · ✗ no`. Anything coloured comes with a legend.
+
+**One colour per chart** — that is what a bar does (one 🟦 for the whole chart). A different colour per row is decoration nobody can decode; readers assume the colour means something. A chart where each segment has its own colour (a stacked bar) must carry a legend saying which segment is which.
 
 ## 4. The exact value needs its own column
 

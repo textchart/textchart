@@ -7,7 +7,7 @@ order: 2
 
 # In practice: one statistics table, three places
 
-The example is real statistics from the `gonet` repository ([ljh-sh/gonet#12](https://github.com/ljh-sh/gonet/issues/12)): how many lines of development, test and build code.
+The example is real statistics from a Go project (`gonet`): how many lines of development, test and build code. **That repository is private**, so the numbers are here and the link is not — which is a reminder of its own: before you quote real numbers, work out whether a reader can check them.
 
 ## First: fix the counting rules, not the chart
 
@@ -52,6 +52,8 @@ That document is **the only fact**. Every place after this is a rendering of it,
 
 {{demo:gonet-code-stats}}
 
+Data: {{datalink:gonet-code-stats}}
+
 **The release notes** (GitHub renders it) — the same document as SVG:
 
 {{draw:gonet-code-stats}}
@@ -60,7 +62,7 @@ That document is **the only fact**. Every place after this is a rendering of it,
 
 | category | files | lines | share |
 |---|---|---|---|
-| development | 55 | 10,192 | 43.0% |
+| development | 55 | 10,192 | 42.9% |
 | test | 62 | 12,841 | 54.1% |
 | build | 7 | 697 | 2.9% |
 | total (this repo) | 124 | 23,730 | 100% |
@@ -72,6 +74,8 @@ The numbers agree in all three places because they read the same document. **Dis
 "What is the whole made of" comes up more often than "rank them" — one stacked bar is enough:
 
 {{demo:gonet-share}}
+
+Data: {{datalink:gonet-share}}
 
 ## A by-product: trends
 

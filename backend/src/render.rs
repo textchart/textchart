@@ -31,6 +31,9 @@ pub struct Options {
     pub mode: Mode,
     pub width: usize,
     pub legend: bool,
+    /// Output only the bar glyphs, for a table cell that has its own columns
+    /// for the label and the numbers.
+    pub cell: bool,
 }
 
 impl Default for Options {
@@ -39,6 +42,7 @@ impl Default for Options {
             mode: Mode::Block,
             width: 24,
             legend: true,
+            cell: false,
         }
     }
 }
@@ -176,19 +180,21 @@ fn render_bar(spec: &Spec, opts: &Options) -> String {
     let label_w = data.iter().map(|d| display_width(&d.label)).max().unwrap_or(0);
     let mut out = String::new();
 
-    for (i, d) in data.iter().enumerate() {
+    for d in data.iter() {
         let cells = bar_cells(d.value, max, opts.width);
-        // in a table each row gets its own colour, so the row is told apart by
-        // more than its position; in a code block one colour is the safe one
-        let mark = match opts.mode {
-            Mode::Emoji => category_glyph(opts.mode, i),
-            Mode::Block => filled(opts.mode),
-        };
+        // one colour for the whole chart: the label says which row this is, so
+        // a colour per row would only be decoration nobody can decode
+        let mark = filled(opts.mode);
         let bar = format!(
             "{}{}",
             mark.repeat(cells),
             empty(opts.mode).repeat(opts.width - cells)
         );
+        if opts.cell {
+            out.push_str(&bar);
+            out.push('\n');
+            continue;
+        }
         let share = if data.len() > 1 { total } else { max };
         out.push_str(&format!(
             "{} {} {} {}\n",
@@ -218,7 +224,15 @@ fn render_stacked(spec: &Spec, opts: &Options) -> String {
         let legend: Vec<String> = data
             .iter()
             .enumerate()
-            .map(|(i, d)| format!("{} {} {}", category_glyph(opts.mode, i), d.label, pct(d.value, total)))
+            .map(|(i, d)| {
+                format!(
+                    "{} {} {} {}",
+                    category_glyph(opts.mode, i),
+                    d.label,
+                    pct(d.value, total),
+                    fmt_num(d.value)
+                )
+            })
             .collect();
         out.push_str(&format!("legend: {}\n", legend.join(" · ")));
     }
@@ -334,41 +348,34 @@ fn render_heatmap(spec: &Spec, opts: &Options) -> String {
         let values = r.values.clone().unwrap_or_default();
         let cells: String = values
             .iter()
-            .map(|v| heat_glyph(*v, levels, opts.mode))
+            .map(|v| heat_glyph(*v, levels))
             .collect();
         out.push_str(&format!("{} {}\n", pad_right(&r.label, label_w), cells));
     }
     if opts.legend {
         let mut legend = Vec::new();
         for l in 1..=levels {
-            legend.push(format!("{} {}", heat_glyph(l as f64, levels, opts.mode), l));
+            legend.push(format!("{} {}", heat_glyph(l as f64, levels), l));
         }
         out.push_str(&format!("legend: {}\n", legend.join(" · ")));
     }
     out.trim_end().to_string()
 }
 
-fn heat_glyph(level: f64, levels: usize, mode: Mode) -> String {
+/// The shade of one heatmap cell.
+///
+/// Always the block shades, in both modes: a heat scale has to be monotone,
+/// and the only emoji ramp available is a rainbow. The block shades are one
+/// hue, light to dark, and one cell wide everywhere.
+fn heat_glyph(level: f64, levels: usize) -> &'static str {
+    const SHADES: [&str; 5] = ["\u{b7}", "\u{2591}", "\u{2592}", "\u{2593}", "\u{2588}"];
     let l = level.round().max(0.0) as usize;
     if l == 0 {
-        return match mode {
-            Mode::Block => "\u{b7}".to_string(),
-            Mode::Emoji => "\u{2b1c}".to_string(),
-        };
+        return SHADES[0];
     }
-    match mode {
-        Mode::Block => {
-            // one shade per level, so two levels never collapse into one glyph
-            let shades = ["\u{2591}", "\u{2592}", "\u{2593}", "\u{2588}"];
-            let idx = ((l as f64 / levels as f64) * shades.len() as f64).ceil() as usize;
-            shades[(idx - 1).min(shades.len() - 1)].to_string()
-        }
-        Mode::Emoji => {
-            let shades = ["\u{1f7e6}", "\u{1f7e9}", "\u{1f7e8}", "\u{1f7e7}", "\u{1f7e5}"];
-            let idx = ((l as f64 / levels as f64) * shades.len() as f64).ceil() as usize;
-            shades[(idx - 1).min(shades.len() - 1)].to_string()
-        }
-    }
+    // one shade per level, so two levels never collapse into one glyph
+    let idx = ((l as f64 / levels as f64) * (SHADES.len() - 1) as f64).ceil() as usize;
+    SHADES[idx.clamp(1, SHADES.len() - 1)]
 }
 
 // ---------------------------------------------------------------- pictogram
@@ -471,20 +478,37 @@ fn render_gantt(spec: &Spec, opts: &Options) -> String {
     let label_w = tasks.iter().map(|t| display_width(&t.label)).max().unwrap_or(0);
     let span = scale.len();
 
+    // a task without a fixed date does not get drawn: putting an undecided
+    // date on a chart makes it look decided
+    let (fixed, tentative): (Vec<&Task>, Vec<&Task>) = tasks.iter().partition(|t| !t.tentative);
+
     let mut out = String::new();
+    // the header and the bars share one slot width, or the ticks drift off
+    let slot = unit + 1;
     let header: Vec<String> = scale
         .iter()
-        .map(|s| pad_right(&s[..s.chars().count().min(unit)], unit))
+        .map(|s| {
+            let head: String = s.chars().take(unit).collect();
+            format!("{head:<slot$}")
+        })
         .collect();
-    out.push_str(&format!("{} {}\n", pad_right("", label_w), header.join(" ")));
+    out.push_str(&format!("{} {}\n", pad_right("", label_w), header.join("")));
 
-    for t in tasks {
+    for t in &fixed {
         let mut line = String::new();
         for u in 0..span {
             let covered = u >= t.start && u < t.start + t.len;
             line.push_str(if covered { "███" } else { "   " });
+            line.push(' ');
         }
         out.push_str(&format!("{} {}\n", pad_right(&t.label, label_w), line.trim_end()));
+    }
+    if !tentative.is_empty() {
+        out.push_str(&format!(
+            "skipped {} entr{} without a fixed date\n",
+            tentative.len(),
+            if tentative.len() == 1 { "y" } else { "ies" }
+        ));
     }
     let _ = opts;
     out.trim_end().to_string()
@@ -539,21 +563,21 @@ fn render_diverging(spec: &Spec, opts: &Options) -> String {
     let mut out = String::new();
     for d in data {
         let cells = bar_cells(d.value.abs(), max, half);
-        let (left, right) = if d.value < 0.0 {
-            (cells, 0)
-        } else {
-            (0, cells)
-        };
-        // the bar grows away from the zero line in the middle
+        // both bars grow away from the zero line in the middle: a negative
+        // bar ends at the line, it does not start at the left edge
         let bar = format!(
             "{}│{}",
-            if left > 0 {
-                format!("◀{}{}", "█".repeat(left - 1), " ".repeat(half - left))
+            if cells > 0 && d.value < 0.0 {
+                format!(
+                    "{}◀{}",
+                    " ".repeat(half - cells),
+                    "█".repeat(cells.saturating_sub(1))
+                )
             } else {
                 " ".repeat(half)
             },
-            if right > 0 {
-                format!("{}{}", "█".repeat(right), "░".repeat(half - right))
+            if cells > 0 && d.value >= 0.0 {
+                format!("{}{}", "█".repeat(cells), "░".repeat(half - cells))
             } else {
                 " ".repeat(half)
             }
