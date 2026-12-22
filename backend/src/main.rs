@@ -163,7 +163,7 @@ fn render_cmd(args: &[String], form: Option<String>) -> ExitCode {
         }
     };
 
-    let (mut spec, source) = match &form {
+    let (spec, source) = match &form {
         Some(form) => match read_spec_for(path, form) {
             Ok(v) => v,
             Err(e) => {
