@@ -54,22 +54,42 @@ ai/
 
 ### Two, a matrix: who touches what
 
-For "what does this project do, and what does each action actually touch":
+For "what does this project do, and what does each action actually touch". This is the real structure of **spinip** (8 verbs × 9 modules, computed from the verb branches):
 
 ```text
-动作        解析层   会话层   传输层
-────────────────────────────────
-启动         ●        ●        ●
-连接         ○        ●        ●
-传输                  ●        ●
-关闭                  ○        ●
+动词     cache cidr  prober doh   sites atomic sudo  flush service
+───────────────────────────────────────────────────────────────────
+info     ●     ○
+check    ·     ○     ●      ○
+test     ·     ·     ●      ○     ●
+apply    ·     ·     ·      ·           ●      ○     ○
+host     ·                              ●
+clean    ·                              ●            ○
+site                              ●
+service                                                    ●
 ```
 
-`●` main, `○` key, `·` shared. **A symbol in the cell beats a tick and a cross** — "it touches it" is not a conclusion; "what it does when it touches it" is (this is our [code-structure-matrix](https://github.com/edwinjhlee/ai/blob/main/skills/code-structure-matrix/SKILL.md) approach).
+`●` main, `○` key, `·` shared. **A symbol in the cell beats a tick and a cross** — "it touches it" is not a conclusion; "what it does when it touches it" is.
 
-**A matrix is where ASCII is strongest**: it is a table, so it lines up by itself and it diffs by itself.
+**What this matrix proves**:
 
-**The trap**: keep the column names short (past five Chinese characters the columns lean); rows are verbs, columns are modules — the other way round the reader cannot follow.
+- **`info` cannot reach `doh` / `prober` / `atomic`** — "a bare command probes nothing and never asks for sudo" is not a matter of discipline, it is **structurally out of reach**.
+- **`check` and `apply` share a branch**: `check` returns on the `untouched` path; only `apply` calls `atomic.writeHosts` (→ `sudo.run`) and flushes the resolver cache.
+- **`atomic` is only on the write path**: `host` and `clean` read and clean, they do not write.
+
+**The words in the table, the shape in the diagram** — what each cell actually does goes in a table:
+
+| verb | main module | key coupling | shared reach |
+|---|---|---|---|
+| `info` | `cache.zig` reads the cache | `cidr.zig` expands preset names | — |
+| `check` | `prober.zig` probes and ranks | `cidr.zig` preset table, `doh.zig` dns baseline | `cache.zig` |
+| `apply` | `atomic.zig` writes hosts | `sudo.zig` elevates, once, `flush.zig` flushes the resolver cache | `prober.zig`, `doh.zig`, `cidr.zig`, `cache.zig` |
+
+**A matrix is where ASCII is strongest**: it is a table, so it lines up by itself and it diffs by itself. **The words belong in the table, the shape in the diagram** — what each cell actually does goes in a table; the matrix keeps the shape.
+
+**The trap**: keep the column names short; rows are verbs, columns are modules — the other way round the reader cannot follow.
+
+The method and more examples: [code-structure-matrix](https://github.com/edwinjhlee/ai/blob/main/skills/code-structure-matrix/SKILL.md).
 
 ### Three, boxes: subsystems and dependencies
 

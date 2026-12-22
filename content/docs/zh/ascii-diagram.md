@@ -54,22 +54,42 @@ ai/
 
 ### 二、可达性矩阵 —— 谁碰谁
 
-讲一个项目"有哪几个动作、每个动作碰到哪几块代码"：
+讲一个项目"有哪几个动作、每个动作碰到哪几块代码"。这是 **spinip** 这个仓的真实结构（8 个动词 × 9 个模块，数据是从动词分支算出来的）：
 
 ```text
-动作        解析层   会话层   传输层
-────────────────────────────────
-启动         ●        ●        ●
-连接         ○        ●        ●
-传输                  ●        ●
-关闭                  ○        ●
+动词     cache cidr  prober doh   sites atomic sudo  flush service
+───────────────────────────────────────────────────────────────────
+info     ●     ○
+check    ·     ○     ●      ○
+test     ·     ·     ●      ○     ●
+apply    ·     ·     ·      ·           ●      ○     ○
+host     ·                              ●
+clean    ·                              ●            ○
+site                              ●
+service                                                    ●
 ```
 
-`●` 主体、`○` 关键、`·` 共用。**格子里的符号比勾和叉有信息**——"碰到了"不是结论，"碰到了干什么"才是（见 [code-structure-matrix](https://github.com/edwinjhlee/ai/blob/main/skills/code-structure-matrix/SKILL.md)）。
+`●` 主体、`○` 关键、`·` 共用。**格子里的符号比勾和叉有信息**——"碰到了"不是结论，"碰到了干什么"才是。
 
-**矩阵是 ASCII 的强项**：它就是一个表格，天然对齐，天然能 diff。
+**这张矩阵能证明的事**：
+
+- **`info` 到不了 `doh` / `prober` / `atomic`** —— "裸命令零探测、零 sudo"不是靠自觉，是**结构上到不了**。
+- **`check` 与 `apply` 同一分支**：`check` 走 `untouched` 分支就返回；只有 `apply` 调 `atomic.writeHosts`（→ `sudo.run`）并 flush 解析缓存。
+- **`atomic` 只在写路径上**：`host` / `clean` 是读与清理，不写。
+
+**词在表里，形状在图里** —— 每个格子具体"碰到了干什么"，写在表格里：
+
+| 动词 | 主体模块 | 关键耦合 | 共用触达 |
+|---|---|---|---|
+| `info` | `cache.zig` 读缓存 | `cidr.zig` 展开预设名 | — |
+| `check` | `prober.zig` 探测与排名 | `cidr.zig` 预设表、`doh.zig` dns 基线 | `cache.zig` |
+| `apply` | `atomic.zig` 写 hosts | `sudo.zig` 提权只此一步、`flush.zig` 刷新解析缓存 | `prober.zig`、`doh.zig`、`cidr.zig`、`cache.zig` |
+
+**矩阵是 ASCII 的强项**：它就是一个表格，天然对齐，天然能 diff。**词留给表格，形状留给图**——每个格子具体"碰到了干什么"，写在表格里；矩阵只留形状。
 
 **坑**：列名要短（超过五个汉字，列就歪了）；行名是动词、列名是模块——反过来读者接不上。
+
+方法与更多例子见 [code-structure-matrix](https://github.com/edwinjhlee/ai/blob/main/skills/code-structure-matrix/SKILL.md)。
 
 ### 三、框图 —— 子系统与依赖
 
