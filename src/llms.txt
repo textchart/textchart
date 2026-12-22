@@ -13,6 +13,7 @@ The site: https://textchart.github.io
 - https://textchart.github.io/docs/rules/ — the traps that have actually bitten us, and the fix for each
 - https://textchart.github.io/docs/practice/ — one statistics table through three places
 - https://textchart.github.io/docs/limits/ — where characters stop working, and what to use instead (draw)
+- https://textchart.github.io/docs/ascii-diagram/ — architecture diagrams, trees and matrices in box-drawing characters
 - Chinese: https://textchart.github.io/zh/ and https://textchart.github.io/zh/docs/
 
 ## The skill (for agents)

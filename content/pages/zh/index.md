@@ -94,7 +94,7 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
 
 - **[手里有一堆数，字符能画成哪几种样子](/zh/docs/textchart/)** —— 第一篇：十二种形式，按你手里的数据来挑
 - **[同一批形式，用 emoji 画](/zh/docs/emojichart/)** —— 第二篇：每一种形式的 emoji 版，与 emoji 的代价
-- **[折线图别手搓：asciigraph](/zh/docs/asciigraph/)** —— 第三篇：ASCII 折线图的现成库
+- **[用 ASCII 画结构图](/zh/docs/ascii-diagram/)** —— 第三篇：框线字符画架构图、树与矩阵
 - **[画得对，读者才不会看错](/zh/docs/rules/)** —— 十二条真咬过人的坑，和它们各自的解法
 - **[release notes、issue、README：图分别该放哪](/zh/docs/practice/)** —— 实战：同一份数据的四个去处
 - **[什么时候字符图不够用](/zh/docs/limits/)** —— 它的边界在哪，那里该换成什么

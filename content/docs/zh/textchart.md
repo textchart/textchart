@@ -277,6 +277,53 @@ order: 1
 
 ---
 
+## 折线：用库，别手搓
+
+字符图里最难的是折线——它要带**斜率**（斜率是信息），而手搓的折线又丑又不准。我们手写过一次，比库难看，量出来还不准。
+
+现成的有两个：
+
+**Go 的 [asciigraph](https://github.com/guptarohit/asciigraph)** —— 有 CLI，零依赖：
+
+```console
+$ go install github.com/guptarohit/asciigraph/cmd/asciigraph@latest
+$ printf '4.8\n5.3\n6.1\n7.2\n8.4\n7.8\n7.1\n6.6\n' \
+    | asciigraph -c "tun 套件的测试耗时（分钟）" -w 44 -h 8
+```
+
+```text
+ 8.36 ┤                       ╭──╮
+ 7.91 ┤                     ╭─╯  ╰───╮
+ 7.47 ┤                   ╭─╯        ╰───╮
+ 7.02 ┤                ╭──╯              ╰────╮
+ 6.58 ┤              ╭─╯                      ╰───
+ 6.13 ┤           ╭──╯
+ 5.69 ┤        ╭──╯
+ 5.24 ┤   ╭────╯
+ 4.80 ┼───╯
+          tun 套件的测试耗时（分钟）
+```
+
+输入是**一行一个数**（不是一行一串）。常用参数：`-w` 宽（列）、`-h` 高（行）、`-c` 标题、`-p` y 轴刻度的小数位。
+
+**npm 的 [asciichart](https://www.npmjs.com/package/asciichart)** —— JS 原创，asciigraph 是它的移植：
+
+```js
+import asciichart from 'asciichart';
+console.log(asciichart.plot([4.8, 5.3, 6.1, 7.2, 8.4, 7.8, 7.1, 6.6]));
+```
+
+```text
+       8.40 ┤   ╭─╮
+       7.20 ┤  ╭╯ ╰─
+       6.00 ┤ ╭╯
+       4.80 ┼─╯
+```
+
+> 坑：**crates.io 上那个同名的 `asciichart` 是空壳** —— 0.1.0 全文只有一个 `2 + 2 == 4` 的测试。
+
+还有一句：**一列 sparkline 抵得上一叠折线图**。要横向比较很多条序列，还是回上面那个 sparkline；只有一条序列、而且它本身就是主角时，才用折线。
+
 ## 挑形式的最后一步
 
 1. **精确值 + 比例感，用表格嵌条**（表格本来就该给精确值）。终端里想放表格，用 `--cell` 拿到那一格该有的字符：

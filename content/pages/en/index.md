@@ -94,7 +94,7 @@ desc: "An SVG chart needs a renderer and a network; CI output, commit messages a
 
 - **[What your numbers can look like in characters](/docs/textchart/)** — first: twelve forms, picked by the shape of your data
 - **[The same forms, drawn with emoji](/docs/emojichart/)** — second: every form in emoji, and what emoji costs
-- **[Do not hand-roll a line chart: asciigraph](/docs/asciigraph/)** — third: the ready-made ASCII line chart libraries
+- **[Drawing structure in ASCII](/docs/ascii-diagram/)** — third: architecture diagrams, trees and matrices in box-drawing characters
 - **[Draw it so nobody reads it wrong](/docs/rules/)** — twelve traps that have bitten us, and the fix for each
 - **[release notes, issues, READMEs: where the chart goes](/docs/practice/)** — one dataset, four places
 - **[When characters are not enough](/docs/limits/)** — where it stops working, and what to use there instead
