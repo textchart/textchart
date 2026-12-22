@@ -5,7 +5,7 @@ group: guide
 order: 2
 ---
 
-# 实战：一张发版统计表走完三个地方
+
 
 例子是一个 Go 项目（`gonet`）的真实统计：开发 / 测试 / 构建各多少行。**那个仓是私有的**，所以数字只能在这儿看，链接对外是打不开的——这也是一条提醒：拿真实数字举例之前，先想清楚读者能不能核对。
 
@@ -50,13 +50,13 @@ order: 2
 
 **终端**（发版脚本跑完当场看）—— 字符后端：
 
-{{demo:gonet-code-stats}}
+{{fig:gonet-code-stats}}
 
 数据：{{datalink:gonet-code-stats}}
 
 **release notes**（GitHub 渲染得出来）—— 同一份文档的 SVG：
 
-{{draw:gonet-code-stats}}
+{{fig:draw:gonet-code-stats}}
 
 **表格**（README 里的那张表）—— 精确值永远在：
 
@@ -73,7 +73,7 @@ order: 2
 
 「构成」比「排行」更常用——三个类别加起来是什么形状，一条堆叠条就够：
 
-{{demo:gonet-share}}
+{{fig:gonet-share}}
 
 数据：{{datalink:gonet-share}}
 
@@ -81,7 +81,7 @@ order: 2
 
 表格存成快照（`docs/stats/v0.6.0.md`），发版多了就有了序列。那时同一份脚本可以再吐一份 sparkline 的 spec：
 
-{{demo:build-times}}
+{{fig:build-times}}
 
 （上例是形状示例。真实的趋势要等快照攒够。）
 

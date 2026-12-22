@@ -5,7 +5,7 @@ group: guide
 order: 1
 ---
 
-# How data survives in text
+
 
 ## The question is not "can you draw it" but "can it get there"
 

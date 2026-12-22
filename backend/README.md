@@ -17,6 +17,7 @@ $ ./target/release/textchart render ../demos/gonet-code-stats.json
 | `--mode block\|emoji` | block glyphs (safe in a code block) or emoji (for a table cell) |
 | `--width N` | the width of the drawn area, in cells |
 | `--cell` | print the bar glyphs only — the label and the numbers get their own table columns |
+| `--mini` | print the shape only: no value columns, no legend |
 | `--no-legend` | leave the legend out |
 | `--with-source` | append the source document, so the data is never lost |
 

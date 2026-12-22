@@ -3,54 +3,50 @@ title: "textchart — data keeps its shape in plain text"
 desc: "A chart does not have to be a picture: SVG where there is a renderer, characters in terminals, logs, diffs and mail, where nothing needs to load."
 ---
 
-# A chart does not have to be a picture
+<section class="hero">
+  <h1>A chart does not have to be a picture<br><span class="accent">Data keeps its shape in plain text</span></h1>
+  <p class="sub">Terminals, logs, git diffs and plain-text mail have no renderer — there you draw with characters, and it holds up with nothing loaded.</p>
+  <div class="installbox">
+    <code>git clone https://github.com/textchart/textchart.github.io</code>
+    <button class="copy" data-copy="git clone https://github.com/textchart/textchart.github.io &amp;&amp; cd textchart.github.io/backend &amp;&amp; cargo build --release" data-copied="Copied">Copy</button>
+  </div>
+  <p class="alt-install">Not on crates.io or npm yet — run it from the source: <code>./target/release/textchart render ../demos/gonet-code-stats.json</code></p>
+</section>
 
-**The same data can be drawn four ways. The numbers are only written once.**
-
-Where there is a renderer and a network, use SVG. A terminal, a log, a git diff, a plain-text mail has no renderer — there you draw with characters, and it holds up with nothing loaded.
-
-## You can use it today
-
-```bash
-git clone https://github.com/textchart/textchart.github.io
-cd textchart.github.io/backend
-cargo build --release
-./target/release/textchart render ../demos/gonet-code-stats.json
-```
-
-```text
-开发 ███████████████████░░░░░     10,192   42.9%
-测试 ████████████████████████     12,841   54.1%
-构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
-```
-
-The input is a JSON document (a **spec**), the output is characters. `--mode emoji --cell` for a table cell, `--with-source` to carry the data along with the picture.
-
-> Not published to crates.io or npm yet (the names are taken), so run it from the source for now.
+<div class="hero-points">
+  <div class="point"><span class="ic">▚</span>You can draw where there is no renderer — characters need no network and no browser.</div>
+  <div class="point"><span class="ic">▚</span>One data document, four backends reading it: SVG, characters, mermaid source, a line.</div>
+  <div class="point"><span class="ic">▚</span>The numbers always travel next to the chart — characters are lossy, and a shape alone is useless.</div>
+</div>
 
 ## One dataset, four backends
 
-Below is the test duration of the `tun` suite over eight consecutive builds (sample data).
+<p class="fig-note">The test duration of the <code>tun</code> suite over eight consecutive builds (sample data). All four read the same document.</p>
 
-**textchart — characters**
+<div class="compare">
+  <div class="compare-cell">
+    <p class="fig-label">Characters <span class="k">textchart</span></p>
+    {{chart:build-duration}}
+    <p class="compare-note">Characters only. Holds up in a terminal, a log, a diff.</p>
+  </div>
+  <div class="compare-cell">
+    <p class="fig-label">A line <span class="k">asciichart</span></p>
+    {{chart:asciichart:build-duration}}
+    <p class="compare-note">An existing library — hand-rolled lines are uglier and less accurate.</p>
+  </div>
+  <div class="compare-cell">
+    <p class="fig-label">Source <span class="k">mermaid</span></p>
+    {{chart:mermaid:build-duration}}
+    <p class="compare-note">mermaid is text already, so it can be reviewed in a pull request.</p>
+  </div>
+  <div class="compare-cell">
+    <p class="fig-label">SVG <span class="k">draw</span></p>
+    {{chart:draw:build-duration}}
+    <p class="compare-note">Interactive, with a scale; the data is in the link, so it is reversible.</p>
+  </div>
+</div>
 
-{{demo:build-duration}}
-
-**asciichart — a line**
-
-{{asciichart:build-duration}}
-
-**mermaid — source**
-
-{{mermaid:build-duration}}
-
-**draw — SVG**
-
-{{draw:build-duration}}
-
-All four read the same numbers: a high of 8.4, a low of 4.8, 6.6 at the end. The characters give the shape, asciichart gives the line, mermaid gives source you can review in a pull request, draw gives a chart you can re-parameterise.
-
-**The data itself** — the one document every backend reads · {{datalink:build-duration}}
+<p class="fig-note">All four read the same numbers: a high of 8.4, a low of 4.8, 6.6 at the end. <strong>The data itself</strong> — the one document every backend reads · {{datalink:build-duration}}</p>
 
 ## One rule runs through all of it
 

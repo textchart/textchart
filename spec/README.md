@@ -161,6 +161,7 @@ $ textchart render demos/gonet-code-stats.json
 
 $ textchart render demos/gonet-code-stats.json --mode emoji
 $ textchart render demos/gonet-code-stats.json --mode emoji --cell   # just the bar, for a table cell
+$ textchart render demos/gonet-code-stats.json --mini               # the shape only: no numbers, no legend
 $ textchart render demos/gonet-code-stats.json --with-source         # the chart and the document
 $ textchart validate demos/gonet-code-stats.json
 $ textchart kinds
@@ -169,6 +170,10 @@ $ textchart kinds
 `--cell` prints the bar glyphs and nothing else, so the label and the numbers
 can sit in their own table columns — which is the "bar inside a table" form
 the whole site is built around.
+
+`--mini` prints the shape and nothing else: no value columns, no legend. It is
+what an index of forms wants — the numbers belong to the section below, not to
+the thumbnail.
 
 ## See also
 

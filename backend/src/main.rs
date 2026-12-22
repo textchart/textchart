@@ -47,7 +47,8 @@ OPTIONS
     --no-legend          leave the legend out
     --with-source        append the source document, so the data is never lost
     --cell               print the bar glyphs only, for a table cell that has
-                         its own columns for the label and the numbers"
+                         its own columns for the label and the numbers
+    --mini               print the shape only: no value columns, no legend"
         .to_string()
 }
 
@@ -88,6 +89,7 @@ fn render_cmd(args: &[String]) -> ExitCode {
             }
             "--no-legend" => opts.legend = false,
             "--cell" => opts.cell = true,
+            "--mini" => opts.mini = true,
             "--with-source" => with_source = true,
             other => {
                 if other.starts_with("--") {

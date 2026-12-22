@@ -1,0 +1,5 @@
+           linux  darwin windows
+按行统计       ✓       ✓       ✓
+表格嵌条       ✓       ▲       ✗
+热力网格       ✓       ✓       ✗
+legend: ✓ ok · ▲ warn · ✗ no

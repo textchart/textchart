@@ -5,12 +5,62 @@ group: reference
 order: 1
 ---
 
-# 形式目录
+
 
 十二种。每一段都是后端自己的输出，不是手摆的样例——站点构建时重新跑一遍字符后端，页面上的图就是它今天画出来的东西。
 
 每种形式在 spec 里是同一个形状：`{"type": "<形式>", …}`。
 
+<div class="gallery">
+  <a class="gallery-cell" href="#1-横条--排行占比">
+    <p class="fig-label">横条 <span class="k">bar</span></p>
+    {{chart:gonet-code-stats::mini}}
+  </a>
+  <a class="gallery-cell" href="#2-堆叠条--构成">
+    <p class="fig-label">堆叠条 <span class="k">stacked</span></p>
+    {{chart:gonet-share::mini}}
+  </a>
+  <a class="gallery-cell" href="#3-迷你趋势sparkline--表格里最值钱的一种">
+    <p class="fig-label">迷你趋势 <span class="k">sparkline</span></p>
+    {{chart:build-times::mini}}
+  </a>
+  <a class="gallery-cell" href="#4-点图--离散数据的分布">
+    <p class="fig-label">点图 <span class="k">dot</span></p>
+    {{chart:scatter::mini}}
+  </a>
+  <a class="gallery-cell" href="#5-热力网格--二维分布">
+    <p class="fig-label">热力网格 <span class="k">heatmap</span></p>
+    {{chart:commit-hours::mini}}
+  </a>
+  <a class="gallery-cell" href="#6-象形图--计数">
+    <p class="fig-label">象形图 <span class="k">pictogram</span></p>
+    {{chart:release-cadence::mini}}
+  </a>
+  <a class="gallery-cell" href="#7-状态矩阵--特征--平台">
+    <p class="fig-label">状态矩阵 <span class="k">matrix</span></p>
+    {{chart:platform-matrix::mini}}
+  </a>
+  <a class="gallery-cell" href="#8-文本甘特--排期">
+    <p class="fig-label">文本甘特 <span class="k">gantt</span></p>
+    {{chart:roadmap::mini}}
+  </a>
+  <a class="gallery-cell" href="#9-子弹图--值对目标">
+    <p class="fig-label">子弹图 <span class="k">bullet</span></p>
+    {{chart:gonet-ratio::mini}}
+  </a>
+  <a class="gallery-cell" href="#10-发散条--有正负的变化">
+    <p class="fig-label">发散条 <span class="k">diverging</span></p>
+    {{chart:latency-sla::mini}}
+  </a>
+  <a class="gallery-cell" href="#11-漏斗--逐级流失">
+    <p class="fig-label">漏斗 <span class="k">funnel</span></p>
+    {{chart:funnel::mini}}
+  </a>
+  <a class="gallery-cell" href="#12-箱线图--分布">
+    <p class="fig-label">箱线图 <span class="k">boxplot</span></p>
+    {{chart:response-times::mini}}
+  </a>
+</div>
 ## 名字对照表
 
 | 形式 | spec 的 `type` | draw 有没有对应 |
@@ -32,9 +82,9 @@ order: 1
 
 ---
 
-## 1. 横条 —— 排行、占比
+## 1. 横条 —— 排行、占比 <span class="chip-type">bar</span>
 
-{{demo:gonet-code-stats}}
+{{fig:gonet-code-stats}}
 
 数据：{{datalink:gonet-code-stats}}
 
@@ -46,9 +96,9 @@ order: 1
 
 ---
 
-## 2. 堆叠条 —— 构成
+## 2. 堆叠条 —— 构成 <span class="chip-type">stacked</span>
 
-{{demo:gonet-share}}
+{{fig:gonet-share}}
 
 数据：{{datalink:gonet-share}}
 
@@ -60,9 +110,9 @@ order: 1
 
 ---
 
-## 3. 迷你趋势（sparkline）—— 表格里最值钱的一种
+## 3. 迷你趋势（sparkline）—— 表格里最值钱的一种 <span class="chip-type">sparkline</span>
 
-{{demo:build-times}}
+{{fig:build-times}}
 
 数据：{{datalink:build-times}}
 
@@ -76,9 +126,9 @@ order: 1
 
 ---
 
-## 4. 点图 —— 离散数据的分布
+## 4. 点图 —— 离散数据的分布 <span class="chip-type">dot</span>
 
-{{demo:scatter}}
+{{fig:scatter}}
 
 数据：{{datalink:scatter}}
 
@@ -90,9 +140,9 @@ order: 1
 
 ---
 
-## 5. 热力网格 —— 二维分布
+## 5. 热力网格 —— 二维分布 <span class="chip-type">heatmap</span>
 
-{{demo:commit-hours}}
+{{fig:commit-hours}}
 
 数据：{{datalink:commit-hours}}
 
@@ -110,9 +160,9 @@ order: 1
 
 ---
 
-## 6. 象形图 —— 计数
+## 6. 象形图 —— 计数 <span class="chip-type">pictogram</span>
 
-{{demo:release-cadence}}
+{{fig:release-cadence}}
 
 数据：{{datalink:release-cadence}}
 
@@ -124,9 +174,9 @@ order: 1
 
 ---
 
-## 7. 状态矩阵 —— 特征 × 平台
+## 7. 状态矩阵 —— 特征 × 平台 <span class="chip-type">matrix</span>
 
-{{demo:platform-matrix}}
+{{fig:platform-matrix}}
 
 数据：{{datalink:platform-matrix}}
 
@@ -138,9 +188,9 @@ order: 1
 
 ---
 
-## 8. 文本甘特 —— 排期
+## 8. 文本甘特 —— 排期 <span class="chip-type">gantt</span>
 
-{{demo:roadmap}}
+{{fig:roadmap}}
 
 数据：{{datalink:roadmap}}
 
@@ -152,9 +202,9 @@ order: 1
 
 ---
 
-## 9. 子弹图 —— 值对目标
+## 9. 子弹图 —— 值对目标 <span class="chip-type">bullet</span>
 
-{{demo:gonet-ratio}}
+{{fig:gonet-ratio}}
 
 数据：{{datalink:gonet-ratio}}
 
@@ -166,9 +216,9 @@ order: 1
 
 ---
 
-## 10. 发散条 —— 有正负的变化
+## 10. 发散条 —— 有正负的变化 <span class="chip-type">diverging</span>
 
-{{demo:latency-sla}}
+{{fig:latency-sla}}
 
 数据：{{datalink:latency-sla}}
 
@@ -180,9 +230,9 @@ order: 1
 
 ---
 
-## 11. 漏斗 —— 逐级流失
+## 11. 漏斗 —— 逐级流失 <span class="chip-type">funnel</span>
 
-{{demo:funnel}}
+{{fig:funnel}}
 
 数据：{{datalink:funnel}}
 
@@ -194,9 +244,9 @@ order: 1
 
 ---
 
-## 12. 箱线图 —— 分布
+## 12. 箱线图 —— 分布 <span class="chip-type">boxplot</span>
 
-{{demo:response-times}}
+{{fig:response-times}}
 
 数据：{{datalink:response-times}}
 

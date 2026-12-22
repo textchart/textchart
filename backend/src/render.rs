@@ -34,6 +34,9 @@ pub struct Options {
     /// Output only the bar glyphs, for a table cell that has its own columns
     /// for the label and the numbers.
     pub cell: bool,
+    /// Output the shape only: no value columns, no legend. For an index of
+    /// forms, where the numbers live in the section below.
+    pub mini: bool,
 }
 
 impl Default for Options {
@@ -43,6 +46,7 @@ impl Default for Options {
             width: 24,
             legend: true,
             cell: false,
+            mini: false,
         }
     }
 }
@@ -196,6 +200,10 @@ fn render_bar(spec: &Spec, opts: &Options) -> String {
             continue;
         }
         let share = if data.len() > 1 { total } else { max };
+        if opts.mini {
+            out.push_str(&format!("{} {}\n", pad_right(&d.label, label_w), bar));
+            continue;
+        }
         out.push_str(&format!(
             "{} {} {} {}\n",
             pad_right(&d.label, label_w),
@@ -220,7 +228,7 @@ fn render_stacked(spec: &Spec, opts: &Options) -> String {
     }
     let mut out = String::new();
     out.push_str(&format!("{bar}\n"));
-    if opts.legend {
+    if opts.legend && !opts.mini {
         let legend: Vec<String> = data
             .iter()
             .enumerate()
@@ -241,7 +249,7 @@ fn render_stacked(spec: &Spec, opts: &Options) -> String {
 
 // ---------------------------------------------------------------- sparkline
 
-fn render_sparkline(spec: &Spec, _opts: &Options) -> String {
+fn render_sparkline(spec: &Spec, opts: &Options) -> String {
     let series = spec.series.as_ref().unwrap();
     let label_w = series
         .iter()
@@ -252,6 +260,14 @@ fn render_sparkline(spec: &Spec, _opts: &Options) -> String {
     for s in series {
         let (min, max) = extent(&s.values);
         let spark: String = s.values.iter().map(|v| spark_glyph(*v, min, max)).collect();
+        if opts.mini {
+            out.push_str(&format!(
+                "{} {}\n",
+                pad_right(s.name.as_deref().unwrap_or(""), label_w),
+                spark
+            ));
+            continue;
+        }
         let last = s.values.last().copied().unwrap_or(0.0);
         out.push_str(&format!(
             "{} {} {}  [{} – {}]\n",
@@ -400,6 +416,14 @@ fn render_pictogram(spec: &Spec, opts: &Options) -> String {
         } else {
             0
         };
+        if opts.mini {
+            out.push_str(&format!(
+                "{} {}\n",
+                pad_right(&r.label, label_w),
+                glyph.repeat(n.min(24))
+            ));
+            continue;
+        }
         out.push_str(&format!(
             "{} {} {}\n",
             pad_right(&r.label, label_w),
@@ -407,7 +431,7 @@ fn render_pictogram(spec: &Spec, opts: &Options) -> String {
             pad_left(&fmt_num(value), 10)
         ));
     }
-    if opts.legend {
+    if opts.legend && !opts.mini {
         out.push_str(&format!("legend: 1 {glyph} = {}\n", fmt_num(unit)));
     }
     out.trim_end().to_string()
@@ -539,6 +563,14 @@ fn render_bullet(spec: &Spec, opts: &Options) -> String {
         while bar.len() < opts.width {
             bar.push('░');
         }
+        if opts.mini {
+            out.push_str(&format!(
+                "{} {}\n",
+                pad_right(&r.label, label_w),
+                bar.into_iter().collect::<String>()
+            ));
+            continue;
+        }
         out.push_str(&format!(
             "{} {} {}  target {}  max {}\n",
             pad_right(&r.label, label_w),
@@ -582,6 +614,10 @@ fn render_diverging(spec: &Spec, opts: &Options) -> String {
                 " ".repeat(half)
             }
         );
+        if opts.mini {
+            out.push_str(&format!("{} {}\n", pad_right(&d.label, label_w), bar));
+            continue;
+        }
         out.push_str(&format!(
             "{} {} {}\n",
             pad_right(&d.label, label_w),
@@ -601,6 +637,14 @@ fn render_funnel(spec: &Spec, opts: &Options) -> String {
     let mut out = String::new();
     for d in data {
         let cells = bar_cells(d.value, top, opts.width);
+        if opts.mini {
+            out.push_str(&format!(
+                "{} {}\n",
+                pad_right(&d.label, label_w),
+                "█".repeat(cells)
+            ));
+            continue;
+        }
         out.push_str(&format!(
             "{} {} {}\n",
             pad_right(&d.label, label_w),

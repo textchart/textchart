@@ -5,12 +5,62 @@ group: reference
 order: 1
 ---
 
-# The catalog of forms
+
 
 Twelve of them. Every block below is the backend's own output, not a hand-placed sample — the site build re-runs the character backend, so the chart on the page is what it draws today.
 
 Each form is one shape in the spec: `{"type": "<form>", …}`.
 
+<div class="gallery">
+  <a class="gallery-cell" href="#1-bar--ranking-shares">
+    <p class="fig-label">Bar <span class="k">bar</span></p>
+    {{chart:gonet-code-stats::mini}}
+  </a>
+  <a class="gallery-cell" href="#2-stacked-bar--composition">
+    <p class="fig-label">Stacked bar <span class="k">stacked</span></p>
+    {{chart:gonet-share::mini}}
+  </a>
+  <a class="gallery-cell" href="#3-sparkline--the-most-valuable-one-in-a-table">
+    <p class="fig-label">Sparkline <span class="k">sparkline</span></p>
+    {{chart:build-times::mini}}
+  </a>
+  <a class="gallery-cell" href="#4-dot-plot--the-distribution-of-discrete-data">
+    <p class="fig-label">Dot plot <span class="k">dot</span></p>
+    {{chart:scatter::mini}}
+  </a>
+  <a class="gallery-cell" href="#5-heatmap--a-two-dimensional-spread">
+    <p class="fig-label">Heatmap <span class="k">heatmap</span></p>
+    {{chart:commit-hours::mini}}
+  </a>
+  <a class="gallery-cell" href="#6-pictogram--counting">
+    <p class="fig-label">Pictogram <span class="k">pictogram</span></p>
+    {{chart:release-cadence::mini}}
+  </a>
+  <a class="gallery-cell" href="#7-state-matrix--feature-against-platform">
+    <p class="fig-label">State matrix <span class="k">matrix</span></p>
+    {{chart:platform-matrix::mini}}
+  </a>
+  <a class="gallery-cell" href="#8-text-gantt--a-schedule">
+    <p class="fig-label">Text gantt <span class="k">gantt</span></p>
+    {{chart:roadmap::mini}}
+  </a>
+  <a class="gallery-cell" href="#9-bullet-graph--a-value-against-a-target">
+    <p class="fig-label">Bullet graph <span class="k">bullet</span></p>
+    {{chart:gonet-ratio::mini}}
+  </a>
+  <a class="gallery-cell" href="#10-diverging-bar--change-with-a-sign">
+    <p class="fig-label">Diverging bar <span class="k">diverging</span></p>
+    {{chart:latency-sla::mini}}
+  </a>
+  <a class="gallery-cell" href="#11-funnel--step-by-step-loss">
+    <p class="fig-label">Funnel <span class="k">funnel</span></p>
+    {{chart:funnel::mini}}
+  </a>
+  <a class="gallery-cell" href="#12-box-plot--a-distribution">
+    <p class="fig-label">Box plot <span class="k">boxplot</span></p>
+    {{chart:response-times::mini}}
+  </a>
+</div>
 ## The names
 
 | form | `type` in the spec | draw has one |
@@ -32,9 +82,9 @@ The full field list is in [`spec/README.md`](https://github.com/textchart/textch
 
 ---
 
-## 1. Bar — ranking, shares
+## 1. Bar — ranking, shares <span class="chip-type">bar</span>
 
-{{demo:gonet-code-stats}}
+{{fig:gonet-code-stats}}
 
 Data: {{datalink:gonet-code-stats}}
 
@@ -46,9 +96,9 @@ Data: {{datalink:gonet-code-stats}}
 
 ---
 
-## 2. Stacked bar — composition
+## 2. Stacked bar — composition <span class="chip-type">stacked</span>
 
-{{demo:gonet-share}}
+{{fig:gonet-share}}
 
 Data: {{datalink:gonet-share}}
 
@@ -60,9 +110,9 @@ Data: {{datalink:gonet-share}}
 
 ---
 
-## 3. Sparkline — the most valuable one in a table
+## 3. Sparkline — the most valuable one in a table <span class="chip-type">sparkline</span>
 
-{{demo:build-times}}
+{{fig:build-times}}
 
 Data: {{datalink:build-times}}
 
@@ -76,9 +126,9 @@ Data: {{datalink:build-times}}
 
 ---
 
-## 4. Dot plot — the distribution of discrete data
+## 4. Dot plot — the distribution of discrete data <span class="chip-type">dot</span>
 
-{{demo:scatter}}
+{{fig:scatter}}
 
 Data: {{datalink:scatter}}
 
@@ -90,9 +140,9 @@ Data: {{datalink:scatter}}
 
 ---
 
-## 5. Heatmap — a two-dimensional spread
+## 5. Heatmap — a two-dimensional spread <span class="chip-type">heatmap</span>
 
-{{demo:commit-hours}}
+{{fig:commit-hours}}
 
 Data: {{datalink:commit-hours}}
 
@@ -110,9 +160,9 @@ Data: {{datalink:commit-hours}}
 
 ---
 
-## 6. Pictogram — counting
+## 6. Pictogram — counting <span class="chip-type">pictogram</span>
 
-{{demo:release-cadence}}
+{{fig:release-cadence}}
 
 Data: {{datalink:release-cadence}}
 
@@ -124,9 +174,9 @@ Data: {{datalink:release-cadence}}
 
 ---
 
-## 7. State matrix — feature against platform
+## 7. State matrix — feature against platform <span class="chip-type">matrix</span>
 
-{{demo:platform-matrix}}
+{{fig:platform-matrix}}
 
 Data: {{datalink:platform-matrix}}
 
@@ -138,9 +188,9 @@ Data: {{datalink:platform-matrix}}
 
 ---
 
-## 8. Text gantt — a schedule
+## 8. Text gantt — a schedule <span class="chip-type">gantt</span>
 
-{{demo:roadmap}}
+{{fig:roadmap}}
 
 Data: {{datalink:roadmap}}
 
@@ -152,9 +202,9 @@ Data: {{datalink:roadmap}}
 
 ---
 
-## 9. Bullet graph — a value against a target
+## 9. Bullet graph — a value against a target <span class="chip-type">bullet</span>
 
-{{demo:gonet-ratio}}
+{{fig:gonet-ratio}}
 
 Data: {{datalink:gonet-ratio}}
 
@@ -166,9 +216,9 @@ Data: {{datalink:gonet-ratio}}
 
 ---
 
-## 10. Diverging bar — change with a sign
+## 10. Diverging bar — change with a sign <span class="chip-type">diverging</span>
 
-{{demo:latency-sla}}
+{{fig:latency-sla}}
 
 Data: {{datalink:latency-sla}}
 
@@ -180,9 +230,9 @@ Data: {{datalink:latency-sla}}
 
 ---
 
-## 11. Funnel — step by step loss
+## 11. Funnel — step by step loss <span class="chip-type">funnel</span>
 
-{{demo:funnel}}
+{{fig:funnel}}
 
 Data: {{datalink:funnel}}
 
@@ -194,9 +244,9 @@ Data: {{datalink:funnel}}
 
 ---
 
-## 12. Box plot — a distribution
+## 12. Box plot — a distribution <span class="chip-type">boxplot</span>
 
-{{demo:response-times}}
+{{fig:response-times}}
 
 Data: {{datalink:response-times}}
 

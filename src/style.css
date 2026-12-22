@@ -569,3 +569,158 @@ footer {
 }
 
 .prose .chart-img + p { margin-top: 0; }
+
+/* ---------- figures: a chart is a designed block, not a code dump ---------- */
+
+/* a chart with its caption — the unit the pages are built from */
+.fig { margin: 0 0 24px; }
+
+.fig-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.fig-label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 0;
+}
+
+.fig-note {
+  font-size: 12.5px;
+  color: var(--faint);
+  margin: 0;
+}
+
+.fig-body {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(35, 25, 60, .04);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fig-body pre {
+  margin: 0;
+  background: none;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.fig-body pre code { background: none; padding: 0; font-size: inherit; }
+
+.fig-body--img { padding: 10px; }
+.fig-body--img img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+
+/* a figure that carries its own caption line above the glyphs */
+.fig--inline { margin: 0 0 8px; }
+.fig--inline .fig-body { padding: 12px 14px; }
+
+/* the type string, shown as a chip next to a form's name */
+.chip-type {
+  display: inline-block;
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 1px 8px;
+  vertical-align: 3px;
+  margin-left: 8px;
+}
+
+/* ---------- comparison: one dataset, several renderers ---------- */
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 0 0 26px;
+}
+
+.compare-cell {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(35, 25, 60, .04);
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-cell .fig-label { margin-bottom: 10px; display: flex; align-items: baseline; gap: 8px; }
+.compare-cell .fig-label .k {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--faint);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.compare-cell .fig-body { box-shadow: none; background: var(--surface-2); padding: 12px 14px; }
+.compare-cell .fig-body pre { font-size: 12.5px; line-height: 1.55; }
+.compare-cell .fig-body--img { background: var(--surface-2); }
+.compare-cell .compare-note {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ---------- gallery: every form at a glance ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.gallery-cell {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px rgba(35, 25, 60, .04);
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.gallery-cell:hover { background: var(--surface-2); }
+
+.gallery-cell .fig-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.gallery-cell .fig-label .k {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--faint);
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 1px 7px;
+}
+
+.gallery-cell .fig-body {
+  box-shadow: none;
+  background: var(--surface-2);
+  padding: 10px 12px;
+}
+
+.gallery-cell .fig-body pre { font-size: 11.5px; line-height: 1.5; }
+.gallery-cell .fig-body--img { background: var(--surface-2); padding: 6px; }
+
+/* the landing page leads with the claim, then shows it */
+.landing .hero { text-align: left; max-width: 720px; }
+.landing .hero h1 { font-size: 38px; }
+.landing .hero .sub { margin: 0 0 22px; }
+.landing .installbox { max-width: 100%; margin: 0 0 8px; }
+.landing .hero-points { max-width: 100%; margin: 20px 0 0; }

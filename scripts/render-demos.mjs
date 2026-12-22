@@ -44,6 +44,9 @@ for (const file of specs) {
   const name = file.replace(/\.json$/, '');
   const out = execFileSync(bin, ['render', join(DEMOS, file)], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.txt`), out.trimEnd() + '\n');
+  // the shape alone, for the gallery: no value columns, no legend
+  const mini = execFileSync(bin, ['render', join(DEMOS, file), '--mini'], { encoding: 'utf8' });
+  writeFileSync(join(OUT, `${name}.mini.txt`), mini.trimEnd() + '\n');
   count += 1;
 }
 

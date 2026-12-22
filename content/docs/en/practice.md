@@ -5,7 +5,7 @@ group: guide
 order: 2
 ---
 
-# In practice: one statistics table, three places
+
 
 The example is real statistics from a Go project (`gonet`): how many lines of development, test and build code. **That repository is private**, so the numbers are here and the link is not — which is a reminder of its own: before you quote real numbers, work out whether a reader can check them.
 
@@ -50,13 +50,13 @@ That document is **the only fact**. Every place after this is a rendering of it,
 
 **The terminal** (the release script prints it on the spot) — the character backend:
 
-{{demo:gonet-code-stats}}
+{{fig:gonet-code-stats}}
 
 Data: {{datalink:gonet-code-stats}}
 
 **The release notes** (GitHub renders it) — the same document as SVG:
 
-{{draw:gonet-code-stats}}
+{{fig:draw:gonet-code-stats}}
 
 **The table** (the one in the README) — the exact values are always there:
 
@@ -73,7 +73,7 @@ The numbers agree in all three places because they read the same document. **Dis
 
 "What is the whole made of" comes up more often than "rank them" — one stacked bar is enough:
 
-{{demo:gonet-share}}
+{{fig:gonet-share}}
 
 Data: {{datalink:gonet-share}}
 
@@ -81,7 +81,7 @@ Data: {{datalink:gonet-share}}
 
 Keep a snapshot per release (`docs/stats/v0.6.0.md`), and after a few releases there is a series. The same script can then emit a sparkline spec:
 
-{{demo:build-times}}
+{{fig:build-times}}
 
 (The numbers above illustrate the shape. A real trend waits for the snapshots to pile up.)
 

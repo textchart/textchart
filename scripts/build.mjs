@@ -98,8 +98,8 @@ function demoSpec(name) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-function demoOutput(name) {
-  const file = join(DEMOS, 'out', `${name}.txt`);
+function demoOutput(name, mini = false) {
+  const file = join(DEMOS, 'out', mini ? `${name}.mini.txt` : `${name}.txt`);
   if (!existsSync(file)) return null;
   return readFileSync(file, 'utf8').trimEnd();
 }
@@ -182,38 +182,59 @@ function datalink(name) {
 }
 
 function expand(content) {
-  return content.replace(/\{\{(demo|draw|spec|asciichart|mermaid|datalink):([a-z0-9-]+)\}\}/g, (_, kind, name) => {
-    if (kind === 'mermaid') {
-      const out = mermaidSource(name);
-      if (out === null) return `<!-- missing mermaid source: ${name} -->`;
-      return '```mermaid\n' + out + '\n```';
-    }
-    if (kind === 'datalink') {
-      const url = datalink(name);
-      if (!url) return `<!-- missing datalink: ${name} -->`;
-      return `<a class="datalink" href="${url}">数据原文</a>`;
-    }
-    if (kind === 'asciichart') {
-      const out = asciichartOutput(name);
-      if (out === null) return `<!-- missing asciichart source: ${name} -->`;
-      return `<pre class="chart"><code>${esc(out)}</code></pre>`;
-    }
-    if (kind === 'demo') {
-      const out = demoOutput(name);
-      if (out === null) return `<!-- missing demo: ${name} -->`;
-      return `<pre class="chart"><code>${esc(out)}</code></pre>`;
-    }
-    if (kind === 'spec') {
-      const spec = demoSpec(name);
-      if (!spec) return `<!-- missing spec: ${name} -->`;
-      return `<pre class="chart"><code>${esc(JSON.stringify(spec, null, 2))}</code></pre>`;
-    }
-    const url = drawUrl(name);
-    if (!url) return `<!-- missing draw url: ${name} -->`;
-    const spec = demoSpec(name);
-    const alt = esc(spec.title || name);
-    return `<img class="chart-img" src="${url}" alt="${alt}" width="480" height="360" loading="lazy">`;
+  content = content.replace(/\{\{datalink:([a-z0-9-]+)\}\}/g, (_, name) => {
+    const url = datalink(name);
+    if (!url) return `<!-- missing datalink: ${name} -->`;
+    return `<a class="datalink" href="${url}">数据原文</a>`;
   });
+
+  // {{fig:<backend>:<name>}}      a figure with a caption
+  // {{chart:<backend>:<name>}}    the same, bare — for grids
+  // {{fig:<name>::<caption>}}     a caption of your own
+  return content.replace(
+    /\{\{(fig|chart)(?::(demo|asciichart|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
+    (_, kind, backend, name, caption) => {
+      if (!name) return '';
+      backend = backend || 'demo';
+      // the third slot is either a caption of your own or "mini" — the shape
+      // alone, for an index of forms
+      const mini = caption === 'mini';
+      const cap = mini
+        ? null
+        : caption || (backend === 'spec' ? null : demoSpec(name)?.title || null);
+
+      if (backend === 'mermaid') {
+        const out = mermaidSource(name);
+        if (out === null) return `<!-- missing mermaid source: ${name} -->`;
+        return wrap(kind, cap, `<div class="fig-body fig-body--source"><pre class="chart"><code>${esc(out)}</code></pre></div>`);
+      }
+
+      if (backend === 'draw') {
+        const url = drawUrl(name);
+        if (!url) return `<!-- missing draw url: ${name} -->`;
+        const spec = demoSpec(name);
+        const alt = esc(spec.title || name);
+        return wrap(kind, cap, `<div class="fig-body fig-body--img"><img src="${url}" alt="${alt}" width="480" height="360" loading="lazy"></div>`);
+      }
+
+      if (backend === 'spec') {
+        const spec = demoSpec(name);
+        if (!spec) return `<!-- missing spec: ${name} -->`;
+        return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(JSON.stringify(spec, null, 2))}</code></pre></div>`);
+      }
+
+      const out = backend === 'asciichart' ? asciichartOutput(name) : demoOutput(name, mini);
+      if (out === null) return `<!-- missing ${backend}: ${name} -->`;
+      return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(out)}</code></pre></div>`);
+    },
+  );
+}
+
+/** A chart is a figure with a caption; `chart` is the bare body. */
+function wrap(kind, caption, body) {
+  if (kind === 'chart') return body;
+  if (!caption) return `<figure class="fig">\n  ${body}\n</figure>`;
+  return `<figure class="fig">\n  <figcaption class="fig-head"><span class="fig-label">${esc(caption)}</span></figcaption>\n  ${body}\n</figure>`;
 }
 
 function isoDate(value) {
