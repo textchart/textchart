@@ -1,0 +1,11 @@
+{
+  "spec": "textchart/v1",
+  "type": "funnel",
+  "title": "从访问到下载",
+  "data": [
+    { "label": "落地页访问", "value": 10000 },
+    { "label": "点了下载", "value": 3200 },
+    { "label": "开始下载", "value": 2400 },
+    { "label": "下完", "value": 1900 }
+  ]
+}

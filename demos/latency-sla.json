@@ -1,0 +1,11 @@
+{
+  "spec": "textchart/v1",
+  "type": "diverging",
+  "title": "相对基线的变化（毫秒）",
+  "data": [
+    { "label": "tls", "value": -84 },
+    { "label": "tcp", "value": 23 },
+    { "label": "dns", "value": -11 },
+    { "label": "http", "value": 7 }
+  ]
+}

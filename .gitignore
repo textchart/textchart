@@ -1,0 +1,14 @@
+node_modules/
+backend/target/
+/out/
+.DS_Store
+
+# build output — the repository root is the source of truth, the site is an
+# artifact produced by `npm run build`
+/index.html
+/docs/
+/zh/
+/style.css
+/sitemap.xml
+/robots.txt
+/llms.txt

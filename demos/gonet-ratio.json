@@ -1,0 +1,9 @@
+{
+  "spec": "textchart/v1",
+  "type": "bullet",
+  "title": "测试 / 开发",
+  "rows": [
+    { "label": "测试行数", "value": 12841, "target": 10192 }
+  ],
+  "max": 15000
+}

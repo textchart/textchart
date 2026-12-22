@@ -1,0 +1,9 @@
+{
+  "spec": "textchart/v1",
+  "type": "boxplot",
+  "title": "各接口响应时间（毫秒）",
+  "rows": [
+    { "label": "/api/list", "min": 12, "q1": 34, "med": 58, "q3": 91, "max": 210 },
+    { "label": "/api/fetch", "min": 20, "q1": 61, "med": 120, "q3": 240, "max": 890 }
+  ]
+}

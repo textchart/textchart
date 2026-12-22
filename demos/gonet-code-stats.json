@@ -1,0 +1,10 @@
+{
+  "spec": "textchart/v1",
+  "type": "bar",
+  "title": "gonet 代码统计 —— v0.6.0",
+  "data": [
+    { "label": "开发", "value": 10192 },
+    { "label": "测试", "value": 12841 },
+    { "label": "构建", "value": 697 }
+  ]
+}

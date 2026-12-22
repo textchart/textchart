@@ -1,0 +1,93 @@
+---
+title: "The traps that bite"
+desc: "Ten traps that have actually bitten us — width, colour, connecting lines, counting rules, dates — and why each one became a rule."
+group: reference
+order: 2
+---
+
+# The traps that bite
+
+Every one of these has bitten us. They are here not to look thorough, but so that next time we do not step on them again.
+
+## 1. Emoji are not the same width in a monospace font
+
+The same 🟦 can be one cell in one terminal and two in another. **A bar aligned with spaces leans as soon as one emoji is wider than the others.**
+
+So: **put bars in table cells** (the table does the aligning), and **keep code blocks to block glyphs and box drawing** (`▁▂▃▄▅▆▇█`, `█░▒▓`) — those are monospaced.
+
+The character backend has two modes; that rule, in code:
+
+```text
+block:  development ███████████████████░░░░░     10,192   42.9%
+emoji:  development 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜     10,192   42.9%
+```
+
+`block` for code blocks, `emoji` for table cells.
+
+## 2. Chinese characters are twice as wide
+
+In a monospace font a CJK character takes **two cells**. Three of them are as wide as `abc`. **Measuring width in characters gives you a leaning chart, every time.**
+
+The backend measures **display width**, not character count, so Chinese and English labels line up:
+
+```text
+开发 ███████████████████░░░░░     10,192   42.9%
+abc  ███████████████████░░░░░     10,192   42.9%
+```
+
+Tree descriptions and Chinese labels in gantt charts have bitten us here.
+
+## 3. Colour cannot be the only encoding
+
+A colour-blind reader cannot tell 🟩 from 🟥. Give every state a **symbol** or a **value**:
+
+```text
+🟩 1.01  healthy
+🟥 0.20  degraded
+```
+
+Or use symbols outright: `✓ ok · ▲ warn · ✗ no`. Anything coloured comes with a legend.
+
+## 4. The exact value needs its own column
+
+A bar carries a proportion; a sparkline carries a shape. **A bar with no numbers beside it is useless to an agent** — it reads a row of squares and has to guess.
+
+This is not a matter of taste. It is a matter of survival.
+
+## 5. Discrete data is not connected
+
+Dot plots and rug plots hold discrete data. A line between the points says something the data does not say (a slope is information). And once the lines are gone, the few verticals still look like data — so keep the axis line thin.
+
+## 6. A heatmap does not get a column per cell
+
+The glyphs are the cell boundaries; the table's rules would cut the heatmap into confetti. **A whole row goes into one cell.**
+
+We have been bitten by this: the heatmap turned into a pile of little boxes, and the reader saw a table, not a heatmap.
+
+## 7. An entry without a fixed date does not go into a gantt
+
+Drawing an undecided date as a decided one is **making things up**. If the plan has a "waiting for the API" entry, it stays outside the gantt.
+
+## 8. The counting rules have to be fixed
+
+Physical lines or logical lines? Does `vendor/` count? Only files git tracks, or the whole working tree?
+
+**Comparability across versions depends on the rules not moving.** A chart whose rules drift is worse than no chart: it makes people believe they are comparing something.
+
+## 9. One chart answers one question
+
+Lines and files in one chart are two units, and the reader cannot compare them. **Two charts.**
+
+## 10. A hosted URL is public
+
+Putting data in a URL puts it on the internet. Sensitive data gets rendered locally, never linked.
+
+## 11. Draw the same fact once
+
+If a table already carries a bar, do not put a chart of the same thing on the same page. The reader reads it as two different facts and starts looking for the discrepancy.
+
+## 12. A hand-rolled line chart is uglier than the library, and less accurate
+
+We hand-wrote an ASCII line chart once. It was uglier than asciichart and its numbers were off. **Do not hand-roll a line chart.**
+
+Use asciichart ([npm](https://www.npmjs.com/package/asciichart)) or asciigraph ([Go](https://github.com/guptarohit/asciigraph)). The character backend sticks to the shapes that have no library, or that a library cannot draw.

@@ -1,0 +1,65 @@
+# textchart
+
+Data visualization that survives in plain text. Where there is a renderer and a
+network, draw SVG; in terminals, logs, git diffs, plain-text mail and CI output,
+draw with characters — it holds up with nothing loaded.
+
+The site: https://textchart.github.io
+
+## Pages
+
+- https://textchart.github.io/ — one dataset, four backends, side by side
+- https://textchart.github.io/docs/survive-data/ — how data survives in text, and how to pick a way out
+- https://textchart.github.io/docs/catalog/ — the twelve character charts: what each draws, and when not to use it
+- https://textchart.github.io/docs/practice/ — one statistics table through three places
+- https://textchart.github.io/docs/pitfalls/ — the traps that have actually bitten us
+- Chinese: https://textchart.github.io/zh/ and https://textchart.github.io/zh/docs/
+
+## The spec
+
+`textchart/v1` is one JSON document that several backends read. The data half
+is a restricted profile of x-cmd/draw's `?d=` payload, so the same document
+renders as SVG there and as characters here; the extension half covers the
+shapes draw has no type for.
+
+- https://github.com/textchart/textchart.github.io/tree/main/spec
+- Example documents: https://github.com/textchart/textchart.github.io/tree/main/demos
+
+```json
+{
+  "spec": "textchart/v1",
+  "type": "bar",
+  "title": "gonet code statistics — v0.6.0",
+  "data": [{ "label": "development", "value": 10192 }]
+}
+```
+
+Types: `bar`, `stacked`, `sparkline`, `dot`, `heatmap`, `pictogram`, `matrix`,
+`gantt`, `bullet`, `diverging`, `funnel`, `boxplot`.
+
+## The character backend
+
+Rust, in `backend/`. It reads a spec document and writes characters.
+
+```console
+$ cargo run --manifest-path backend/Cargo.toml -- render demos/gonet-code-stats.json
+$ cargo run --manifest-path backend/Cargo.toml -- render demos/gonet-code-stats.json --mode emoji
+$ cargo run --manifest-path backend/Cargo.toml -- render demos/gonet-code-stats.json --with-source
+$ cargo run --manifest-path backend/Cargo.toml -- validate demos/gonet-code-stats.json
+```
+
+- https://github.com/textchart/textchart.github.io/tree/main/backend
+
+## The rules a backend keeps
+
+1. The numbers stay — the exact value travels with every drawing.
+2. The data is one click away — `--with-source` appends the document; the draw
+   URL is a plain transformation of it.
+3. Colour is never the only encoding — every glyph set comes with a legend.
+4. Discrete data is not connected.
+5. A share too small to see is still a share.
+
+## Related
+
+- x-cmd/draw — the SVG backend of the same document: https://github.com/x-cmd/draw
+- datalink.ac — the same idea for a hosted, reversible link

@@ -1,0 +1,13 @@
+{
+  "spec": "textchart/v1",
+  "type": "pictogram",
+  "title": "每周提交数（每格 10）",
+  "unit": 10,
+  "rows": [
+    { "label": "12-17", "value": 12 },
+    { "label": "12-18", "value": 14 },
+    { "label": "12-19", "value": 27 },
+    { "label": "12-20", "value": 34 },
+    { "label": "12-21", "value": 41 }
+  ]
+}

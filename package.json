@@ -1,0 +1,17 @@
+{
+  "name": "textchart-site",
+  "private": true,
+  "type": "module",
+  "description": "textchart.github.io — how data survives in plain text",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/render-demos.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "shiki": "^4.5.0",
+    "asciichart": "^1.2.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "spec": "textchart/v1",
+  "type": "gantt",
+  "title": "排期",
+  "scale": ["W1", "W2", "W3", "W4"],
+  "tasks": [
+    { "label": "设计", "start": 0, "len": 1 },
+    { "label": "开发", "start": 1, "len": 2 },
+    { "label": "回归", "start": 3, "len": 1 }
+  ]
+}

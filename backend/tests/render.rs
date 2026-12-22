@@ -1,0 +1,141 @@
+use textchart::render::{display_width, render, Options};
+use textchart::Spec;
+
+fn draw(json: &str) -> String {
+    let spec = Spec::parse(json).expect("spec parses");
+    render(&spec, &Options::default())
+}
+
+fn draw_emoji(json: &str) -> String {
+    let spec = Spec::parse(json).expect("spec parses");
+    let opts = Options {
+        mode: textchart::render::Mode::Emoji,
+        ..Options::default()
+    };
+    render(&spec, &opts)
+}
+
+#[test]
+fn bar_carries_value_and_share() {
+    let out = draw(
+        r#"{"type":"bar","data":[{"label":"开发","value":10192},{"label":"测试","value":12841},{"label":"构建","value":697}]}"#,
+    );
+    assert!(out.contains("10,192"), "{out}");
+    assert!(out.contains("42.9%"), "{out}");
+    assert!(out.contains("2.9%"), "{out}");
+}
+
+#[test]
+fn a_share_too_small_to_see_still_gets_a_cell() {
+    let out = draw(r#"{"type":"bar","width":10,"data":[{"label":"a","value":1000},{"label":"b","value":1}]}"#);
+    let b_line = out.lines().nth(1).unwrap();
+    assert!(b_line.contains('█'), "{out}");
+}
+
+#[test]
+fn columns_line_up_when_labels_are_wide() {
+    // "开发" is two cells wide in a monospace font, "ab" is two as well;
+    // the value column must start at the same place for both
+    let out = draw(r#"{"type":"bar","data":[{"label":"开发","value":10},{"label":"ab","value":20}]}"#);
+    let starts: Vec<usize> = out
+        .lines()
+        .map(|l| display_width(l.split_whitespace().nth(1).map(|_| l).unwrap_or(l)))
+        .collect();
+    assert_eq!(starts.len(), 2);
+    let value_at = |line: &str| {
+        let idx = line
+            .char_indices()
+            .find(|(_, c)| c.is_ascii_digit())
+            .map(|(i, _)| i)
+            .unwrap_or(0);
+        display_width(&line[..idx])
+    };
+    assert_eq!(
+        value_at(out.lines().next().unwrap()),
+        value_at(out.lines().nth(1).unwrap())
+    );
+}
+
+#[test]
+fn sparkline_has_one_glyph_per_point() {
+    let out = draw(r#"{"type":"sparkline","series":[{"name":"a","values":[1,2,3,4,5,6,7,8]}]}"#);
+    let glyphs: String = out
+        .lines()
+        .next()
+        .unwrap()
+        .chars()
+        .filter(|c| "▁▂▃▄▅▆▇█".contains(*c))
+        .collect();
+    assert_eq!(glyphs.chars().count(), 8, "{out}");
+}
+
+#[test]
+fn heatmap_levels_do_not_collapse_into_one_glyph() {
+    let out = draw(
+        r#"{"type":"heatmap","levels":4,"rows":[{"label":"a","values":[0,1,2,3,4]}]}"#,
+    );
+    let legend = out.lines().last().unwrap();
+    let glyphs: Vec<&str> = legend
+        .split(" · ")
+        .filter_map(|part| part.split(' ').next())
+        .collect();
+    let mut unique = glyphs.clone();
+    unique.sort();
+    unique.dedup();
+    assert_eq!(unique.len(), glyphs.len(), "legend repeats a glyph: {legend}");
+}
+
+#[test]
+fn stacked_bar_legend_names_every_share() {
+    let out = draw(
+        r#"{"type":"stacked","data":[{"label":"a","value":1},{"label":"b","value":3}]}"#,
+    );
+    assert!(out.contains("legend:"), "{out}");
+    assert!(out.contains("a 25%"), "{out}");
+    assert!(out.contains("b 75%"), "{out}");
+}
+
+#[test]
+fn discrete_points_are_not_connected() {
+    let out = draw(r#"{"type":"dot","points":[[1,1],[2,4],[3,9]]}"#);
+    // the axis is a rule, the plot area must not be
+    for line in out.lines().filter(|l| !l.contains('└')) {
+        assert!(!line.contains('─'), "a scatter plot must not draw lines:\n{out}");
+    }
+    assert!(out.contains('●'), "{out}");
+}
+
+#[test]
+fn gantt_leaves_room_for_the_scale_header() {
+    let out = draw(
+        r#"{"type":"gantt","scale":["W1","W2"],"tasks":[{"label":"x","start":0,"len":1}]}"#,
+    );
+    assert!(out.lines().count() == 2, "{out}");
+    assert!(out.lines().next().unwrap().contains("W1"), "{out}");
+}
+
+#[test]
+fn emoji_mode_gives_each_row_its_own_colour() {
+    let out = draw_emoji(r#"{"type":"bar","data":[{"label":"a","value":1},{"label":"b","value":2}]}"#);
+    assert!(out.contains('🟦'), "{out}");
+    assert!(out.contains('🟩'), "{out}");
+}
+
+#[test]
+fn an_unknown_type_is_refused_by_name() {
+    let err = Spec::parse(r#"{"type":"nope","data":[]}"#).unwrap_err();
+    assert!(err.contains("nope"), "{err}");
+    assert!(err.contains("bar"), "the error should list what it can draw: {err}");
+}
+
+#[test]
+fn a_missing_field_is_refused_by_name() {
+    let err = Spec::parse(r#"{"type":"bar"}"#).unwrap_err();
+    assert!(err.contains("data"), "{err}");
+}
+
+#[test]
+fn an_unknown_spec_version_is_refused() {
+    let err = Spec::parse(r#"{"spec":"textchart/v9","type":"bar","data":[]}"#).unwrap_err();
+    assert!(err.contains("textchart/v1"), "{err}");
+}
