@@ -126,7 +126,8 @@ function drawUrl(name) {
   if (!spec) return null;
   const { type, payload } = toDraw(spec);
   const data = encodeURIComponent(JSON.stringify(payload));
-  return `https://x-cmd.com/draw?type=${encodeURIComponent(type)}&d=${data}`;
+  // the site has one colour scheme, so the chart comes in that scheme
+  return `https://x-cmd.com/draw?type=${encodeURIComponent(type)}&scheme=light&d=${data}`;
 }
 
 function asciichartOutput(name) {
