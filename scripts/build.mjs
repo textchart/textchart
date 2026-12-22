@@ -17,7 +17,6 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import { createHighlighter } from 'shiki';
-import asciichart from 'asciichart';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = process.env.TEXTCHART_SITE || 'https://textchart.github.io';
@@ -130,13 +129,6 @@ function drawUrl(name) {
   return `https://x-cmd.com/draw?type=${encodeURIComponent(type)}&scheme=light&d=${data}`;
 }
 
-function asciichartOutput(name) {
-  const spec = demoSpec(name);
-  const values = spec?.series?.[0]?.values;
-  if (!values) return null;
-  return asciichart.plot(values).trimEnd();
-}
-
 /**
  * The mermaid source of the same document, generated here so it cannot drift
  * away from the numbers the other backends show.
@@ -192,7 +184,7 @@ function expand(content) {
   // {{chart:<backend>:<name>}}    the same, bare — for grids
   // {{fig:<name>::<caption>}}     a caption of your own
   return content.replace(
-    /\{\{(fig|chart)(?::(demo|emoji|cell|asciichart|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
+    /\{\{(fig|chart)(?::(demo|emoji|cell|line|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
     (_, kind, backend, name, caption) => {
       if (!name) return '';
       backend = backend || 'demo';
@@ -223,9 +215,7 @@ function expand(content) {
         return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(JSON.stringify(spec, null, 2))}</code></pre></div>`);
       }
 
-      let out = backend === 'asciichart'
-        ? asciichartOutput(name)
-        : demoOutput(name, backend === 'emoji' ? 'emoji' : backend === 'cell' ? 'cell' : mini ? 'mini' : '');
+      let out = demoOutput(name, backend === 'emoji' ? 'emoji' : backend === 'cell' ? 'cell' : backend === 'line' ? 'line' : mini ? 'mini' : '');
       // a table cell holds one row of the bar — pick it by index
       if (backend === 'cell' && /^[0-9]+$/.test(caption || '')) {
         out = (out || '').split('\n')[Number(caption)] || '';

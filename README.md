@@ -54,14 +54,22 @@ a commit.
 
 ```console
 $ cargo test --manifest-path backend/Cargo.toml
-$ cargo run --manifest-path backend/Cargo.toml -- render demos/gonet-code-stats.json
+$ cargo run --manifest-path backend/Cargo.toml -- bar demos/gonet-code-stats.json
 开发 ███████████████████░░░░░     10,192   42.9%
 测试 ████████████████████████     12,841   54.1%
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
 ```
 
-`--mode emoji` swaps the block glyphs for emoji (for table cells), `--with-source`
+Every form has its own subcommand — `bar`, `stacked`, `sparkline`, `line`,
+`dot`, `heatmap`, `pictogram`, `matrix`, `gantt`, `bullet`, `diverging`,
+`funnel`, `boxplot` — and `render` draws the shape the document asks for.
+
+`--mode emoji` swaps the block glyphs for emoji (for table cells), `--cell`
+prints the bar alone, `--mini` prints the shape alone, `--with-source`
 appends the source document, `validate` checks a spec without drawing it.
+
+The line chart is the asciigraph algorithm, ported into `backend/src/line.rs`;
+a test holds the output character-for-character against the original.
 
 ## License
 

@@ -56,6 +56,8 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 **The emoji version is the character version**: a trend is carried by **height** (`▁▂▃▄▅▆▇█`), and emoji has no height. This one cannot be done in emoji.
 
+(For the whole trend rather than one column, use the line chart — `textchart line`. That is characters too: box drawing has no emoji version.)
+
 **What you can do**: draw one emoji per point and use the **count** for the level — but that is a different chart (a pictogram), not a trend.
 
 ### 4. Dot plot

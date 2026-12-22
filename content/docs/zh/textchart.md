@@ -71,7 +71,41 @@ order: 1
     <p class="fig-label">箱线图 <span class="k">boxplot</span></p>
     {{chart:response-times::mini}}
   </a>
+  <a class="gallery-cell" href="#折线textchart-自己画">
+    <p class="fig-label">折线 <span class="k">line</span></p>
+    {{chart:tun-latency::mini}}
+  </a>
 </div>
+## 十三种形式，一条命令一种
+
+**subcmd 说画成什么形状，文档说画什么数据。**
+
+```console
+$ textchart bar demos/gonet-code-stats.json      # 横条
+$ textchart line demos/tun-latency.json          # 折线
+$ textchart sparkline demos/test-duration.json    # 迷你趋势
+$ textchart render demos/gonet-code-stats.json    # 按文档里的 type 画
+```
+
+| subcmd | 形式 | 文档要什么 |
+|---|---|---|
+| `bar` | 横条 | `data` |
+| `stacked` | 堆叠条 | `data` |
+| `sparkline` | 迷你趋势 | `series` |
+| `line` | 折线 | `series` |
+| `dot` | 点图 | `points` |
+| `heatmap` | 热力网格 | `rows` |
+| `pictogram` | 象形图 | `rows` |
+| `matrix` | 状态矩阵 | `rows` + `cols` + `cells` |
+| `gantt` | 文本甘特 | `tasks` + `scale` |
+| `bullet` | 子弹图 | `rows` |
+| `diverging` | 发散条 | `data` |
+| `funnel` | 漏斗 | `data` |
+| `boxplot` | 箱线图 | `rows` |
+
+公共选项：`--mode block\|emoji`、`--width N`、`--height N`（折线）、`--cell`（只出条形）、`--mini`（只出形状）、`--with-source`（连数据原文一起输出）、`--no-legend`。
+
+
 
 > 完整的字段定义在 [`spec/README.md`](https://github.com/textchart/textchart.github.io/blob/main/spec/README.md)，可运行的例子在 [`demos/`](https://github.com/textchart/textchart.github.io/tree/main/demos)。
 
@@ -341,52 +375,30 @@ order: 1
 
 **为什么这样最省事**：表格本来就要给精确值，顺手加一格比例感，读者不用在两个地方之间来回对照。**格子里只放图形，数字在自己的列里**——emoji 一个两格宽，所以格子的宽度就是图形本身的宽度。
 
-## 折线：用库，别手搓
+## 折线：textchart 自己画
 
-字符图里最难的是折线——它要带**斜率**（斜率是信息），而手搓的折线又丑又不准。我们手写过一次，比库难看，量出来还不准。
+折线是最容易画砸的一种——它要带**斜率**，而斜率是信息。我们手搓过一次：比库难看，量出来还不准。
 
-现成的有两个：
-
-**Go 的 [asciigraph](https://github.com/guptarohit/asciigraph)** —— 有 CLI，零依赖：
+所以我们**把 asciigraph 的算法移植进了这个 CLI**（MIT；原版是 JS 的 asciichart）——插值、网格、框线字符的转折，一行不差。移植后与原版逐字相同（有测试盯着）。
 
 ```console
-$ go install github.com/guptarohit/asciigraph/cmd/asciigraph@latest
-$ printf '4.8\n5.3\n6.1\n7.2\n8.4\n7.8\n7.1\n6.6\n' \
-    | asciigraph -c "tun 套件的测试耗时（分钟）" -w 44 -h 8
+$ textchart line demos/tun-latency.json
 ```
 
-```text
- 8.36 ┤                       ╭──╮
- 7.91 ┤                     ╭─╯  ╰───╮
- 7.47 ┤                   ╭─╯        ╰───╮
- 7.02 ┤                ╭──╯              ╰────╮
- 6.58 ┤              ╭─╯                      ╰───
- 6.13 ┤           ╭──╯
- 5.69 ┤        ╭──╯
- 5.24 ┤   ╭────╯
- 4.80 ┼───╯
-          tun 套件的测试耗时（分钟）
-```
+{{fig:line:tun-latency}}
 
-输入是**一行一个数**（不是一行一串）。常用参数：`-w` 宽（列）、`-h` 高（行）、`-c` 标题、`-p` y 轴刻度的小数位。
+**再画一条**（四个包的测试耗时，各一条）：
 
-**npm 的 [asciichart](https://www.npmjs.com/package/asciichart)** —— JS 原创，asciigraph 是它的移植：
+{{fig:line:test-duration}}
 
-```js
-import asciichart from 'asciichart';
-console.log(asciichart.plot([4.8, 5.3, 6.1, 7.2, 8.4, 7.8, 7.1, 6.6]));
-```
+**这就是用 Rust 写这个 CLI 的理由**：所有形式都由它自己画——不用装 Go，不用装 npm，不起进程，一份数据一个二进制。
 
-```text
-       8.40 ┤   ╭─╮
-       7.20 ┤  ╭╯ ╰─
-       6.00 ┤ ╭╯
-       4.80 ┼─╯
-```
+**规矩**：
 
-> 坑：**crates.io 上那个同名的 `asciichart` 是空壳** —— 0.1.0 全文只有一个 `2 + 2 == 4` 的测试。
-
-还有一句：**一列 sparkline 抵得上一叠折线图**。要横向比较很多条序列，还是回上面那个 sparkline；只有一条序列、而且它本身就是主角时，才用折线。
+- **y 轴的刻度是坐标，不是数据点**——精确值要另给（`--with-source` 或数据链接）。
+- **点少于四个别画**（两个点的"折线"是一条斜杠，没有信息）。
+- **离散数据不连线**。
+- 宽度默认 40（折线需要地方拐弯），`--width N` 与 `--height N` 可调。
 
 ## 挑形式的最后一步
 

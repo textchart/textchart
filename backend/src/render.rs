@@ -5,6 +5,7 @@
 //! the table does the aligning and emoji may be a different width from one
 //! font to the next.
 
+use crate::line::{self, LineOptions};
 use crate::{Cell, Labeled, Row, Spec, Task};
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
@@ -37,6 +38,8 @@ pub struct Options {
     /// Output the shape only: no value columns, no legend. For an index of
     /// forms, where the numbers live in the section below.
     pub mini: bool,
+    /// How many rows a line chart takes. Zero means "as many as it needs".
+    pub height: usize,
 }
 
 impl Default for Options {
@@ -47,6 +50,7 @@ impl Default for Options {
             legend: true,
             cell: false,
             mini: false,
+            height: 0,
         }
     }
 }
@@ -179,8 +183,27 @@ pub fn render(spec: &Spec, opts: &Options) -> String {
         "diverging" => render_diverging(spec, opts),
         "funnel" => render_funnel(spec, opts),
         "boxplot" => render_boxplot(spec, opts),
+        "line" => render_line(spec, opts),
         other => format!("unknown type {other:?}"),
     }
+}
+
+// ---------------------------------------------------------------- line
+
+/// The ASCII line chart. The algorithm is ported from asciigraph; the numbers
+/// live in the source document, so the y axis is the scale and the values
+/// come with `--with-source`.
+fn render_line(spec: &Spec, opts: &Options) -> String {
+    let series = spec.series.as_ref().unwrap();
+    let data: Vec<Vec<f64>> = series.iter().map(|s| s.values.clone()).collect();
+    let lopts = LineOptions {
+        width: opts.width,
+        height: opts.height,
+        offset: 3,
+        precision: None,
+        caption: spec.title.clone(),
+    };
+    line::plot(&data, &lopts)
 }
 
 // ---------------------------------------------------------------- bar

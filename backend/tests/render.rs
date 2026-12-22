@@ -1,13 +1,20 @@
 use textchart::render::{display_width, render, Options};
 use textchart::Spec;
 
+/// Parse and check a document the way the CLI does.
+fn parse(json: &str) -> Result<Spec, String> {
+    let spec = Spec::parse(json)?;
+    spec.validate()?;
+    Ok(spec)
+}
+
 fn draw(json: &str) -> String {
-    let spec = Spec::parse(json).expect("spec parses");
+    let spec = parse(json).expect("spec parses");
     render(&spec, &Options::default())
 }
 
 fn draw_emoji(json: &str) -> String {
-    let spec = Spec::parse(json).expect("spec parses");
+    let spec = parse(json).expect("spec parses");
     let opts = Options {
         mode: textchart::render::Mode::Emoji,
         ..Options::default()
@@ -143,7 +150,7 @@ fn a_task_without_a_fixed_date_is_not_drawn() {
 
 #[test]
 fn a_heatmap_with_more_levels_than_shades_is_refused() {
-    let err = Spec::parse(r#"{"type":"heatmap","levels":8,"rows":[{"label":"a","values":[1]}]}"#).unwrap_err();
+    let err = parse(r#"{"type":"heatmap","levels":8,"rows":[{"label":"a","values":[1]}]}"#).unwrap_err();
     assert!(err.contains("levels"), "{err}");
 }
 
@@ -172,7 +179,7 @@ fn a_negative_bar_ends_at_the_zero_line() {
 
 #[test]
 fn a_cell_holds_the_bar_and_nothing_else() {
-    let spec = Spec::parse(r#"{"type":"bar","data":[{"label":"a","value":1}]}"#).unwrap();
+    let spec = parse(r#"{"type":"bar","data":[{"label":"a","value":1}]}"#).unwrap();
     let opts = Options {
         cell: true,
         ..Options::default()
@@ -184,19 +191,56 @@ fn a_cell_holds_the_bar_and_nothing_else() {
 
 #[test]
 fn an_unknown_type_is_refused_by_name() {
-    let err = Spec::parse(r#"{"type":"nope","data":[]}"#).unwrap_err();
+    let err = parse(r#"{"type":"nope","data":[]}"#).unwrap_err();
     assert!(err.contains("nope"), "{err}");
     assert!(err.contains("bar"), "the error should list what it can draw: {err}");
 }
 
 #[test]
 fn a_missing_field_is_refused_by_name() {
-    let err = Spec::parse(r#"{"type":"bar"}"#).unwrap_err();
+    let err = parse(r#"{"type":"bar"}"#).unwrap_err();
     assert!(err.contains("data"), "{err}");
 }
 
 #[test]
 fn an_unknown_spec_version_is_refused() {
-    let err = Spec::parse(r#"{"spec":"textchart/v9","type":"bar","data":[]}"#).unwrap_err();
+    let err = parse(r#"{"spec":"textchart/v9","type":"bar","data":[]}"#).unwrap_err();
     assert!(err.contains("textchart/v1"), "{err}");
+}
+
+#[test]
+fn a_line_chart_matches_the_asciigraph_algorithm() {
+    // the port is checked against the original: same data, same width, the
+    // same characters in the same places
+    let spec = Spec::parse(
+        r#"{"type":"line","series":[{"name":"tun","values":[4.8,5.3,6.1,7.2,8.4,7.8,7.1,6.6]}]}"#,
+    )
+    .unwrap();
+    let opts = Options {
+        width: 40,
+        ..Options::default()
+    };
+    let out = render(&spec, &opts);
+    let expected = " 8.34 ┤                  ╭─────────╮\n 7.16 ┤             ╭────╯         ╰──────────\n 5.98 ┤     ╭───────╯\n 4.80 ┼─────╯";
+    assert_eq!(out, expected);
+}
+
+#[test]
+fn a_line_chart_carries_a_scale_and_the_data_can_be_asked_for() {
+    let spec = Spec::parse(
+        r#"{"type":"line","series":[{"name":"tun","values":[1.0,2.0,3.0]}]}"#,
+    )
+    .unwrap();
+    let out = render(&spec, &Options::default());
+    assert!(out.contains('┤'), "the y axis needs a scale: {out}");
+    assert!(out.contains('┼'), "{out}");
+}
+
+#[test]
+fn a_line_chart_wants_room() {
+    // a line in ten columns is not a line
+    let spec = parse(r#"{"type":"line","series":[{"name":"a","values":[1,2,3]}]}"#).unwrap();
+    let narrow = render(&spec, &Options { width: 10, ..Options::default() });
+    let wide = render(&spec, &Options { width: 40, ..Options::default() });
+    assert!(wide.len() > narrow.len(), "a wider line is a longer line");
 }

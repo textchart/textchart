@@ -53,6 +53,13 @@ for (const file of specs) {
   // the bar alone, for a table cell that has its own columns
   const cell = execFileSync(bin, ['render', join(DEMOS, file), '--mode', 'emoji', '--cell'], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.cell.txt`), cell.trimEnd() + '\n');
+  // the same series as a line chart — the backend draws it, with the
+  // asciigraph algorithm ported into it
+  const spec = JSON.parse(readFileSync(join(DEMOS, file), 'utf8'));
+  if (spec.series?.length) {
+    const line = execFileSync(bin, ['line', join(DEMOS, file)], { encoding: 'utf8' });
+    writeFileSync(join(OUT, `${name}.line.txt`), line.trimEnd() + '\n');
+  }
   count += 1;
 }
 

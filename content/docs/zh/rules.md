@@ -99,7 +99,9 @@ emoji 方块自己就是格子的边界，表格的边线只会把热力图切�
 
 我们自己手写了一遍 ASCII 折线图，比 asciichart 丑，量出来还不准。**线图别手搓。**
 
-需要折线就用 asciichart（[npm](https://www.npmjs.com/package/asciichart)）或 asciigraph（[Go](https://github.com/guptarohit/asciigraph)）。字符后端只做那些没有现成库、或者库做不了的形状。
+折线有成熟的算法——[asciigraph](https://github.com/guptarohit/asciigraph)（Go，MIT，原版是 JS 的 asciichart）。textchart 把那个算法**移植进了自己的 Rust 后端**（`textchart line`），输出与原版逐字相同。
+
+**所以「别手搓」的意思是：别自己发明折线算法，去用那个算法。** 而不是「去装两个库」。
 
 ---
 

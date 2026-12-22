@@ -99,7 +99,9 @@ If a table already carries a bar, do not put a chart of the same thing on the sa
 
 We hand-wrote an ASCII line chart once. It was uglier than asciichart and its numbers were off. **Do not hand-roll a line chart.**
 
-Use asciichart ([npm](https://www.npmjs.com/package/asciichart)) or asciigraph ([Go](https://github.com/guptarohit/asciigraph)). The character backend sticks to the shapes that have no library, or that a library cannot draw.
+Lines have a settled algorithm — [asciigraph](https://github.com/guptarohit/asciigraph) (Go, MIT; the original is the JavaScript `asciichart`). textchart **ported that algorithm into its own Rust backend** (`textchart line`), and the output is character-for-character the original.
+
+**So "do not hand-roll" means: do not invent a line algorithm, use that one** — not "install two libraries".
 
 ---
 

@@ -17,6 +17,7 @@
 use serde::Deserialize;
 use serde_json::Value;
 
+pub mod line;
 pub mod render;
 
 pub const SPEC_VERSION: &str = "textchart/v1";
@@ -35,6 +36,7 @@ pub const KINDS: &[&str] = &[
     "diverging",
     "funnel",
     "boxplot",
+    "line",
 ];
 
 #[derive(Debug, Clone, Deserialize)]
@@ -43,7 +45,8 @@ pub struct Spec {
     #[serde(default)]
     pub spec: Option<String>,
     /// The shape. Same name draw uses for the charts it shares with us.
-    #[serde(rename = "type")]
+    /// It may be left out when the subcommand says which shape to draw.
+    #[serde(rename = "type", default)]
     pub kind: String,
     #[serde(default)]
     pub title: Option<String>,
@@ -180,10 +183,16 @@ impl Cell {
 }
 
 impl Spec {
+    /// Read a document. The shape is not checked here: it may still be empty,
+    /// because a subcommand can say which shape to draw.
     pub fn parse(text: &str) -> Result<Spec, String> {
         let value: Value = serde_json::from_str(text).map_err(|e| format!("invalid JSON: {e}"))?;
         let spec: Spec = serde_json::from_value(value).map_err(|e| format!("invalid spec: {e}"))?;
-        spec.validate()?;
+        if let Some(v) = &spec.spec {
+            if v != SPEC_VERSION {
+                return Err(format!("unknown spec version {v:?} (this backend speaks {SPEC_VERSION})"));
+            }
+        }
         Ok(spec)
     }
 
@@ -192,6 +201,9 @@ impl Spec {
             if v != SPEC_VERSION {
                 return Err(format!("unknown spec version {v:?} (this backend speaks {SPEC_VERSION})").to_string());
             }
+        }
+        if self.kind.is_empty() {
+            return Err("the document has no \"type\" — name the shape (\"type\": \"bar\") or use a subcommand".to_string());
         }
         if !KINDS.contains(&self.kind.as_str()) {
             return Err(format!(
@@ -206,7 +218,7 @@ impl Spec {
                     return Err(format!("{} needs \"data\": [{{\"label\":…,\"value\":…}}]", self.kind).to_string());
                 }
             }
-            "sparkline" => {
+            "sparkline" | "line" => {
                 if self.series.as_ref().map(|s| s.is_empty()).unwrap_or(true) {
                     return Err(format!("{} needs \"series\": [{{\"name\":…,\"values\":[…]}}]", self.kind).to_string());
                 }

@@ -1,0 +1,8 @@
+{
+  "spec": "textchart/v1",
+  "type": "line",
+  "title": "tun 套件的测试耗时（分钟）",
+  "series": [
+    { "name": "tun", "values": [4.8, 5.3, 6.1, 7.2, 8.4, 7.8, 7.1, 6.6] }
+  ]
+}

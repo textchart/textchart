@@ -72,7 +72,41 @@ Twelve forms, grouped by the shape of the data. Every block below is the charact
     <p class="fig-label">Box plot <span class="k">boxplot</span></p>
     {{chart:response-times::mini}}
   </a>
+  <a class="gallery-cell" href="#lines-textchart-draws-them-itself">
+    <p class="fig-label">Line <span class="k">line</span></p>
+    {{chart:tun-latency::mini}}
+  </a>
 </div>
+## Thirteen forms, one command each
+
+**The subcommand says which shape to draw; the document says what to draw.**
+
+```console
+$ textchart bar demos/gonet-code-stats.json      # a bar chart
+$ textchart line demos/tun-latency.json          # a line chart
+$ textchart sparkline demos/test-duration.json    # a sparkline table
+$ textchart render demos/gonet-code-stats.json    # draw the shape in the document
+```
+
+| subcommand | form | the document wants |
+|---|---|---|
+| `bar` | bar | `data` |
+| `stacked` | stacked bar | `data` |
+| `sparkline` | sparkline | `series` |
+| `line` | line chart | `series` |
+| `dot` | dot plot | `points` |
+| `heatmap` | heatmap | `rows` |
+| `pictogram` | pictogram | `rows` |
+| `matrix` | state matrix | `rows` + `cols` + `cells` |
+| `gantt` | text gantt | `tasks` + `scale` |
+| `bullet` | bullet graph | `rows` |
+| `diverging` | diverging bar | `data` |
+| `funnel` | funnel | `data` |
+| `boxplot` | box plot | `rows` |
+
+Shared options: `--mode block|emoji`, `--width N`, `--height N` (lines), `--cell` (the bar only), `--mini` (the shape only), `--with-source` (the chart and the document), `--no-legend`.
+
+
 
 > The full field list is in [`spec/README.md`](https://github.com/textchart/textchart.github.io/blob/main/spec/README.md); runnable examples are in [`demos/`](https://github.com/textchart/textchart.github.io/tree/main/demos).
 
@@ -342,52 +376,30 @@ Data: {{datalink:repo-langs}}
 
 **Why this is the cheapest form**: a table should carry exact values anyway, and one cell adds a sense of proportion, so the reader does not have to cross-reference two places. **The cell holds only the shape; the numbers have their own columns** — an emoji is two cells wide, so the cell's width is the shape's width.
 
-## Lines: use a library, do not hand-roll
+## Lines: textchart draws them itself
 
-The hardest shape in characters is a line — it has to carry a **slope** (a slope is information), and a hand-rolled one is both uglier and less accurate. We hand-wrote one once; the library beat it and its numbers were off.
+A line is the easiest shape to get wrong — it has to carry a **slope**, and a slope is information. We hand-rolled one once: uglier than the library, and its numbers were off.
 
-Two that exist:
-
-**Go's [asciigraph](https://github.com/guptarohit/asciigraph)** — has a CLI, zero dependencies:
+So we **ported the asciigraph algorithm into this CLI** (MIT; the original is the JavaScript `asciichart`) — the interpolation, the grid, the box-drawing transitions, none of it rewritten. After the port the output is character-for-character the same as the original (a test holds it there).
 
 ```console
-$ go install github.com/guptarohit/asciigraph/cmd/asciigraph@latest
-$ printf '4.8\n5.3\n6.1\n7.2\n8.4\n7.8\n7.1\n6.6\n' \
-    | asciigraph -c "tun suite duration (minutes)" -w 44 -h 8
+$ textchart line demos/tun-latency.json
 ```
 
-```text
- 8.36 ┤                       ╭──╮
- 7.91 ┤                     ╭─╯  ╰───╮
- 7.47 ┤                   ╭─╯        ╰───╮
- 7.02 ┤                ╭──╯              ╰────╮
- 6.58 ┤              ╭─╯                      ╰───
- 6.13 ┤           ╭──╯
- 5.69 ┤        ╭──╯
- 5.24 ┤   ╭────╯
- 4.80 ┼───╯
-          tun suite duration (minutes)
-```
+{{fig:line:tun-latency}}
 
-The input is **one number per line** (not one line of numbers). The flags that matter: `-w` width in columns, `-h` height in rows, `-c` caption, `-p` precision of the y-axis labels.
+**And a second one** (the test duration of four packages, one line each):
 
-**npm's [asciichart](https://www.npmjs.com/package/asciichart)** — the original in JS; asciigraph is a port:
+{{fig:line:test-duration}}
 
-```js
-import asciichart from 'asciichart';
-console.log(asciichart.plot([4.8, 5.3, 6.1, 7.2, 8.4, 7.8, 7.1, 6.6]));
-```
+**This is why the CLI is written in Rust**: every form is drawn by it — no Go, no npm, no extra process, one binary and one document.
 
-```text
-       8.40 ┤   ╭─╮
-       7.20 ┤  ╭╯ ╰─
-       6.00 ┤ ╭╯
-       4.80 ┼─╯
-```
+**Rules**:
 
-> The trap: the `asciichart` on crates.io is an **empty shell** — version 0.1.0 is a single `2 + 2 == 4` test.
-
-And one more thing: **one column of sparklines is worth a stack of line charts**. To compare many series side by side, go back to the sparkline above; a line chart is for the case where there is a single series and it is the main thing.
+- **The numbers on the y axis are coordinates, not data points** — the exact values come separately (`--with-source` or a link to the document).
+- **Do not draw a line under four points** (a "line" through two points is a slash with no information in it).
+- **Do not connect discrete data.**
+- The width is 40 by default (a line needs room to turn), and `--width N` / `--height N` adjust it.
 
 ## The last step in picking a form
 
