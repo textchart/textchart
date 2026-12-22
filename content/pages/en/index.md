@@ -23,38 +23,72 @@ desc: "An SVG chart needs a renderer and a network; CI output, commit messages a
 
 <div class="hero-points">
   <div class="point"><span class="ic">▚</span>Terminals, logs, git diffs and plain-text mail — you can chart in them without installing anything.</div>
-  <div class="point"><span class="ic">▚</span>One data document, four backends reading it: SVG, characters, mermaid source, a line.</div>
+  <div class="point"><span class="ic">▚</span>Twelve forms: rankings, compositions, trends, spreads, plans, targets — all characters.</div>
   <div class="point"><span class="ic">▚</span>The numbers always travel next to the chart — characters are lossy, and a shape alone is useless.</div>
 </div>
 
-## One dataset, four ways to draw it
+## All of these are characters
 
-<p class="fig-note">The test duration of the <code>tun</code> suite over eight consecutive builds (sample data). All four read the same document.</p>
+<p class="fig-note">No images, no SVG, no renderer — every line is text. Open one for the rules it has to follow.</p>
 
-<div class="compare">
-  <div class="compare-cell">
-    <p class="fig-label">Characters <span class="k">textchart</span></p>
-    {{chart:build-duration}}
-    <p class="compare-note">Characters only. Holds up in a terminal, a log, a diff.</p>
-  </div>
-  <div class="compare-cell">
-    <p class="fig-label">A line <span class="k">asciichart</span></p>
-    {{chart:asciichart:build-duration}}
-    <p class="compare-note">An existing library — hand-rolled lines are uglier and less accurate.</p>
-  </div>
-  <div class="compare-cell">
-    <p class="fig-label">Source <span class="k">mermaid</span></p>
-    {{chart:mermaid:build-duration}}
-    <p class="compare-note">mermaid is text already, so it can be reviewed in a pull request.</p>
-  </div>
-  <div class="compare-cell">
-    <p class="fig-label">SVG <span class="k">draw</span></p>
-    {{chart:draw:build-duration}}
-    <p class="compare-note">Interactive, with a scale; the data is in the link, so it is reversible.</p>
-  </div>
+<div class="gallery">
+  <a class="gallery-cell" href="/docs/forms/#a-few-numbers-ranked">
+    <p class="fig-label">Bar <span class="k">bar</span></p>
+    {{chart:gonet-code-stats::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#one-whole-made-of-parts">
+    <p class="fig-label">Stacked bar <span class="k">stacked</span></p>
+    {{chart:gonet-share::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#a-series-over-time">
+    <p class="fig-label">Sparkline <span class="k">sparkline</span></p>
+    {{chart:build-times::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#how-two-measures-relate">
+    <p class="fig-label">Dot plot <span class="k">dot</span></p>
+    {{chart:scatter::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#a-two-dimensional-spread">
+    <p class="fig-label">Heatmap <span class="k">heatmap</span></p>
+    {{chart:commit-hours::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#a-count">
+    <p class="fig-label">Pictogram <span class="k">pictogram</span></p>
+    {{chart:release-cadence::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#who-supports-what">
+    <p class="fig-label">State matrix <span class="k">matrix</span></p>
+    {{chart:platform-matrix::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#a-plan">
+    <p class="fig-label">Text gantt <span class="k">gantt</span></p>
+    {{chart:roadmap::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#a-value-and-a-target">
+    <p class="fig-label">Bullet graph <span class="k">bullet</span></p>
+    {{chart:gonet-ratio::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#change-with-a-sign">
+    <p class="fig-label">Diverging bar <span class="k">diverging</span></p>
+    {{chart:latency-sla::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#a-series-of-stages">
+    <p class="fig-label">Funnel <span class="k">funnel</span></p>
+    {{chart:funnel::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/forms/#the-spread-of-one-measure">
+    <p class="fig-label">Box plot <span class="k">boxplot</span></p>
+    {{chart:response-times::mini}}
+  </a>
 </div>
 
-<p class="fig-note">All four read the same numbers: a high of 8.4, a low of 4.8, 6.6 at the end. <strong>The data itself</strong> — the one document every backend reads · {{datalink:build-duration}}</p>
+<p class="fig-note">Each of the twelve has its own temper and its own taboos: <strong>what your numbers can look like</strong> · {{datalink:gonet-code-stats}}</p>
+
+## One real chart
+
+<p class="fig-note">Real statistics from one Go release. The number on the right is not decoration — it is the only exact information in the chart.</p>
+
+{{fig:gonet-code-stats}}
 
 ## Read on
 

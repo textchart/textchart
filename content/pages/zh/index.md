@@ -23,38 +23,72 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
 
 <div class="hero-points">
   <div class="point"><span class="ic">▚</span>终端、日志、git diff、纯文本邮件——这些地方不用装任何东西就能看图。</div>
-  <div class="point"><span class="ic">▚</span>一份数据文档，四个后端读它：SVG、字符、mermaid 源码、折线。</div>
+  <div class="point"><span class="ic">▚</span>十二种形式：排行、构成、趋势、分布、计划、目标——都是字符。</div>
   <div class="point"><span class="ic">▚</span>图旁边永远带着数——字符是有损编码，只剩形状就废了。</div>
 </div>
 
-## 同一份数据，四种画法
+## 下面这些，全是字符
 
-<p class="fig-note">连续 8 次构建里 <code>tun</code> 套件的测试耗时（示例数据）。四张图读的是同一份文档。</p>
+<p class="fig-note">没有图片、没有 SVG、没有渲染器——每一条都是字。点开看每种形式的规矩。</p>
 
-<div class="compare">
-  <div class="compare-cell">
-    <p class="fig-label">字符 <span class="k">textchart</span></p>
-    {{chart:build-duration}}
-    <p class="compare-note">只要字符。终端、日志、diff 里原样成立。</p>
-  </div>
-  <div class="compare-cell">
-    <p class="fig-label">折线 <span class="k">asciichart</span></p>
-    {{chart:asciichart:build-duration}}
-    <p class="compare-note">现成的库，别手搓——手搓的既丑又不准。</p>
-  </div>
-  <div class="compare-cell">
-    <p class="fig-label">源码 <span class="k">mermaid</span></p>
-    {{chart:mermaid:build-duration}}
-    <p class="compare-note">mermaid 本身就是文本，能进 PR review 看 diff。</p>
-  </div>
-  <div class="compare-cell">
-    <p class="fig-label">SVG <span class="k">draw</span></p>
-    {{chart:draw:build-duration}}
-    <p class="compare-note">能交互、能刻度；数据在链接里，可逆。</p>
-  </div>
+<div class="gallery">
+  <a class="gallery-cell" href="/zh/docs/forms/#几个数比大小">
+    <p class="fig-label">横条 <span class="k">bar</span></p>
+    {{chart:gonet-code-stats::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一个整体由几块组成">
+    <p class="fig-label">堆叠条 <span class="k">stacked</span></p>
+    {{chart:gonet-share::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一串随时间变化的数">
+    <p class="fig-label">迷你趋势 <span class="k">sparkline</span></p>
+    {{chart:build-times::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#两个量的关系">
+    <p class="fig-label">点图 <span class="k">dot</span></p>
+    {{chart:scatter::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#二维的分布">
+    <p class="fig-label">热力网格 <span class="k">heatmap</span></p>
+    {{chart:commit-hours::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一堆数量">
+    <p class="fig-label">象形图 <span class="k">pictogram</span></p>
+    {{chart:release-cadence::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#谁支持谁">
+    <p class="fig-label">状态矩阵 <span class="k">matrix</span></p>
+    {{chart:platform-matrix::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一个计划">
+    <p class="fig-label">文本甘特 <span class="k">gantt</span></p>
+    {{chart:roadmap::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一个值和一个目标">
+    <p class="fig-label">子弹图 <span class="k">bullet</span></p>
+    {{chart:gonet-ratio::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#有正负的变化">
+    <p class="fig-label">发散条 <span class="k">diverging</span></p>
+    {{chart:latency-sla::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一串阶段">
+    <p class="fig-label">漏斗 <span class="k">funnel</span></p>
+    {{chart:funnel::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/forms/#一个量的分布">
+    <p class="fig-label">箱线图 <span class="k">boxplot</span></p>
+    {{chart:response-times::mini}}
+  </a>
 </div>
 
-<p class="fig-note">四份输出的数字是同一份：最高 8.4，最低 4.8，末尾 6.6。<strong>数据本身</strong>（能喂给所有后端的那份文档）· {{datalink:build-duration}}</p>
+<p class="fig-note">这十二种各有各的脾气与禁忌：<strong>手里有一堆数，能画成哪几种样子</strong> · {{datalink:gonet-code-stats}}</p>
+
+## 一张真的图
+
+<p class="fig-note">某个 Go 项目的一次发版统计（真实数据）。右边那个数不是装饰——它才是这张图唯一精确的信息。</p>
+
+{{fig:gonet-code-stats}}
 
 ## 往下读
 
