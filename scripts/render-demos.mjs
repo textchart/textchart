@@ -47,6 +47,9 @@ for (const file of specs) {
   // the shape alone, for the gallery: no value columns, no legend
   const mini = execFileSync(bin, ['render', join(DEMOS, file), '--mini'], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.mini.txt`), mini.trimEnd() + '\n');
+  // the same chart drawn with emoji
+  const emoji = execFileSync(bin, ['render', join(DEMOS, file), '--mode', 'emoji'], { encoding: 'utf8' });
+  writeFileSync(join(OUT, `${name}.emoji.txt`), emoji.trimEnd() + '\n');
   count += 1;
 }
 

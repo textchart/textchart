@@ -2,7 +2,7 @@
 title: "When characters are not enough, and what to use instead"
 desc: "The three hard limits of a character chart: it is lossy, it has no scale, twenty values overflow it. Where it is the only option, where to use SVG instead, and why the answer keeps coming back to draw."
 group: limits
-order: 4
+order: 6
 ---
 
 <!--

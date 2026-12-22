@@ -143,6 +143,18 @@ fn bar_cells(value: f64, max: f64, width: usize) -> usize {
     raw.clamp(1, width)
 }
 
+/// How wide the drawn area is, in glyphs.
+///
+/// An emoji takes two cells, so in emoji mode the area is half as many glyphs
+/// — the same visual width — and the shape is printed last, where its width
+/// cannot push any column out of alignment.
+fn shape_width(opts: &Options) -> usize {
+    match opts.mode {
+        Mode::Block => opts.width,
+        Mode::Emoji => (opts.width / 2).max(4),
+    }
+}
+
 fn spark_glyph(v: f64, min: f64, max: f64) -> &'static str {
     if max <= min {
         return SPARK[0];
@@ -184,15 +196,16 @@ fn render_bar(spec: &Spec, opts: &Options) -> String {
     let label_w = data.iter().map(|d| display_width(&d.label)).max().unwrap_or(0);
     let mut out = String::new();
 
+    let width = shape_width(opts);
     for d in data.iter() {
-        let cells = bar_cells(d.value, max, opts.width);
+        let cells = bar_cells(d.value, max, width);
         // one colour for the whole chart: the label says which row this is, so
         // a colour per row would only be decoration nobody can decode
         let mark = filled(opts.mode);
         let bar = format!(
             "{}{}",
             mark.repeat(cells),
-            empty(opts.mode).repeat(opts.width - cells)
+            empty(opts.mode).repeat(width - cells)
         );
         if opts.cell {
             out.push_str(&bar);
@@ -202,6 +215,16 @@ fn render_bar(spec: &Spec, opts: &Options) -> String {
         let share = if data.len() > 1 { total } else { max };
         if opts.mini {
             out.push_str(&format!("{} {}\n", pad_right(&d.label, label_w), bar));
+            continue;
+        }
+        if opts.mode == Mode::Emoji {
+            out.push_str(&format!(
+                "{} {} {} {}\n",
+                pad_right(&d.label, label_w),
+                pad_left(&fmt_num(d.value), 10),
+                pad_left(&pct(d.value, share), 7),
+                bar
+            ));
             continue;
         }
         out.push_str(&format!(
@@ -220,7 +243,7 @@ fn render_bar(spec: &Spec, opts: &Options) -> String {
 fn render_stacked(spec: &Spec, opts: &Options) -> String {
     let data = spec.data.as_ref().unwrap();
     let total: f64 = data.iter().map(|d| d.value).sum();
-    let width = opts.width.max(data.len());
+    let width = shape_width(opts).max(data.len());
     let mut bar = String::new();
     for (i, d) in data.iter().enumerate() {
         let cells = bar_cells(d.value, total, width);
@@ -364,14 +387,24 @@ fn render_heatmap(spec: &Spec, opts: &Options) -> String {
         let values = r.values.clone().unwrap_or_default();
         let cells: String = values
             .iter()
-            .map(|v| heat_glyph(*v, levels))
+            .map(|v| match opts.mode {
+                Mode::Block => heat_glyph(*v, levels).to_string(),
+                Mode::Emoji => heat_emoji(*v, levels).to_string(),
+            })
             .collect();
         out.push_str(&format!("{} {}\n", pad_right(&r.label, label_w), cells));
     }
     if opts.legend {
         let mut legend = Vec::new();
         for l in 1..=levels {
-            legend.push(format!("{} {}", heat_glyph(l as f64, levels), l));
+            legend.push(format!(
+                "{} {}",
+                match opts.mode {
+                    Mode::Block => heat_glyph(l as f64, levels),
+                    Mode::Emoji => heat_emoji(l as f64, levels),
+                },
+                l
+            ));
         }
         out.push_str(&format!("legend: {}\n", legend.join(" · ")));
     }
@@ -392,6 +425,18 @@ fn heat_glyph(level: f64, levels: usize) -> &'static str {
     // one shade per level, so two levels never collapse into one glyph
     let idx = ((l as f64 / levels as f64) * (SHADES.len() - 1) as f64).ceil() as usize;
     SHADES[idx.clamp(1, SHADES.len() - 1)]
+}
+
+/// The emoji version of a heat cell. Emoji has no ramp of one hue, so this is
+/// a rainbow — which is exactly the cost the emoji version carries.
+fn heat_emoji(level: f64, levels: usize) -> &'static str {
+    const RAMP: [&str; 5] = ["\u{2b1c}", "\u{1f7e6}", "\u{1f7e9}", "\u{1f7e8}", "\u{1f7e7}"];
+    let l = level.round().max(0.0) as usize;
+    if l == 0 {
+        return RAMP[0];
+    }
+    let idx = ((l as f64 / levels as f64) * (RAMP.len() - 1) as f64).ceil() as usize;
+    RAMP[idx.clamp(1, RAMP.len() - 1)]
 }
 
 // ---------------------------------------------------------------- pictogram
@@ -420,6 +465,15 @@ fn render_pictogram(spec: &Spec, opts: &Options) -> String {
             out.push_str(&format!(
                 "{} {}\n",
                 pad_right(&r.label, label_w),
+                glyph.repeat(n.min(24))
+            ));
+            continue;
+        }
+        if opts.mode == Mode::Emoji {
+            out.push_str(&format!(
+                "{} {} {}\n",
+                pad_right(&r.label, label_w),
+                pad_left(&fmt_num(value), 10),
                 glyph.repeat(n.min(24))
             ));
             continue;
@@ -457,11 +511,15 @@ fn render_matrix(spec: &Spec, opts: &Options) -> String {
     let rows = spec.rows.as_ref().unwrap();
     let cols = spec.cols.as_ref().unwrap();
     let cells = spec.cells.as_ref().unwrap();
-    let glyph = |c: &Cell| match c.state() {
-        2 => "✓",
-        1 => "▲",
-        0 => "✗",
-        _ => "?",
+    let glyph = |c: &Cell| match (opts.mode, c.state()) {
+        (Mode::Emoji, 2) => "\u{2705}",
+        (Mode::Emoji, 1) => "\u{26a0}\u{fe0f}",
+        (Mode::Emoji, 0) => "\u{274c}",
+        (Mode::Emoji, _) => "\u{2754}",
+        (_, 2) => "✓",
+        (_, 1) => "▲",
+        (_, 0) => "✗",
+        (_, _) => "?",
     };
     let label_w = rows.iter().map(|r| display_width(&r.label)).max().unwrap_or(0);
     let col_w = cols.iter().map(|c| display_width(c)).max().unwrap_or(0).max(1);
@@ -488,7 +546,10 @@ fn render_matrix(spec: &Spec, opts: &Options) -> String {
         out.push_str(&format!("{} {}\n", pad_right(&row.label, label_w), line.join(" ")));
     }
     if opts.legend {
-        out.push_str("legend: ✓ ok · ▲ warn · ✗ no\n");
+        out.push_str(match opts.mode {
+            Mode::Emoji => "legend: \u{2705} ok · \u{26a0}\u{fe0f} warn · \u{274c} no\n",
+            Mode::Block => "legend: ✓ ok · ▲ warn · ✗ no\n",
+        });
     }
     out.trim_end().to_string()
 }
@@ -507,25 +568,53 @@ fn render_gantt(spec: &Spec, opts: &Options) -> String {
     let (fixed, tentative): (Vec<&Task>, Vec<&Task>) = tasks.iter().partition(|t| !t.tentative);
 
     let mut out = String::new();
-    // the header and the bars share one slot width, or the ticks drift off
-    let slot = unit + 1;
-    let header: Vec<String> = scale
-        .iter()
-        .map(|s| {
-            let head: String = s.chars().take(unit).collect();
-            format!("{head:<slot$}")
-        })
-        .collect();
-    out.push_str(&format!("{} {}\n", pad_right("", label_w), header.join("")));
-
-    for t in &fixed {
-        let mut line = String::new();
-        for u in 0..span {
-            let covered = u >= t.start && u < t.start + t.len;
-            line.push_str(if covered { "███" } else { "   " });
-            line.push(' ');
+    if opts.mode == Mode::Emoji {
+        // one emoji is two cells, so a slot is two cells wide and the scale
+        // label has to fit in two of them
+        let header: Vec<String> = scale
+            .iter()
+            .map(|s| {
+                let mut head = String::new();
+                for c in s.chars() {
+                    if display_width(&head) + c.width().unwrap_or(1) > 2 {
+                        break;
+                    }
+                    head.push(c);
+                }
+                format!("{head:<2}")
+            })
+            .collect();
+        out.push_str(&format!("{} {}\n", pad_right("", label_w), header.join(" ")));
+        for t in &fixed {
+            let mut line = String::new();
+            for u in 0..span {
+                let covered = u >= t.start && u < t.start + t.len;
+                line.push_str(if covered { "🟦" } else { "⬜" });
+                line.push(' ');
+            }
+            out.push_str(&format!("{} {}\n", pad_right(&t.label, label_w), line.trim_end()));
         }
-        out.push_str(&format!("{} {}\n", pad_right(&t.label, label_w), line.trim_end()));
+    } else {
+        // the header and the bars share one slot width, or the ticks drift off
+        let slot = unit + 1;
+        let header: Vec<String> = scale
+            .iter()
+            .map(|s| {
+                let head: String = s.chars().take(unit).collect();
+                format!("{head:<slot$}")
+            })
+            .collect();
+        out.push_str(&format!("{} {}\n", pad_right("", label_w), header.join("")));
+
+        for t in &fixed {
+            let mut line = String::new();
+            for u in 0..span {
+                let covered = u >= t.start && u < t.start + t.len;
+                line.push_str(if covered { "███" } else { "   " });
+                line.push(' ');
+            }
+            out.push_str(&format!("{} {}\n", pad_right(&t.label, label_w), line.trim_end()));
+        }
     }
     if !tentative.is_empty() {
         out.push_str(&format!(
@@ -549,32 +638,43 @@ fn render_bullet(spec: &Spec, opts: &Options) -> String {
     });
     let label_w = rows.iter().map(|r| display_width(&r.label)).max().unwrap_or(0);
     let mut out = String::new();
+    let width = shape_width(opts);
     for r in rows {
         let value = r.value.unwrap_or(0.0);
         let target = r.target.unwrap_or(0.0);
-        let cells = bar_cells(value, max, opts.width);
-        let target_at = bar_cells(target, max, opts.width).saturating_sub(1);
-        let mut bar: Vec<char> = vec!['█'; cells];
+        let cells = bar_cells(value, max, width);
+        let target_at = bar_cells(target, max, width).saturating_sub(1);
+        let full = if opts.mode == Mode::Emoji { "🟦" } else { "█" };
+        let rest = if opts.mode == Mode::Emoji { "⬜" } else { "░" };
+        let mut bar: Vec<String> = vec![full.to_string(); cells];
         if target_at < bar.len() {
-            bar[target_at] = '▏';
-        } else if target_at < opts.width {
-            bar.push('▏');
+            bar[target_at] = "▏".to_string();
+        } else if target_at < width {
+            bar.push("▏".to_string());
         }
-        while bar.len() < opts.width {
-            bar.push('░');
+        while bar.len() < width {
+            bar.push(rest.to_string());
         }
+        let bar = bar.join("");
         if opts.mini {
+            out.push_str(&format!("{} {}\n", pad_right(&r.label, label_w), bar));
+            continue;
+        }
+        if opts.mode == Mode::Emoji {
             out.push_str(&format!(
-                "{} {}\n",
+                "{} {}  target {}  max {} {}\n",
                 pad_right(&r.label, label_w),
-                bar.into_iter().collect::<String>()
+                pad_left(&fmt_num(value), 8),
+                fmt_num(target),
+                fmt_num(max),
+                bar
             ));
             continue;
         }
         out.push_str(&format!(
             "{} {} {}  target {}  max {}\n",
             pad_right(&r.label, label_w),
-            bar.into_iter().collect::<String>(),
+            bar,
             pad_left(&fmt_num(value), 8),
             fmt_num(target),
             fmt_num(max)
@@ -590,32 +690,58 @@ fn render_diverging(spec: &Spec, opts: &Options) -> String {
     let max = spec
         .max
         .unwrap_or_else(|| data.iter().map(|d| d.value.abs()).fold(0.0f64, |a, b| if b > a { b } else { a }));
-    let half = (opts.width / 2).max(4);
+    let half = (shape_width(opts) / 2).max(4);
     let label_w = data.iter().map(|d| display_width(&d.label)).max().unwrap_or(0);
     let mut out = String::new();
     for d in data {
         let cells = bar_cells(d.value.abs(), max, half);
         // both bars grow away from the zero line in the middle: a negative
         // bar ends at the line, it does not start at the left edge
-        let bar = format!(
-            "{}│{}",
-            if cells > 0 && d.value < 0.0 {
-                format!(
-                    "{}◀{}",
-                    " ".repeat(half - cells),
-                    "█".repeat(cells.saturating_sub(1))
-                )
-            } else {
-                " ".repeat(half)
-            },
-            if cells > 0 && d.value >= 0.0 {
-                format!("{}{}", "█".repeat(cells), "░".repeat(half - cells))
-            } else {
-                " ".repeat(half)
+        let bar = match opts.mode {
+            Mode::Emoji => {
+                // the empty side is an empty square, not a space: an emoji is
+                // two cells wide, so spaces would move the zero line
+                let left = if d.value < 0.0 {
+                    format!("{}{}", "⬜".repeat(half - cells), "🟥".repeat(cells))
+                } else {
+                    "⬜".repeat(half)
+                };
+                let right = if d.value >= 0.0 {
+                    format!("{}{}", "🟦".repeat(cells), "⬜".repeat(half - cells))
+                } else {
+                    "⬜".repeat(half)
+                };
+                format!("{left}│{right}")
             }
-        );
+            Mode::Block => format!(
+                "{}│{}",
+                if cells > 0 && d.value < 0.0 {
+                    format!(
+                        "{}◀{}",
+                        " ".repeat(half - cells),
+                        "█".repeat(cells.saturating_sub(1))
+                    )
+                } else {
+                    " ".repeat(half)
+                },
+                if cells > 0 && d.value >= 0.0 {
+                    format!("{}{}", "█".repeat(cells), "░".repeat(half - cells))
+                } else {
+                    " ".repeat(half)
+                }
+            ),
+        };
         if opts.mini {
             out.push_str(&format!("{} {}\n", pad_right(&d.label, label_w), bar));
+            continue;
+        }
+        if opts.mode == Mode::Emoji {
+            out.push_str(&format!(
+                "{} {} {}\n",
+                pad_right(&d.label, label_w),
+                pad_left(&fmt_num(d.value), 8),
+                bar
+            ));
             continue;
         }
         out.push_str(&format!(
@@ -642,6 +768,15 @@ fn render_funnel(spec: &Spec, opts: &Options) -> String {
                 "{} {}\n",
                 pad_right(&d.label, label_w),
                 "█".repeat(cells)
+            ));
+            continue;
+        }
+        if opts.mode == Mode::Emoji {
+            out.push_str(&format!(
+                "{} {} {}\n",
+                pad_right(&d.label, label_w),
+                pad_left(&pct(d.value, top), 7),
+                "🟦".repeat(cells)
             ));
             continue;
         }

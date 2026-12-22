@@ -8,9 +8,9 @@
   "repo": "https://github.com/textchart/textchart.github.io",
   "groups": [
     {
-      "id": "textchart",
-      "en": "textchart",
-      "zh": "textchart 本体"
+      "id": "how",
+      "en": "How to draw",
+      "zh": "怎么画"
     },
     {
       "id": "practice",

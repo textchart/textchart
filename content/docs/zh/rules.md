@@ -1,8 +1,8 @@
 ---
 title: "画得对，读者才不会看错"
 desc: "十二条真咬过人的坑：宽度、颜色、连线、口径、日期——每一条都配了解法，别再踩第二遍。"
-group: textchart
-order: 2
+group: how
+order: 4
 ---
 
 

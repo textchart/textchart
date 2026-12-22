@@ -1,7 +1,7 @@
 ---
-title: "What your numbers can look like"
-desc: "Twelve character charts, picked by what your data is: a ranking, a composition, a trend, a spread, a plan, a target — each with a smallest example and when not to use it."
-group: textchart
+title: "What your numbers can look like in characters"
+desc: "First: drawing with characters. Twelve forms, picked by the shape of your data — a ranking, a composition, a trend, a spread, a plan, a target — each with a smallest example, the rules and when not to use it."
+group: how
 order: 1
 ---
 
@@ -11,9 +11,17 @@ order: 1
 目标：读者下次拿到数据能立刻挑出一种形式。
 -->
 
+<!--
+This is the first article: textchart — drawing with characters.
+The same twelve forms in emoji are in the second: emojichart. ASCII line
+charts have their own: asciigraph.
+-->
+
 You have a set of numbers. Before you go looking for a charting library, **ask what the numbers are**: a few amounts to rank? One whole made of parts? A series over time?
 
 Twelve forms, grouped by the shape of the data. Every block below is the character backend's own output, not a hand-placed sample — the site build re-runs the backend, so the chart on the page is what it draws today.
+
+> The same twelve forms drawn **with emoji** are in the second article: [emojichart](/docs/emojichart/). Line charts have their own: [asciigraph](/docs/asciigraph/).
 
 <div class="gallery">
   <a class="gallery-cell" href="#a-few-numbers-ranked">

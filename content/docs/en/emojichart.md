@@ -1,0 +1,137 @@
+---
+title: "The same forms, drawn with emoji"
+desc: "Second: the twelve forms in emoji — every one of them has an emoji version, plus what emoji costs you: one glyph is two cells, colour is the only encoding, and some forms emoji simply cannot draw."
+group: how
+order: 2
+---
+
+<!--
+Second article: emojichart — the same twelve forms, drawn with emoji.
+First is characters (textchart), third is ASCII lines (asciigraph).
+-->
+
+The prettiest kind of text chart is emoji: drop 🟦🟩🟨 into a table cell and the colour does the talking.
+
+But emoji costs you something. Here is what it costs, then the twelve forms in emoji — **every one has a version, and where there is none, why**.
+
+## What emoji costs
+
+**One glyph takes two cells.** The same 🟦 is one cell in one terminal and two in another. Widths that disagree cannot be aligned with spaces, so:
+
+- **emoji goes in table cells** (the table does the aligning);
+- code blocks use the character version;
+- an emoji row is **label · numbers · shape** — the numbers first, the shape last. Whatever width the shape takes, it cannot push another column out of line.
+
+**Colour is the only encoding.** A colour-blind reader cannot tell 🟩 from 🟥. So every emoji version carries a legend, or a symbol.
+
+**Some things emoji cannot draw.** A trend needs height, a dot needs to be small, a box plot needs thin lines — emoji has none of those. For those three, the emoji version is the character version, and each section says why.
+
+## The twelve forms in emoji
+
+### 1. Bar
+
+{{fig:emoji:gonet-code-stats}}
+
+**The cost**: a glyph is twice as wide as a character, so the emoji bar is half as many glyphs — the same visual width.
+
+**Do not use**: in a terminal (not enough width), or when there is a single row (one emoji is two cells; with nothing to compare against, there is no shape).
+
+### 2. Stacked bar
+
+{{fig:emoji:gonet-share}}
+
+**The cost**: one colour per segment, and the legend has to say which is which — colour is the only encoding here.
+
+**Do not use**: more than five or six categories (the legend gets longer than the bar).
+
+### 3. Sparkline
+
+{{fig:build-times}}
+
+**The emoji version is the character version**: a trend is carried by **height** (`▁▂▃▄▅▆▇█`), and emoji has no height. This one cannot be done in emoji.
+
+**What you can do**: draw one emoji per point and use the **count** for the level — but that is a different chart (a pictogram), not a trend.
+
+### 4. Dot plot
+
+{{fig:scatter}}
+
+**The emoji version is the character version**: dots have to be small and dense; an emoji is two cells wide and the plot becomes a wall.
+
+**What you can do**: with only a dozen points, big emoji like 🔵 are easier to spot — if you accept that they get chunky.
+
+### 5. Heatmap
+
+{{fig:emoji:commit-hours}}
+
+**The cost**: emoji has no ramp of one hue, only ⬜🟦🟩🟨🟧 — a **rainbow scale**. That is the inherent price of the emoji version; the character version uses ░▒▓█, which is one hue.
+
+**Do not use**: more than four levels (the rainbow gets worse), or with readers who are sensitive to colour.
+
+### 6. Pictogram
+
+{{fig:emoji:release-cadence}}
+
+**The cost**: one glyph is two cells, so pick the amount so the longest row stays within five or six glyphs.
+
+**Do not use**: in a terminal (not enough width).
+
+### 7. State matrix
+
+{{fig:emoji:platform-matrix}}
+
+**The cost**: the emoji state symbols (✅⚠️❌) are all two cells — so the columns need **no alignment at all**: every cell is two cells wide, and the column lines itself up.
+
+**This is where emoji pays best**: a matrix or a status table is a table anyway, and emoji is exactly what a cell wants.
+
+### 8. Text gantt
+
+{{fig:emoji:roadmap}}
+
+**The cost**: one emoji per time slot (two cells), so the scale label only gets two cells — "W1" fits exactly, a Chinese word fits one character.
+
+**Do not use**: when the scale labels are long words — go back to characters.
+
+### 9. Bullet graph
+
+{{fig:emoji:gonet-ratio}}
+
+**The cost**: the target marker inside an emoji bar is a `▏`, one cell wide, sitting among two-cell emoji — so it is half a cell narrower than its neighbours. Fine in a table cell, half a cell off in a code block.
+
+### 10. Diverging bar
+
+{{fig:emoji:latency-sla}}
+
+**The cost**: the sign is carried by **colour** (🟦 / 🟥) *and* **direction** (left or right of the zero line) — two encodings, because colour must never be the only one.
+
+**Do not use**: for readers who cannot separate red from green — put the direction in the label too.
+
+### 11. Funnel
+
+{{fig:emoji:funnel}}
+
+**The cost**: same as a bar — two cells wide, so the bar is half as many glyphs.
+
+### 12. Box plot
+
+{{fig:response-times}}
+
+**The emoji version is the character version**: a box plot is carried by **box-drawing characters** (`├─┤▮`), and emoji has no thin lines — you could only fake it with squares, and it would stop looking like a box plot at all.
+
+**This is the one emoji should give up on**: use characters.
+
+## When to go back to characters entirely
+
+- **Terminals, logs, CI output** — not enough width; an emoji takes two cells and the bar loses half its width.
+- **Code blocks** — alignment depends on spaces, and emoji widths disagree.
+- **Forms that rely on one-cell alignment** (a gantt's scale, a box plot's frame) — emoji has no one-cell glyph.
+
+## When to switch to emoji
+
+- **Table cells** — matrices, pictograms, a bar inside a table: this is where the emoji version looks best.
+- **GitHub issues, pull requests, release notes** — the table does the aligning.
+- **Reading, not measuring** — when the reader wants the gist rather than the exact value, emoji is easier to pick up.
+
+## The one line to remember
+
+The emoji version is not a replacement for the character version — it is **the character version inside a table**: the width belongs to the table, the shape goes last, the colours come with a legend. In terminals and code blocks, characters still win.

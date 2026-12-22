@@ -98,8 +98,8 @@ function demoSpec(name) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-function demoOutput(name, mini = false) {
-  const file = join(DEMOS, 'out', mini ? `${name}.mini.txt` : `${name}.txt`);
+function demoOutput(name, variant = '') {
+  const file = join(DEMOS, 'out', variant ? `${name}.${variant}.txt` : `${name}.txt`);
   if (!existsSync(file)) return null;
   return readFileSync(file, 'utf8').trimEnd();
 }
@@ -192,12 +192,12 @@ function expand(content) {
   // {{chart:<backend>:<name>}}    the same, bare — for grids
   // {{fig:<name>::<caption>}}     a caption of your own
   return content.replace(
-    /\{\{(fig|chart)(?::(demo|asciichart|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
+    /\{\{(fig|chart)(?::(demo|emoji|asciichart|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
     (_, kind, backend, name, caption) => {
       if (!name) return '';
       backend = backend || 'demo';
-      // the third slot is either a caption of your own or "mini" — the shape
-      // alone, for an index of forms
+      // the third slot is either a caption of your own, or "mini" (the shape
+      // alone, for an index of forms)
       const mini = caption === 'mini';
       const cap = mini
         ? null
@@ -223,7 +223,9 @@ function expand(content) {
         return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(JSON.stringify(spec, null, 2))}</code></pre></div>`);
       }
 
-      const out = backend === 'asciichart' ? asciichartOutput(name) : demoOutput(name, mini);
+      const out = backend === 'asciichart'
+        ? asciichartOutput(name)
+        : demoOutput(name, backend === 'emoji' ? 'emoji' : mini ? 'mini' : '');
       if (out === null) return `<!-- missing ${backend}: ${name} -->`;
       return wrap(kind, cap, `<div class="fig-body"><pre class="chart"><code>${esc(out)}</code></pre></div>`);
     },

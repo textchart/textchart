@@ -1,8 +1,8 @@
 ---
 title: "Draw it so nobody reads it wrong"
 desc: "Twelve traps that have actually bitten us — width, colour, connecting lines, counting rules, dates — each with the fix, so you do not walk into it twice."
-group: textchart
-order: 2
+group: how
+order: 4
 ---
 
 
