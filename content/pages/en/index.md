@@ -32,53 +32,61 @@ desc: "An SVG chart needs a renderer and a network; CI output, commit messages a
 <p class="fig-note">No images, no SVG, no renderer — every line is text. Open one for the rules it has to follow.</p>
 
 <div class="gallery">
-  <a class="gallery-cell" href="/docs/forms/#a-few-numbers-ranked">
+  <a class="gallery-cell" href="/docs/textchart/#a-few-numbers-ranked">
     <p class="fig-label">Bar <span class="k">bar</span></p>
     {{chart:gonet-code-stats::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#one-whole-made-of-parts">
+  <a class="gallery-cell" href="/docs/textchart/#one-whole-made-of-parts">
     <p class="fig-label">Stacked bar <span class="k">stacked</span></p>
     {{chart:gonet-share::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#a-series-over-time">
+  <a class="gallery-cell" href="/docs/textchart/#a-series-over-time">
     <p class="fig-label">Sparkline <span class="k">sparkline</span></p>
     {{chart:build-times::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#how-two-measures-relate">
+  <a class="gallery-cell" href="/docs/textchart/#how-two-measures-relate">
     <p class="fig-label">Dot plot <span class="k">dot</span></p>
     {{chart:scatter::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#a-two-dimensional-spread">
+  <a class="gallery-cell" href="/docs/textchart/#a-two-dimensional-spread">
     <p class="fig-label">Heatmap <span class="k">heatmap</span></p>
     {{chart:commit-hours::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#a-count">
+  <a class="gallery-cell" href="/docs/textchart/#a-count">
     <p class="fig-label">Pictogram <span class="k">pictogram</span></p>
     {{chart:release-cadence::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#who-supports-what">
+  <a class="gallery-cell" href="/docs/textchart/#who-supports-what">
     <p class="fig-label">State matrix <span class="k">matrix</span></p>
     {{chart:platform-matrix::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#a-plan">
+  <a class="gallery-cell" href="/docs/textchart/#a-plan">
     <p class="fig-label">Text gantt <span class="k">gantt</span></p>
     {{chart:roadmap::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#a-value-and-a-target">
+  <a class="gallery-cell" href="/docs/textchart/#a-value-and-a-target">
     <p class="fig-label">Bullet graph <span class="k">bullet</span></p>
     {{chart:gonet-ratio::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#change-with-a-sign">
+  <a class="gallery-cell" href="/docs/textchart/#change-with-a-sign">
     <p class="fig-label">Diverging bar <span class="k">diverging</span></p>
     {{chart:latency-sla::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#a-series-of-stages">
+  <a class="gallery-cell" href="/docs/textchart/#a-series-of-stages">
     <p class="fig-label">Funnel <span class="k">funnel</span></p>
     {{chart:funnel::mini}}
   </a>
-  <a class="gallery-cell" href="/docs/forms/#the-spread-of-one-measure">
+  <a class="gallery-cell" href="/docs/textchart/#the-spread-of-one-measure">
     <p class="fig-label">Box plot <span class="k">boxplot</span></p>
     {{chart:response-times::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/textchart/#lines-textchart-draws-them-itself">
+    <p class="fig-label">Line <span class="k">line</span></p>
+    {{chart:tun-latency::mini}}
+  </a>
+  <a class="gallery-cell" href="/docs/textchart/#two-measures-one-position">
+    <p class="fig-label">Quadrant <span class="k">quadrant</span></p>
+    {{chart:quadrant::mini}}
   </a>
 </div>
 

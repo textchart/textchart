@@ -1,6 +1,6 @@
 ---
 title: "The same forms, drawn with emoji"
-desc: "Second: the twelve forms in emoji — every one of them has an emoji version, plus what emoji costs you: one glyph is two cells, colour is the only encoding, and some forms emoji simply cannot draw."
+desc: "Second: the thirteen forms in emoji — every one of them has an emoji version, plus what emoji costs you: one glyph is two cells, colour is the only encoding, and some forms emoji simply cannot draw."
 group: how
 order: 2
 ---
@@ -12,7 +12,7 @@ First is characters (textchart), third is ASCII lines (asciigraph).
 
 The prettiest kind of text chart is emoji: drop 🟦🟩🟨 into a table cell and the colour does the talking.
 
-But emoji costs you something. Here is what it costs, then the twelve forms in emoji — **every one has a version, and where there is none, why**.
+But emoji costs you something. Here is what it costs, then the thirteen forms in emoji — **every one has a version, and where there is none, why**.
 
 ## What emoji costs
 
@@ -26,7 +26,7 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 
 **Some things emoji cannot draw.** A trend needs height, a dot needs to be small, a box plot needs thin lines — emoji has none of those. For those three, the emoji version is the character version, and each section says why.
 
-## The twelve forms in emoji
+## The thirteen forms in emoji
 
 ### 1. Bar
 
@@ -157,6 +157,14 @@ But emoji costs you something. Here is what it costs, then the twelve forms in e
 | docs | 980 | 3.0% | {{cell:repo-langs::4}} |
 
 **The cell holds only the shape; the numbers have their own columns** — aligning is the table's job, so the emoji never has to worry about being two cells wide.
+
+### 13. Quadrant
+
+{{fig:emoji:quadrant}}
+
+**The cost**: the symbol and the colour block say different things — the symbol marks "there is something here", the colour block says how big it is. Coloured squares are exactly right for that.
+
+**The layout**: every label on the side its quadrant faces (top left above, bottom left left, bottom right below, top right right); when the screen is not wide enough they all move below the chart.
 
 ## When to go back to characters entirely
 

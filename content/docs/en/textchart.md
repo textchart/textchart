@@ -1,6 +1,6 @@
 ---
 title: "What your numbers can look like in characters"
-desc: "First: drawing with characters. Twelve forms, picked by the shape of your data — a ranking, a composition, a trend, a spread, a plan, a target — each with a smallest example, the rules and when not to use it."
+desc: "First: drawing with characters. Fourteen forms, picked by the shape of your data — a ranking, a composition, a trend, a spread, a plan, a target — each with a smallest example, the rules and when not to use it."
 group: how
 order: 1
 ---
@@ -19,7 +19,7 @@ charts have their own: asciigraph.
 
 You have a set of numbers. Before you go looking for a charting library, **ask what the numbers are**: a few amounts to rank? One whole made of parts? A series over time?
 
-Twelve forms, grouped by the shape of the data. Every block below is the character backend's own output, not a hand-placed sample — the site build re-runs the backend, so the chart on the page is what it draws today.
+Fourteen forms, grouped by the shape of the data. Every block below is the character backend's own output, not a hand-placed sample — the site build re-runs the backend, so the chart on the page is what it draws today.
 
 > The same twelve forms drawn **with emoji** are in the second article: [emojichart](/docs/emojichart/). Line charts have their own: [asciigraph](/docs/asciigraph/).
 
@@ -81,7 +81,7 @@ Twelve forms, grouped by the shape of the data. Every block below is the charact
     {{chart:quadrant::mini}}
   </a>
 </div>
-## Thirteen forms, one command each
+## Fourteen forms, one command each
 
 **The subcommand says which shape to draw; the document says what to draw.**
 

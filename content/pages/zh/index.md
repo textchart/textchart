@@ -32,53 +32,61 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
 <p class="fig-note">没有图片、没有 SVG、没有渲染器——每一条都是字。点开看每种形式的规矩。</p>
 
 <div class="gallery">
-  <a class="gallery-cell" href="/zh/docs/forms/#几个数比大小">
+  <a class="gallery-cell" href="/zh/docs/textchart/#几个数比大小">
     <p class="fig-label">横条 <span class="k">bar</span></p>
     {{chart:gonet-code-stats::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一个整体由几块组成">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一个整体由几块组成">
     <p class="fig-label">堆叠条 <span class="k">stacked</span></p>
     {{chart:gonet-share::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一串随时间变化的数">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一串随时间变化的数">
     <p class="fig-label">迷你趋势 <span class="k">sparkline</span></p>
     {{chart:build-times::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#两个量的关系">
+  <a class="gallery-cell" href="/zh/docs/textchart/#两个量的关系">
     <p class="fig-label">点图 <span class="k">dot</span></p>
     {{chart:scatter::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#二维的分布">
+  <a class="gallery-cell" href="/zh/docs/textchart/#二维的分布">
     <p class="fig-label">热力网格 <span class="k">heatmap</span></p>
     {{chart:commit-hours::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一堆数量">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一堆数量">
     <p class="fig-label">象形图 <span class="k">pictogram</span></p>
     {{chart:release-cadence::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#谁支持谁">
+  <a class="gallery-cell" href="/zh/docs/textchart/#谁支持谁">
     <p class="fig-label">状态矩阵 <span class="k">matrix</span></p>
     {{chart:platform-matrix::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一个计划">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一个计划">
     <p class="fig-label">文本甘特 <span class="k">gantt</span></p>
     {{chart:roadmap::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一个值和一个目标">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一个值和一个目标">
     <p class="fig-label">子弹图 <span class="k">bullet</span></p>
     {{chart:gonet-ratio::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#有正负的变化">
+  <a class="gallery-cell" href="/zh/docs/textchart/#有正负的变化">
     <p class="fig-label">发散条 <span class="k">diverging</span></p>
     {{chart:latency-sla::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一串阶段">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一串阶段">
     <p class="fig-label">漏斗 <span class="k">funnel</span></p>
     {{chart:funnel::mini}}
   </a>
-  <a class="gallery-cell" href="/zh/docs/forms/#一个量的分布">
+  <a class="gallery-cell" href="/zh/docs/textchart/#一个量的分布">
     <p class="fig-label">箱线图 <span class="k">boxplot</span></p>
     {{chart:response-times::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/textchart/#折线textchart-自己画">
+    <p class="fig-label">折线 <span class="k">line</span></p>
+    {{chart:tun-latency::mini}}
+  </a>
+  <a class="gallery-cell" href="/zh/docs/textchart/#两个维度一个位置">
+    <p class="fig-label">四象限 <span class="k">quadrant</span></p>
+    {{chart:quadrant::mini}}
   </a>
 </div>
 
