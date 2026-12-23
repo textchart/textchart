@@ -97,7 +97,14 @@ jobs:
       - name: Build (cross-compiled)
         if: ${{ matrix.cross }}
         env:
-          CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER: zig cc -target aarch64-macos-none
+          # zig as the linker: `zig cc -target aarch64-macos-none` is the macOS
+          # cross toolchain. The linker env var takes a binary, not a command
+          # with arguments, so the arguments go through the link args.
+          RUSTFLAGS: >-
+            -C linker=zig
+            -C link-arg=cc
+            -C link-arg=-target
+            -C link-arg=aarch64-macos-none
         run: cargo build --release --locked --target ${{ matrix.target }} --manifest-path backend/Cargo.toml
 
       - name: Collect the binary
