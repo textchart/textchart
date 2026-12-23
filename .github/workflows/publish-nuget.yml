@@ -147,6 +147,8 @@ jobs:
       - name: Unpack the binaries
         run: |
           set -euo pipefail
+          # a runner that was unavailable leaves no artifact behind
+          shopt -s nullglob
           for f in artifacts/*/*.tar.gz; do
             tar -xzf "$f"
           done
