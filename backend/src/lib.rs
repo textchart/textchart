@@ -37,6 +37,7 @@ pub const KINDS: &[&str] = &[
     "funnel",
     "boxplot",
     "line",
+    "quadrant",
 ];
 
 #[derive(Debug, Clone, Deserialize)]
@@ -74,6 +75,12 @@ pub struct Spec {
     /// Gantt tasks.
     #[serde(default)]
     pub tasks: Option<Vec<Task>>,
+    /// Quadrant items: where they sit and how big they are.
+    #[serde(default)]
+    pub items: Option<Vec<QuadItem>>,
+    /// The names of the four quadrants.
+    #[serde(default)]
+    pub groups: Option<Vec<Group>>,
     /// Gantt scale header.
     #[serde(default)]
     pub scale: Option<Vec<String>>,
@@ -92,9 +99,14 @@ pub struct Spec {
     /// How many shades a heatmap has.
     #[serde(default)]
     pub levels: Option<usize>,
-    /// Width of the drawn area, in cells.
+    /// Width of the drawn area, in cells. For a quadrant it is the number of
+    /// columns of the grid.
     #[serde(default)]
     pub width: Option<usize>,
+    /// Height of the drawn area, in rows. For a quadrant it is the number of
+    /// rows of the grid.
+    #[serde(default)]
+    pub height: Option<usize>,
     /// Which glyph set to draw with.
     #[serde(default)]
     pub mode: Option<String>,
@@ -137,6 +149,27 @@ pub struct Row {
     pub q3: Option<f64>,
     #[serde(default)]
     pub max: Option<f64>,
+}
+
+/// One item on a quadrant chart.
+#[derive(Debug, Clone, Deserialize)]
+pub struct QuadItem {
+    /// What the item is called.
+    #[serde(alias = "label")]
+    pub name: String,
+    /// Where it sits, 0 at the left edge and 1 at the right.
+    pub x: f64,
+    /// Where it sits, 0 at the bottom and 1 at the top.
+    pub y: f64,
+    /// How big it is — this is what the colour block shows.
+    #[serde(default)]
+    pub value: Option<f64>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Group {
+    #[serde(alias = "label")]
+    pub name: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -216,6 +249,11 @@ impl Spec {
             "bar" | "stacked" | "diverging" | "funnel" => {
                 if self.data.as_ref().map(|d| d.is_empty()).unwrap_or(true) {
                     return Err(format!("{} needs \"data\": [{{\"label\":…,\"value\":…}}]", self.kind).to_string());
+                }
+            }
+            "quadrant" => {
+                if self.items.as_ref().map(|i| i.is_empty()).unwrap_or(true) {
+                    return Err("quadrant needs \"items\": [{\"name\":…,\"x\":0.2,\"y\":0.8}]".to_string());
                 }
             }
             "sparkline" | "line" => {

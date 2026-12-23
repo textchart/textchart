@@ -76,6 +76,10 @@ Twelve forms, grouped by the shape of the data. Every block below is the charact
     <p class="fig-label">Line <span class="k">line</span></p>
     {{chart:tun-latency::mini}}
   </a>
+  <a class="gallery-cell" href="#two-measures-one-position">
+    <p class="fig-label">Quadrant <span class="k">quadrant</span></p>
+    {{chart:quadrant::mini}}
+  </a>
 </div>
 ## Thirteen forms, one command each
 
@@ -103,6 +107,7 @@ $ textchart render demos/gonet-code-stats.json    # draw the shape in the docume
 | `diverging` | diverging bar | `data` |
 | `funnel` | funnel | `data` |
 | `boxplot` | box plot | `rows` |
+| `quadrant` | quadrant chart | `items` |
 
 Shared options: `--mode block|emoji`, `--width N`, `--height N` (lines), `--cell` (the bar only), `--mini` (the shape only), `--with-source` (the chart and the document), `--no-legend`.
 
@@ -359,6 +364,31 @@ Data: {{datalink:response-times}}
 **Take away**: a box plot is five numbers pressed into a shape. Give the five numbers.
 
 ---
+
+## Two measures, one position
+
+{{fig:quadrant}}
+
+Data: {{datalink:quadrant}}
+
+**Use it for**: two measures deciding a position — value × cost, impact × difficulty, frequency × price.
+
+**The symbol and the colour block say different things**: the symbol marks "there is something here", the colour block says how big it is (the larger the value, the heavier the block).
+
+**Every label goes on the side its quadrant faces**:
+
+| quadrant | the label goes |
+|---|---|
+| top left | **above** the chart |
+| bottom left | **left of** the chart |
+| bottom right | **below** the chart |
+| top right | **right of** the chart |
+
+**When the screen is not wide enough, every label moves below the chart** — one column, long rather than crooked.
+
+**Do not use when**: there are more than twenty points (the grid cannot hold them and the chart turns into mosaic), or the reader wants exact coordinates (characters have no scale).
+
+**Take away**: what a quadrant chart is worth is the position — put each label on the side that faces it and the reader never has to hunt.
 
 ## A bar inside a table
 

@@ -47,6 +47,7 @@ const NAMES = {
   diverging: '发散条',
   funnel: '漏斗',
   boxplot: '箱线图',
+  quadrant: '四象限',
 };
 
 const ORDER = Object.keys(NAMES);

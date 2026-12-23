@@ -75,6 +75,10 @@ order: 1
     <p class="fig-label">折线 <span class="k">line</span></p>
     {{chart:tun-latency::mini}}
   </a>
+  <a class="gallery-cell" href="#两个维度一个位置">
+    <p class="fig-label">四象限 <span class="k">quadrant</span></p>
+    {{chart:quadrant::mini}}
+  </a>
 </div>
 ## 十三种形式，一条命令一种
 
@@ -102,6 +106,7 @@ $ textchart render demos/gonet-code-stats.json    # 按文档里的 type 画
 | `diverging` | 发散条 | `data` |
 | `funnel` | 漏斗 | `data` |
 | `boxplot` | 箱线图 | `rows` |
+| `quadrant` | 四象限 | `items` |
 
 公共选项：`--mode block\|emoji`、`--width N`、`--height N`（折线）、`--cell`（只出条形）、`--mini`（只出形状）、`--with-source`（连数据原文一起输出）、`--no-legend`。
 
@@ -358,6 +363,31 @@ $ textchart render demos/gonet-code-stats.json    # 按文档里的 type 画
 **take away**：箱线图是把一组数压成五个数；那五个数要给出来。
 
 ---
+
+## 两个维度，一个位置
+
+{{fig:quadrant}}
+
+数据：{{datalink:quadrant}}
+
+**用**：两个维度定一个位置——价值 × 成本、影响 × 难度、频率 × 代价。
+
+**符号和色块各说一件事**：符号标出「这里有个东西」，色块说它有多大（值越大，颜色越重）。
+
+**标签放在各自象限朝向的那一侧**：
+
+| 象限 | 标签在哪 |
+|---|---|
+| 左上 | 图的**上方** |
+| 左下 | 图的**左边** |
+| 右下 | 图的**下方** |
+| 右上 | 图的**右边** |
+
+**屏幕不够宽的时候，全部标签移到图的下方**——挤成一列，宁可长也不歪。
+
+**别用**：点超过二十个（格子不够，图变成马赛克）；或者读者要精确坐标（字符图给不了刻度）。
+
+**take away**：四象限图的价值是「位置」——标签放在朝向自己的一侧，读者不用来回找。
 
 ## 表格里嵌条形
 

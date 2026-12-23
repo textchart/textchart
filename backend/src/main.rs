@@ -54,6 +54,7 @@ const FORMS: &[&str] = &[
     "diverging",
     "funnel",
     "boxplot",
+    "quadrant",
 ];
 
 fn usage() -> String {
@@ -67,7 +68,7 @@ USAGE
 
 FORMS
     bar  stacked  sparkline  line  dot  heatmap  pictogram
-    matrix  gantt  bullet  diverging  funnel  boxplot
+    matrix  gantt  bullet  diverging  funnel  boxplot  quadrant
 
 OPTIONS
     --mode block|emoji   glyph set: block (safe in code blocks) or emoji (table cells)

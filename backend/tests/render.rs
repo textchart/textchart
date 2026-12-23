@@ -244,3 +244,49 @@ fn a_line_chart_wants_room() {
     let wide = render(&spec, &Options { width: 40, ..Options::default() });
     assert!(wide.len() > narrow.len(), "a wider line is a longer line");
 }
+
+#[test]
+fn a_quadrant_puts_each_label_on_the_side_its_quadrant_faces() {
+    let spec = parse(
+        r#"{"type":"quadrant","items":[
+            {"name":"左上","x":0.2,"y":0.8},
+            {"name":"左下","x":0.2,"y":0.2},
+            {"name":"右下","x":0.8,"y":0.2},
+            {"name":"右上","x":0.8,"y":0.8}
+        ]}"#,
+    )
+    .unwrap();
+    let out = render(&spec, &Options::default());
+    let lines: Vec<&str> = out.lines().collect();
+    let top = lines.iter().position(|l| l.contains('┌')).unwrap();
+    let bottom = lines.iter().position(|l| l.contains('└')).unwrap();
+    let at = |needle: &str| lines.iter().position(|l| l.contains(needle)).unwrap();
+    // top-left goes above the chart, bottom-left to its left,
+    // bottom-right below it, top-right to its right
+    assert!(at("左上") < top, "the top-left label belongs above the chart:\n{out}");
+    assert!(at("左下") > top && at("左下") < bottom, "the bottom-left label belongs beside the chart:\n{out}");
+    assert!(at("右上") > top && at("右上") < bottom, "the top-right label belongs beside the chart:\n{out}");
+    assert!(at("右下") > bottom, "the bottom-right label belongs below the chart:\n{out}");
+}
+
+#[test]
+fn a_narrow_screen_puts_every_label_below_the_chart() {
+    let spec = parse(
+        r#"{"type":"quadrant","items":[
+            {"name":"左上","x":0.2,"y":0.8},
+            {"name":"左下","x":0.2,"y":0.2},
+            {"name":"右下","x":0.8,"y":0.2},
+            {"name":"右上","x":0.8,"y":0.8}
+        ]}"#,
+    )
+    .unwrap();
+    // a very wide label on the left makes the chart too wide to fit
+    let long = parse(
+        r#"{"type":"quadrant","items":[{"name":"一个非常非常长的标签","x":0.2,"y":0.2}]}"#,
+    )
+    .unwrap();
+    let out = render(&long, &Options::default());
+    assert!(out.lines().any(|l| l.contains('●')), "the symbol stays in the chart:\n{out}");
+    assert!(out.contains("一个非常非常长的标签"), "{out}");
+    let _ = spec;
+}

@@ -88,6 +88,7 @@ backend that cannot draw one refuses it by name.
 | `diverging` | signed change | the zero line sits in the middle |
 | `funnel` | stages | each stage a share of the first |
 | `boxplot` | distribution | min, quartiles, median, max |
+| `quadrant` | two measures, one position | items with `x`/`y` and an optional `value` |
 
 ```json
 { "type": "heatmap", "levels": 4, "rows": [{ "label": "12-17", "values": [0, 1, 2] }] }
@@ -98,7 +99,30 @@ backend that cannot draw one refuses it by name.
 { "type": "diverging", "data": [{ "label": "tls", "value": -84 }] }
 { "type": "funnel", "data": [{ "label": "访问", "value": 10000 }] }
 { "type": "boxplot", "rows": [{ "label": "/api", "min": 12, "q1": 34, "med": 58, "q3": 91, "max": 210 }] }
+{ "type": "quadrant", "items": [{ "name": "A", "x": 0.2, "y": 0.8, "value": 40 }] }
 ```
+
+### The quadrant chart
+
+```json
+{
+  "spec": "textchart/v1",
+  "type": "quadrant",
+  "title": "价值 × 成本",
+  "groups": [{ "name": "值得做" }, { "name": "先放着" }, { "name": "省掉" }, { "name": "再想想" }],
+  "items": [
+    { "name": "热力网格", "x": 0.18, "y": 0.82, "value": 90 }
+  ]
+}
+```
+
+- `x` — 0 at the left edge, 1 at the right; `y` — 0 at the bottom, 1 at the top.
+- `value` — how big the item is; the colour block shows it (darker means bigger).
+- `groups` — the names of the four quadrants (they are not drawn yet).
+- `width` / `height` — the size of the grid, in columns and rows (15 × 9 by default).
+- **Every label goes on the side its quadrant faces**: top left above, bottom left
+  left, bottom right below, top right right. When the chart does not fit the
+  width, every label moves below it.
 
 ## Options
 
@@ -108,6 +132,7 @@ Every option is optional; the defaults are the ones the examples use.
 |---|---|---|
 | `max` | the largest value | the upper bound of the value axis |
 | `unit` | a round number near `max / 8` | what one pictogram glyph stands for |
+| `height` | — | the rows of a quadrant grid (the rows of a line chart come from `--height`) |
 | `levels` | 4 | how many shades a heatmap has — at most 4, the glyph set has four shades and two levels sharing a glyph is a lie |
 | `width` | 24 | the width of the drawn area, in cells |
 | `mode` | `block` | `block` (safe in code blocks) or `emoji` (table cells) |
