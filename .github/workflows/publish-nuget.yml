@@ -145,6 +145,8 @@ jobs:
       # NuGet publishing needs one of: a trusted publisher on nuget.org
       # (owner, id pattern "textchart", repo textchart/textchart, workflow
       # publish-nuget.yml), or the NUGET_API_KEY secret.
+      # A secret cannot be named in an `if:` — so the key path reads it from
+      # the environment and decides there.
       - name: Sign in to NuGet
         uses: NuGet/login@v1
         if: ${{ vars.NUGET_TRUSTED_PUBLISHING == '1' }}
@@ -154,15 +156,19 @@ jobs:
         run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Publish with an API key
-        if: ${{ vars.NUGET_TRUSTED_PUBLISHING != '1' && secrets.NUGET_API_KEY != '' }}
-        run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate --api-key ${{ secrets.NUGET_API_KEY }}
-
-      - name: NuGet publishing is not set up yet
-        if: ${{ vars.NUGET_TRUSTED_PUBLISHING != '1' && secrets.NUGET_API_KEY == '' }}
+        if: ${{ vars.NUGET_TRUSTED_PUBLISHING != '1' }}
+        env:
+          NUGET_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
-          echo "the package is built, but publishing needs a credential:" >&2
-          echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
-          echo "  - or the NUGET_API_KEY secret" >&2
+          set -euo pipefail
+          if [ -z "${NUGET_KEY}" ]; then
+            echo "the package is built, but publishing needs a credential:" >&2
+            echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
+            echo "    then set the repository variable NUGET_TRUSTED_PUBLISHING=1" >&2
+            echo "  - or the NUGET_API_KEY secret" >&2
+            exit 0
+          fi
+          dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate --api-key "${NUGET_KEY}"
 
   crates:
     name: crates.io
