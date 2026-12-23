@@ -55,8 +55,8 @@ a commit.
 ## The backend
 
 ```console
-$ cargo test --manifest-path backend/Cargo.toml
-$ cargo run --manifest-path backend/Cargo.toml -- bar demos/gonet-code-stats.json
+$ cargo install textchart
+$ textchart bar demos/gonet-code-stats.json
 开发 ███████████████████░░░░░     10,192   42.9%
 测试 ████████████████████████     12,841   54.1%
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
@@ -72,6 +72,9 @@ appends the source document, `validate` checks a spec without drawing it.
 
 The line chart is the asciigraph algorithm, ported into `backend/src/line.rs`;
 a test holds the output character-for-character against the original.
+
+On crates.io: [`textchart`](https://crates.io/crates/textchart) — one binary, no
+runtime dependencies.
 
 <!-- BEGIN: capability -->
 

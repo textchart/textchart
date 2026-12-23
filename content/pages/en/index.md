@@ -102,9 +102,8 @@ desc: "An SVG chart needs a renderer and a network; CI output, commit messages a
 ## Use it now
 
 ```bash
-git clone https://github.com/textchart/textchart.github.io
-cd textchart.github.io/backend && cargo build --release
-./target/release/textchart render ../demos/gonet-code-stats.json
+cargo install textchart
+textchart bar demos/gonet-code-stats.json
 ```
 
 ```text
@@ -113,6 +112,6 @@ cd textchart.github.io/backend && cargo build --release
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
 ```
 
-> Not on crates.io or npm yet — run it from the source for now.
+> On crates.io (`crates.io/crates/textchart`): one binary, no runtime dependencies.
 
 ## The docs

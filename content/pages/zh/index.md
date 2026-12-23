@@ -102,9 +102,8 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
 ## 现在就用
 
 ```bash
-git clone https://github.com/textchart/textchart.github.io
-cd textchart.github.io/backend && cargo build --release
-./target/release/textchart render ../demos/gonet-code-stats.json
+cargo install textchart
+textchart bar demos/gonet-code-stats.json
 ```
 
 ```text
@@ -113,6 +112,6 @@ cd textchart.github.io/backend && cargo build --release
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
 ```
 
-> 还没发布到 crates.io / npm，现在从源码跑。
+> 装在 crates.io 上（`crates.io/crates/textchart`），一个二进制，不带任何运行时依赖。
 
 ## 文档

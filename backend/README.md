@@ -5,8 +5,8 @@ for the spec, and [the site](https://textchart.github.io) for the same rules
 written for people.
 
 ```console
-$ cargo build --release
-$ ./target/release/textchart render ../demos/gonet-code-stats.json
+$ cargo install textchart
+$ textchart bar ../demos/gonet-code-stats.json
 开发 ███████████████████░░░░░     10,192   42.9%
 测试 ████████████████████████     12,841   54.1%
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%

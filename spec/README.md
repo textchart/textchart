@@ -179,7 +179,7 @@ ignores that is a chart that leans.
 ## The CLI
 
 ```console
-$ textchart render demos/gonet-code-stats.json
+$ textchart bar demos/gonet-code-stats.json
 开发 ███████████████████░░░░░     10,192   42.9%
 测试 ████████████████████████     12,841   54.1%
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
