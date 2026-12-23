@@ -69,8 +69,9 @@ jobs:
             os: ubuntu-latest
             rid: linux-x64
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: macos-15-intel
             rid: osx-arm64
+            cross: true
           - target: x86_64-apple-darwin
             os: macos-15-intel
             rid: osx-x64
@@ -81,8 +82,22 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      # the Apple Silicon runner is not always available here, so that target
+      # is cross-compiled on the Intel one — with zig cc as the linker
+      - uses: mlugg/setup-zig@v2
+        if: matrix.cross
 
       - name: Build
+        if: ${{ !matrix.cross }}
+        run: cargo build --release --locked --target ${{ matrix.target }} --manifest-path backend/Cargo.toml
+
+      - name: Build (cross-compiled)
+        if: ${{ matrix.cross }}
+        env:
+          CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER: zig cc -target aarch64-macos-none
         run: cargo build --release --locked --target ${{ matrix.target }} --manifest-path backend/Cargo.toml
 
       - name: Collect the binary
