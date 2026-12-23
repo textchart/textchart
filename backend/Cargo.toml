@@ -1,10 +1,10 @@
 [package]
 name = "textchart"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 description = "Render a data spec as characters — the text backend of the textchart project"
 license = "MIT"
-repository = "https://github.com/textchart/textchart.github.io"
+repository = "https://github.com/textchart/textchart"
 homepage = "https://textchart.github.io"
 documentation = "https://textchart.github.io/docs/textchart/"
 readme = "README.md"  # backend/README.md
