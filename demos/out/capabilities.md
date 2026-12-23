@@ -1,4 +1,4 @@
-### `bar` —— Bar
+#### `bar` —— Bar
 
 The document wants: `data`
 
@@ -10,7 +10,7 @@ $ textchart bar demos/repo-langs.json
 TypeScript ███████░░░░░░░░░░░░░░░░░      9,310   28.2%
 Shell      ██░░░░░░░░░░░░░░░░░░░░░░      2,740    8.3%
 Python     █░░░░░░░░░░░░░░░░░░░░░░░      1,610    4.9%
-文档       █░░░░░░░░░░░░░░░░░░░░░░░        980      3%
+docs       █░░░░░░░░░░░░░░░░░░░░░░░        980      3%
 </code></pre>
 Emoji version:
 
@@ -18,10 +18,10 @@ Emoji version:
 TypeScript      9,310   28.2% 🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜
 Shell           2,740    8.3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 Python          1,610    4.9% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
-文档              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+docs              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 </code></pre>
 
-### `stacked` —— Stacked bar
+#### `stacked` —— Stacked bar
 
 The document wants: `data`
 
@@ -38,7 +38,7 @@ Emoji version:
 legend: 🟦 Go 55.7% 18,420 · 🟩 TypeScript 28.2% 9,310 · 🟨 Shell 8.3% 2,740 · 🟧 Python 4.9% 1,610 · 🟥 文档 3% 980
 </code></pre>
 
-### `sparkline` —— Sparkline
+#### `sparkline` —— Sparkline
 
 The document wants: `series`
 
@@ -53,7 +53,7 @@ e2e      ▁▂▁▄▃▆▅▇▆█       10.8  [9.4 – 10.8]
 </code></pre>
 The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-### `line` —— Line
+#### `line` —— Line
 
 The document wants: `series`
 
@@ -69,7 +69,7 @@ $ textchart line demos/tun-latency.json
 </code></pre>
 The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-### `dot` —— Dot plot
+#### `dot` —— Dot plot
 
 The document wants: `points`
 
@@ -90,7 +90,7 @@ $ textchart dot demos/review-scatter.json
 </code></pre>
 The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-### `heatmap` —— Heatmap
+#### `heatmap` —— Heatmap
 
 The document wants: `rows`
 
@@ -115,7 +115,7 @@ Emoji version:
 legend: 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
 </code></pre>
 
-### `pictogram` —— Pictogram
+#### `pictogram` —— Pictogram
 
 The document wants: `rows`
 
@@ -144,7 +144,7 @@ Emoji version:
 legend: 1 🟩 = 10
 </code></pre>
 
-### `matrix` —— State matrix
+#### `matrix` —— State matrix
 
 The document wants: `rows` + `cols` + `cells`
 
@@ -169,7 +169,7 @@ Emoji version:
 legend: ✅ ok · ⚠️ warn · ❌ no
 </code></pre>
 
-### `gantt` —— Text gantt
+#### `gantt` —— Text gantt
 
 The document wants: `tasks` + `scale`
 
@@ -196,7 +196,7 @@ Emoji version:
 skipped 1 entry without a fixed date
 </code></pre>
 
-### `bullet` —— Bullet graph
+#### `bullet` —— Bullet graph
 
 The document wants: `rows`
 
@@ -217,7 +217,7 @@ internal/tun           61  target 80  max 100 🟦🟦🟦🟦🟦🟦🟦▏⬜
 cmd                    42  target 70  max 100 🟦🟦🟦🟦🟦▏⬜⬜⬜⬜⬜⬜
 </code></pre>
 
-### `diverging` —— Diverging bar
+#### `diverging` —— Diverging bar
 
 The document wants: `data`
 
@@ -242,7 +242,7 @@ test/session_test.go     -126 ⬜⬜⬜⬜🟥🟥│⬜⬜⬜⬜⬜⬜
 dist/stats.sh              21 ⬜⬜⬜⬜⬜⬜│🟦⬜⬜⬜⬜⬜
 </code></pre>
 
-### `funnel` —— Funnel
+#### `funnel` —— Funnel
 
 The document wants: `data`
 
@@ -265,7 +265,7 @@ Emoji version:
 发布公告        75% 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦
 </code></pre>
 
-### `boxplot` —— Box plot
+#### `boxplot` —— Box plot
 
 The document wants: `rows`
 
@@ -280,7 +280,7 @@ $ textchart boxplot demos/bench-latency.json
 </code></pre>
 The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-### `quadrant` —— Quadrant
+#### `quadrant` —— Quadrant
 
 The document wants: `items`
 

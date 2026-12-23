@@ -110,7 +110,7 @@ for (const [form, nameZh, nameEn, fields] of FORMS) {
   // the command is highlighted; the output is plain text — a chart is not
   // source code, and the colours would only get in the way
   const block = (name, doc) =>
-    `### \`${form}\` —— ${name}\n\n` +
+    `#### \`${form}\` —— ${name}\n\n` +
       `${doc}\n\n` +
       '```console\n' +
       `$ textchart ${form} ${path}\n` +

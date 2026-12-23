@@ -1,4 +1,4 @@
-### `bar` —— 横条
+#### `bar` —— 横条
 
 文档要什么：`data`
 
@@ -10,7 +10,7 @@ $ textchart bar demos/repo-langs.json
 TypeScript ███████░░░░░░░░░░░░░░░░░      9,310   28.2%
 Shell      ██░░░░░░░░░░░░░░░░░░░░░░      2,740    8.3%
 Python     █░░░░░░░░░░░░░░░░░░░░░░░      1,610    4.9%
-文档       █░░░░░░░░░░░░░░░░░░░░░░░        980      3%
+docs       █░░░░░░░░░░░░░░░░░░░░░░░        980      3%
 </code></pre>
 emoji 版：
 
@@ -18,10 +18,10 @@ emoji 版：
 TypeScript      9,310   28.2% 🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜
 Shell           2,740    8.3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 Python          1,610    4.9% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
-文档              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+docs              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 </code></pre>
 
-### `stacked` —— 堆叠条
+#### `stacked` —— 堆叠条
 
 文档要什么：`data`
 
@@ -38,7 +38,7 @@ emoji 版：
 legend: 🟦 Go 55.7% 18,420 · 🟩 TypeScript 28.2% 9,310 · 🟨 Shell 8.3% 2,740 · 🟧 Python 4.9% 1,610 · 🟥 文档 3% 980
 </code></pre>
 
-### `sparkline` —— 迷你趋势
+#### `sparkline` —— 迷你趋势
 
 文档要什么：`series`
 
@@ -53,7 +53,7 @@ e2e      ▁▂▁▄▃▆▅▇▆█       10.8  [9.4 – 10.8]
 </code></pre>
 emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
 
-### `line` —— 折线
+#### `line` —— 折线
 
 文档要什么：`series`
 
@@ -69,7 +69,7 @@ $ textchart line demos/tun-latency.json
 </code></pre>
 emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
 
-### `dot` —— 点图
+#### `dot` —— 点图
 
 文档要什么：`points`
 
@@ -90,7 +90,7 @@ $ textchart dot demos/review-scatter.json
 </code></pre>
 emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
 
-### `heatmap` —— 热力网格
+#### `heatmap` —— 热力网格
 
 文档要什么：`rows`
 
@@ -115,7 +115,7 @@ emoji 版：
 legend: 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
 </code></pre>
 
-### `pictogram` —— 象形图
+#### `pictogram` —— 象形图
 
 文档要什么：`rows`
 
@@ -144,7 +144,7 @@ emoji 版：
 legend: 1 🟩 = 10
 </code></pre>
 
-### `matrix` —— 状态矩阵
+#### `matrix` —— 状态矩阵
 
 文档要什么：`rows` + `cols` + `cells`
 
@@ -169,7 +169,7 @@ emoji 版：
 legend: ✅ ok · ⚠️ warn · ❌ no
 </code></pre>
 
-### `gantt` —— 文本甘特
+#### `gantt` —— 文本甘特
 
 文档要什么：`tasks` + `scale`
 
@@ -196,7 +196,7 @@ emoji 版：
 skipped 1 entry without a fixed date
 </code></pre>
 
-### `bullet` —— 子弹图
+#### `bullet` —— 子弹图
 
 文档要什么：`rows`
 
@@ -217,7 +217,7 @@ internal/tun           61  target 80  max 100 🟦🟦🟦🟦🟦🟦🟦▏⬜
 cmd                    42  target 70  max 100 🟦🟦🟦🟦🟦▏⬜⬜⬜⬜⬜⬜
 </code></pre>
 
-### `diverging` —— 发散条
+#### `diverging` —— 发散条
 
 文档要什么：`data`
 
@@ -242,7 +242,7 @@ test/session_test.go     -126 ⬜⬜⬜⬜🟥🟥│⬜⬜⬜⬜⬜⬜
 dist/stats.sh              21 ⬜⬜⬜⬜⬜⬜│🟦⬜⬜⬜⬜⬜
 </code></pre>
 
-### `funnel` —— 漏斗
+#### `funnel` —— 漏斗
 
 文档要什么：`data`
 
@@ -265,7 +265,7 @@ emoji 版：
 发布公告        75% 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦
 </code></pre>
 
-### `boxplot` —— 箱线图
+#### `boxplot` —— 箱线图
 
 文档要什么：`rows`
 
@@ -280,7 +280,7 @@ $ textchart boxplot demos/bench-latency.json
 </code></pre>
 emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
 
-### `quadrant` —— 四象限
+#### `quadrant` —— 四象限
 
 文档要什么：`items`
 
