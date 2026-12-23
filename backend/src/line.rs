@@ -221,7 +221,7 @@ pub fn plot(series: &[Vec<f64>], opts: &LineOptions) -> String {
         if s.is_empty() {
             continue;
         }
-        let mut y0 = 0i64;
+        let mut y0: i64;
         if !s[0].is_nan() {
             y0 = round(s[0] * ratio) as i64 - int_min2;
             plot[(rows as i64 - y0) as usize][offset - 1] = "┼".to_string();
