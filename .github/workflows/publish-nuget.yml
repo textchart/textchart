@@ -127,11 +127,27 @@ jobs:
       - name: Pack
         run: dotnet pack backend/nuget/textchart.csproj -p:Version=${{ needs.gate.outputs.version }} -o out
 
+      # NuGet publishing needs one of: a trusted publisher on nuget.org
+      # (owner, id pattern "textchart", repo textchart/textchart, workflow
+      # publish-nuget.yml), or the NUGET_API_KEY secret.
       - name: Sign in to NuGet
         uses: NuGet/login@v1
+        if: ${{ vars.NUGET_TRUSTED_PUBLISHING == '1' }}
 
       - name: Publish
+        if: ${{ vars.NUGET_TRUSTED_PUBLISHING == '1' }}
         run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Publish with an API key
+        if: ${{ vars.NUGET_TRUSTED_PUBLISHING != '1' && secrets.NUGET_API_KEY != '' }}
+        run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate --api-key ${{ secrets.NUGET_API_KEY }}
+
+      - name: NuGet publishing is not set up yet
+        if: ${{ vars.NUGET_TRUSTED_PUBLISHING != '1' && secrets.NUGET_API_KEY == '' }}
+        run: |
+          echo "the package is built, but publishing needs a credential:" >&2
+          echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
+          echo "  - or the NUGET_API_KEY secret" >&2
 
   crates:
     name: crates.io
@@ -142,7 +158,17 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      - name: Is this version already on crates.io?
+        id: check
+        run: |
+          if curl -s "https://crates.io/api/v1/crates/textchart/${{ needs.gate.outputs.version }}" | grep -q '"vers"'; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: rust-lang/crates-io-auth-action@v1
+        if: steps.check.outputs.published != 'true'
         with:
           command: publish
           working-directory: backend
