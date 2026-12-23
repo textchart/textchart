@@ -1,0 +1,148 @@
+name: publish
+
+# One tag cuts one release: the tag says the version, the workflow refuses to
+# publish anything the tests or the version do not agree with.
+#
+# The crate goes to crates.io (trusted publishing, no token) and the binaries go
+# to NuGet as a tool package (so a .NET user can install the CLI from there).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "the version to publish (v0.0.0)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: The tag and the manifest must agree
+        id: version
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if [ "$tag" = "main" ]; then
+            tag="${{ inputs.version }}"
+          fi
+          version="${tag#v}"
+          manifest=$(sed -n 's/^version = "\(.*\)"/\1/p' backend/Cargo.toml | head -1)
+          if [ "$version" != "$manifest" ]; then
+            echo "the tag says $version, backend/Cargo.toml says $manifest" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Tests
+        run: cargo test --locked --manifest-path backend/Cargo.toml
+
+      - name: The capability section in the README must be current
+        run: |
+          node scripts/gen-readme.mjs
+          git diff --exit-code -- README.md || (echo "README.md is stale — run 'npm run readme' and commit" && exit 1)
+
+  binaries:
+    name: ${{ matrix.target }}
+    needs: gate
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+            rid: linux-x64
+          - target: aarch64-apple-darwin
+            os: macos-14
+            rid: osx-arm64
+          - target: x86_64-apple-darwin
+            os: macos-13
+            rid: osx-x64
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            rid: win-x64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: cargo build --release --locked --target ${{ matrix.target }} --manifest-path backend/Cargo.toml
+
+      - name: Collect the binary
+        shell: bash
+        run: |
+          mkdir -p "tools/${{ matrix.rid }}"
+          if [ "${{ matrix.os }}" = "windows-latest" ]; then
+            cp "backend/target/${{ matrix.target }}/release/textchart.exe" "tools/${{ matrix.rid }}/"
+          else
+            cp "backend/target/${{ matrix.target }}/release/textchart" "tools/${{ matrix.rid }}/"
+          fi
+          tar -czf "textchart-${{ matrix.rid }}.tar.gz" -C tools "${{ matrix.rid }}"
+          rm -rf tools
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: textchart-${{ matrix.rid }}
+          path: textchart-${{ matrix.rid }}.tar.gz
+
+  package:
+    name: the NuGet package
+    needs: [gate, binaries]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Unpack the binaries
+        run: |
+          set -euo pipefail
+          for f in artifacts/*/*.tar.gz; do
+            tar -xzf "$f"
+          done
+          find . -name 'textchart*' -type f -not -path './backend/*' | head -20
+          ls tools
+
+      - name: Pack
+        run: dotnet pack backend/nuget/textchart.csproj -p:Version=${{ needs.gate.outputs.version }} -o out
+
+      - name: Sign in to NuGet
+        uses: NuGet/login@v1
+
+      - name: Publish
+        run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  crates:
+    name: crates.io
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: rust-lang/crates-io-auth-action@v1
+        with:
+          command: publish
+          working-directory: backend

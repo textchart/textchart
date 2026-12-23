@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A tool package: the binaries themselves, one directory per runtime. -->
+
+  <PropertyGroup>
+    <PackageId>textchart</PackageId>
+    <Version>0.0.0</Version>
+    <Authors>edwinjhlee</Authors>
+    <Description>Render a data spec as characters — the text backend of the textchart project</Description>
+    <PackageTags>ascii;chart;terminal;text;visualization</PackageTags>
+    <PackageProjectUrl>https://textchart.github.io</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/textchart/textchart</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>NU5100</NoWarn>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../tools/**" Pack="true" PackagePath="tools/" />
+    <None Include="../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

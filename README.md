@@ -1,56 +1,36 @@
-# textchart.github.io
+# textchart
 
-The textchart site, the spec, and the character backend.
+The character backend for **textchart** — drawing charts with characters, for
+the places with no renderer: terminals, logs, git diffs, plain-text mail, CI
+output.
 
 - https://textchart.github.io — the site
 - [`spec/`](spec/) — the spec: `textchart/v1`, one JSON document, several backends
 - [`backend/`](backend/) — the character backend (Rust): a spec in, characters out
-- [`demos/`](demos/) — example documents, and the rendered output the site serves
+- [`demos/`](demos/) — example documents, and the rendered output
 
-## The shape of it
+## The repositories
 
-```
-content/docs/<lang>/<slug>.md   the pages          ──▶ docs/<slug>/index.html
-content/pages/<lang>/index.md   the landing page   ──▶ index.html
-src/layout.html, src/style.css  the chrome
-src/site.json                   nav, groups, repo
-scripts/build.mjs               the only producer of the pages
-scripts/render-demos.mjs        renders every spec in demos/ with the backend
-backend/                        the character backend (Rust)
-```
-
-A page does not contain a chart. It asks for one by name:
-
-```markdown
-{{fig:gonet-code-stats}}        the characters, from the backend
-{{fig:emoji:gonet-code-stats}}  the same, in emoji
-{{fig:draw:gonet-code-stats}}   the SVG of the same document
-{{fig:spec:gonet-code-stats}}   the document itself
-{{fig:line:tun-latency}}        the line chart
-```
-
-The build puts the backend's real output there, so a page cannot show a chart
-the backend would not draw today. CI re-renders the demos and fails if the
-committed snapshots drifted.
+| repository | what it is |
+|---|---|
+| `textchart/textchart` (this one) | the crate, the spec, the examples — this is what gets published |
+| [textchart/textchart.github.io](https://github.com/textchart/textchart.github.io) | the site |
 
 ## Build
 
 ```bash
-npm install
 cargo build --release --manifest-path backend/Cargo.toml
-npm run demo     # demos/*.json -> demos/out/*.txt
+npm install
+npm run demo     # demos/*.json -> demos/out/*.txt, with the backend
 npm run readme   # regenerate the capability section below
-npm run build    # -> the site, into the repository root
 ```
 
-Set `TEXTCHART_OUT` to write the site somewhere else — CI builds into `out/`
-and hands that to GitHub Pages.
+## Release
 
-## Deploy
-
-`.github/workflows/pages.yml` builds and deploys on every push to `main`.
-The repository root is the source of truth; the built site is an artifact, not
-a commit.
+A tag cuts a release: `git tag v0.3.1 && git push --tags`. The workflow
+checks that the tag and `backend/Cargo.toml` agree, runs the tests, and
+publishes to [crates.io](https://crates.io/crates/textchart) (trusted
+publishing, no token) and to NuGet as a tool package.
 
 ## The backend
 

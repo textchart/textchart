@@ -1,17 +1,11 @@
 {
-  "name": "textchart-site",
+  "name": "textchart",
   "private": true,
   "type": "module",
-  "description": "textchart.github.io — how data survives in plain text",
+  "description": "The character backend for textchart — a spec in, characters out",
   "license": "MIT",
   "scripts": {
-    "build": "node scripts/build.mjs",
     "demo": "node scripts/render-demos.mjs",
     "readme": "node scripts/gen-readme.mjs"
-  },
-  "dependencies": {
-    "gray-matter": "^4.0.3",
-    "markdown-it": "^15.0.3",
-    "shiki": "^4.5.0"
   }
 }
