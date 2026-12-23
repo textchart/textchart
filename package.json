@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "demo": "node scripts/render-demos.mjs"
+    "demo": "node scripts/render-demos.mjs",
+    "readme": "node scripts/gen-readme.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

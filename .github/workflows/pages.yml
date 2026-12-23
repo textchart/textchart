@@ -34,6 +34,13 @@ jobs:
           node scripts/render-demos.mjs
           git diff --exit-code -- demos/out || (echo "demos/out is stale — run 'npm run demo' and commit" && exit 1)
 
+      # the README promises a chart for every form: it is generated, so a
+      # promise the CLI cannot keep fails the build
+      - name: Regenerate the README capability section
+        run: |
+          node scripts/gen-readme.mjs
+          git diff --exit-code -- README.md || (echo "README capability section is stale — run 'npm run readme' and commit" && exit 1)
+
       - run: npm run build
         env:
           TEXTCHART_OUT: out
