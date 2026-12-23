@@ -149,8 +149,10 @@ jobs:
           set -euo pipefail
           # a runner that was unavailable leaves no artifact behind
           shopt -s nullglob
+          mkdir -p tools
           for f in artifacts/*/*.tar.gz; do
-            tar -xzf "$f"
+            # the archive holds <rid>/…, so it goes into tools/
+            tar -xzf "$f" -C tools
           done
           echo "the runtimes in this package:"
           ls tools
