@@ -348,50 +348,49 @@ emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对�
 
 ```console
 $ textchart quadrant demos/quadrant.json
-                 可达性矩阵               
-             热力网格                    
-       ┌──────────────────────────────┐
-      │              │               │
-      │      █●      │     ░◆        │ 文本甘特
-      │              │               │
-      │          ▒★  │   ▒■          │ 状态矩阵
-      │──────────────┼ ──────────────│
-      │              │               │
-象形图│        ▓◉    │       ░●      │
-发散条│            ░▲│               │
-      │              │               │
-       └──────────────────────────────┘
-                             点图
+  热力网格 可达性矩阵 状态矩阵
+                    文本甘特  
+┌──────────────────────────────┐
+│              │               │
+│      █●      │     ░◆        │
+│              │               │
+│          ▒★  │   ▒■          │
+│──────────────┼ ──────────────│
+│              │               │
+│        ▓◉    │       ░●      │
+│            ░▲│               │
+│              │               │
+└──────────────────────────────┘
+     象形图 发散条  点图
 ```
 
 emoji 版（给表格单元格）：
 
 ```text
-                      可达性矩阵                         
-                热力网格                                
-       ┌─────────────────────────────────────────────┐
-      │                     │                       │
-      │         🟧●         │        🟦◆            │ 文本甘特
-      │                     │                       │
-      │               🟩★   │     🟩■               │ 状态矩阵
-      │─────────────────────┼  ─────────────────────│
-      │                     │                       │
-象形图│            🟨◉      │           🟦●         │
-发散条│                  🟦▲│                       │
-      │                     │                       │
-       └─────────────────────────────────────────────┘
-                                        点图
+     热力网格 可达性矩阵 状态矩阵 文本甘特   
+┌─────────────────────────────────────────────┐
+│                     │                       │
+│         🟧●         │        🟦◆            │
+│                     │                       │
+│               🟩★   │     🟩■               │
+│─────────────────────┼  ─────────────────────│
+│                     │                       │
+│            🟨◉      │           🟦●         │
+│                  🟦▲│                       │
+│                     │                       │
+└─────────────────────────────────────────────┘
+         象形图发散条          点图
 ```
 
 ### 公共选项
 
 ```console
-$ textchart bar demos/gonet-code-stats.json --mode emoji   # emoji 字形
-$ textchart bar demos/gonet-code-stats.json --cell        # 只出条形
-$ textchart bar demos/gonet-code-stats.json --mini        # 只出形状
-$ textchart bar demos/gonet-code-stats.json --with-source # 图 + 数据原文
-$ textchart line demos/tun-latency.json --width 60 --height 10
-$ textchart render demos/gonet-code-stats.json            # 按文档里的 type 画
+$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji 字形
+$ textchart bar --cell        demos/gonet-code-stats.json  # 只出条形
+$ textchart bar --mini        demos/gonet-code-stats.json  # 只出形状
+$ textchart bar --with-source demos/gonet-code-stats.json  # 图 + 数据原文
+$ textchart line --width 60 --height 10 demos/tun-latency.json
+$ textchart render demos/gonet-code-stats.json             # 按文档里的 type 画
 $ textchart validate demos/gonet-code-stats.json
 $ textchart kinds
 ```

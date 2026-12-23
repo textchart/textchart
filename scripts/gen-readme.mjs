@@ -122,12 +122,12 @@ for (const { file, spec } of picked) {
 parts.push('### 公共选项');
 parts.push('');
 parts.push('```console');
-parts.push('$ textchart bar demos/gonet-code-stats.json --mode emoji   # emoji 字形');
-parts.push('$ textchart bar demos/gonet-code-stats.json --cell        # 只出条形');
-parts.push('$ textchart bar demos/gonet-code-stats.json --mini        # 只出形状');
-parts.push('$ textchart bar demos/gonet-code-stats.json --with-source # 图 + 数据原文');
-parts.push('$ textchart line demos/tun-latency.json --width 60 --height 10');
-parts.push('$ textchart render demos/gonet-code-stats.json            # 按文档里的 type 画');
+parts.push('$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji 字形');
+parts.push('$ textchart bar --cell        demos/gonet-code-stats.json  # 只出条形');
+parts.push('$ textchart bar --mini        demos/gonet-code-stats.json  # 只出形状');
+parts.push('$ textchart bar --with-source demos/gonet-code-stats.json  # 图 + 数据原文');
+parts.push('$ textchart line --width 60 --height 10 demos/tun-latency.json');
+parts.push('$ textchart render demos/gonet-code-stats.json             # 按文档里的 type 画');
 parts.push('$ textchart validate demos/gonet-code-stats.json');
 parts.push('$ textchart kinds');
 parts.push('```');

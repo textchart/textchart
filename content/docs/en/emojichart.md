@@ -164,7 +164,7 @@ But emoji costs you something. Here is what it costs, then the thirteen forms in
 
 **The cost**: the symbol and the colour block say different things — the symbol marks "there is something here", the colour block says how big it is. Coloured squares are exactly right for that.
 
-**The layout**: every label on the side its quadrant faces (top left above, bottom left left, bottom right below, top right right); when the screen is not wide enough they all move below the chart.
+**The layout**: the labels are in two layers — the upper half above the chart, the lower half below it. Two layers, because a label beside the chart has to be padded to the widest label on that side, and wide characters make that padding wrong.
 
 ## When to go back to characters entirely
 

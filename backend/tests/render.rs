@@ -246,13 +246,13 @@ fn a_line_chart_wants_room() {
 }
 
 #[test]
-fn a_quadrant_puts_each_label_on_the_side_its_quadrant_faces() {
+fn a_quadrant_puts_the_labels_in_two_layers() {
     let spec = parse(
         r#"{"type":"quadrant","items":[
-            {"name":"左上","x":0.2,"y":0.8},
-            {"name":"左下","x":0.2,"y":0.2},
-            {"name":"右下","x":0.8,"y":0.2},
-            {"name":"右上","x":0.8,"y":0.8}
+            {"name":"上左","x":0.2,"y":0.8},
+            {"name":"上右","x":0.8,"y":0.8},
+            {"name":"下左","x":0.2,"y":0.2},
+            {"name":"下右","x":0.8,"y":0.2}
         ]}"#,
     )
     .unwrap();
@@ -261,32 +261,18 @@ fn a_quadrant_puts_each_label_on_the_side_its_quadrant_faces() {
     let top = lines.iter().position(|l| l.contains('┌')).unwrap();
     let bottom = lines.iter().position(|l| l.contains('└')).unwrap();
     let at = |needle: &str| lines.iter().position(|l| l.contains(needle)).unwrap();
-    // top-left goes above the chart, bottom-left to its left,
-    // bottom-right below it, top-right to its right
-    assert!(at("左上") < top, "the top-left label belongs above the chart:\n{out}");
-    assert!(at("左下") > top && at("左下") < bottom, "the bottom-left label belongs beside the chart:\n{out}");
-    assert!(at("右上") > top && at("右上") < bottom, "the top-right label belongs beside the chart:\n{out}");
-    assert!(at("右下") > bottom, "the bottom-right label belongs below the chart:\n{out}");
+    // the upper half goes above the chart, the lower half below it
+    assert!(at("上左") < top, "the upper labels belong above the chart:\n{out}");
+    assert!(at("上右") < top, "the upper labels belong above the chart:\n{out}");
+    assert!(at("下左") > bottom, "the lower labels belong below the chart:\n{out}");
+    assert!(at("下右") > bottom, "the lower labels belong below the chart:\n{out}");
 }
 
 #[test]
-fn a_narrow_screen_puts_every_label_below_the_chart() {
-    let spec = parse(
-        r#"{"type":"quadrant","items":[
-            {"name":"左上","x":0.2,"y":0.8},
-            {"name":"左下","x":0.2,"y":0.2},
-            {"name":"右下","x":0.8,"y":0.2},
-            {"name":"右上","x":0.8,"y":0.8}
-        ]}"#,
-    )
-    .unwrap();
-    // a very wide label on the left makes the chart too wide to fit
-    let long = parse(
-        r#"{"type":"quadrant","items":[{"name":"一个非常非常长的标签","x":0.2,"y":0.2}]}"#,
-    )
-    .unwrap();
-    let out = render(&long, &Options::default());
-    assert!(out.lines().any(|l| l.contains('●')), "the symbol stays in the chart:\n{out}");
-    assert!(out.contains("一个非常非常长的标签"), "{out}");
-    let _ = spec;
+fn a_wide_label_does_not_get_a_gap_in_the_middle() {
+    let spec = parse(r#"{"type":"quadrant","items":[{"name":"热力网格","x":0.2,"y":0.8}]}"#).unwrap();
+    let out = render(&spec, &Options::default());
+    let label = out.lines().find(|l| l.contains("热力")).unwrap();
+    assert!(label.contains("热力网格"), "a wide character takes two cells:\n{out}");
+    assert!(!label.contains("热 力"), "no space inside a word:\n{out}");
 }

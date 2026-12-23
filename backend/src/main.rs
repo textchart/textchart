@@ -1,7 +1,7 @@
 //! `textchart` — render a data spec as characters.
 //!
-//!     textchart <form> spec.json [options]
-//!     textchart render spec.json [options]
+//!     textchart <form> [options] <spec.json>
+//!     textchart render [options] <spec.json>
 //!     textchart validate spec.json
 //!     textchart kinds
 //!
@@ -61,10 +61,13 @@ fn usage() -> String {
     "textchart — render a data spec as characters
 
 USAGE
-    textchart <form> <spec.json> [options]
-    textchart render <spec.json> [options]
+    textchart <form> [options] <spec.json>
+    textchart render [options] <spec.json>
     textchart validate <spec.json>
     textchart kinds
+
+The layout follows git, docker and go: the subcommand comes first, then the
+flags, then the file to draw.
 
 FORMS
     bar  stacked  sparkline  line  dot  heatmap  pictogram

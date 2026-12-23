@@ -375,16 +375,11 @@ Data: {{datalink:quadrant}}
 
 **The symbol and the colour block say different things**: the symbol marks "there is something here", the colour block says how big it is (the larger the value, the heavier the block).
 
-**Every label goes on the side its quadrant faces**:
+**The labels are in two layers**: the upper half above the chart, the lower half below it.
 
-| quadrant | the label goes |
-|---|---|
-| top left | **above** the chart |
-| bottom left | **left of** the chart |
-| bottom right | **below** the chart |
-| top right | **right of** the chart |
+Two layers, not four sides — a label beside the chart has to be padded to the widest label on that side, and wide characters (Chinese) make that padding wrong. Both layers start at the same edge, so there is nothing to misalign.
 
-**When the screen is not wide enough, every label moves below the chart** — one column, long rather than crooked.
+**Each label sits where its item is**, and moves to the next line when two of them would collide.
 
 **Do not use when**: there are more than twenty points (the grid cannot hold them and the chart turns into mosaic), or the reader wants exact coordinates (characters have no scale).
 

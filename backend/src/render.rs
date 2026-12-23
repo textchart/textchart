@@ -971,16 +971,6 @@ pub fn char_width(c: char) -> usize {
 /// still told apart.
 const QUAD_SYMBOLS: &[&str] = &["●", "◆", "▲", "■", "★", "◉"];
 
-/// How wide a quadrant chart is allowed to get before the labels all move
-/// below it.
-fn quadrant_width_limit() -> usize {
-    std::env::var("COLUMNS")
-        .ok()
-        .and_then(|c| c.parse::<usize>().ok())
-        .filter(|c| *c >= 40)
-        .unwrap_or(100)
-}
-
 /// The colour block for an item: one shade per rank of its value.
 fn quad_block(rank: usize, total: usize, mode: Mode) -> String {
     const BLOCK: [&str; 4] = ["░", "▒", "▓", "█"];
@@ -999,10 +989,13 @@ fn quad_block(rank: usize, total: usize, mode: Mode) -> String {
 }
 
 /// A quadrant chart: two axes, items placed by where they sit, and every
-/// label on the side its quadrant faces — above for the top left, left for
-/// the bottom left, below for the bottom right, right for the top right.
+/// label on one of two layers — above the chart for the upper half, below it
+/// for the lower half.
 ///
-/// When the chart would not fit the width, every label moves below it.
+/// Two layers, not four: a label beside the chart has to be padded to the
+/// width of the widest label on that side, and wide characters (Chinese) make
+/// that padding wrong. Above and below, every row starts at the same edge, so
+/// there is nothing to misalign.
 fn render_quadrant(spec: &Spec, opts: &Options) -> String {
     let items = spec.items.as_ref().unwrap();
     let cols = spec.width.unwrap_or(15).max(4);
@@ -1033,140 +1026,114 @@ fn render_quadrant(spec: &Spec, opts: &Options) -> String {
         cells[row][col] = Some((block, symbol.clone()));
         placed.push(Placed {
             name: item.name.clone(),
-            col,
+            col: col * cell_w,
             row,
             symbol,
-            quadrant: quadrant_of(item.x, item.y),
+            upper: item.y >= 0.5,
         });
     }
 
-    // the labels, by the side their quadrant faces
-    let mut top: Vec<(usize, &str)> = Vec::new();
-    let mut left: Vec<(usize, &str)> = Vec::new();
-    let mut right: Vec<(usize, &str)> = Vec::new();
-    let mut bottom: Vec<(usize, &str)> = Vec::new();
-    for p in &placed {
-        match p.quadrant {
-            Quadrant::TopLeft => top.push((p.col, p.name.as_str())),
-            Quadrant::BottomLeft => left.push((p.row, p.name.as_str())),
-            Quadrant::BottomRight => bottom.push((p.col, p.name.as_str())),
-            Quadrant::TopRight => right.push((p.row, p.name.as_str())),
-        }
-    }
-
-    let left_w = left.iter().map(|(_, n)| display_width(n)).max().unwrap_or(0);
-    let right_w = right.iter().map(|(_, n)| display_width(n)).max().unwrap_or(0);
-    let total_w = left_w + 1 + grid_w + 1 + right_w;
+    // two layers: the upper half above the chart, the lower half below it
+    let upper: Vec<&Placed> = placed.iter().filter(|p| p.upper).collect();
+    let lower: Vec<&Placed> = placed.iter().filter(|p| !p.upper).collect();
 
     let mut out = String::new();
-
-    // too wide for the screen: every label goes below the chart
-    if total_w > quadrant_width_limit() {
-        out.push_str(&quadrant_frame_top(&placed, &groups_at(spec), cols, grid_w, cell_w));
-        for r in 0..rows {
-            out.push('│');
-            out.push_str(&quadrant_row(&cells[r], cols, cell_w, r, rows, &placed));
-            out.push('│');
-            out.push('\n');
-        }
-        out.push_str(&quadrant_frame_bottom(cols, grid_w));
+    for row in label_layer(&upper, grid_w) {
+        out.push_str(&row);
         out.push('\n');
-        for p in &placed {
-            out.push_str(&format!("{} {}\n", p.symbol, p.name));
-        }
-        return out.trim_end().to_string();
     }
 
-    // the labels above the chart
-    if !top.is_empty() {
-        let mut line = vec![vec![' '; grid_w]; top.len()];
-        for (i, (col, name)) in top.iter().enumerate() {
-            let start = col * cell_w;
-            let text: Vec<char> = name.chars().collect();
-            for (j, c) in text.iter().enumerate() {
-                if start + j < grid_w {
-                    line[i][start + j] = *c;
-                }
-            }
-        }
-        for l in &line {
-            out.push_str(&format!("{}{}\n", " ".repeat(left_w + 1), l.iter().collect::<String>()));
-        }
-    }
-
-    // the chart itself
-    out.push_str(&format!(
-        "{}{}\n",
-        " ".repeat(left_w + 1),
-        quadrant_border(cols, grid_w, '┌', '─', '┐')
-    ));
+    out.push_str(&quadrant_border(cols, grid_w, '┌', '─', '┐'));
+    out.push('\n');
     for r in 0..rows {
-        let mut line = String::new();
-        // the label on the left, at the row of its item
-        if let Some((_, name)) = left.iter().find(|(row, _)| *row == r) {
-            line.push_str(&pad_left(name, left_w));
-        } else {
-            line.push_str(&" ".repeat(left_w));
-        }
-        line.push('│');
-        line.push_str(&quadrant_row(&cells[r], cols, cell_w, r, rows, &placed));
-        line.push('│');
-        // the label on the right, at the row of its item
-        if let Some((_, name)) = right.iter().find(|(row, _)| *row == r) {
-            line.push_str(&format!(" {}", name));
-        }
-        out.push_str(line.trim_end());
+        out.push('│');
+        out.push_str(&quadrant_row(&cells[r], cols, cell_w, r, rows));
+        out.push('│');
         out.push('\n');
     }
-    out.push_str(&format!(
-        "{}{}\n",
-        " ".repeat(left_w + 1),
-        quadrant_border(cols, grid_w, '└', '─', '┘')
-    ));
+    out.push_str(&quadrant_border(cols, grid_w, '└', '─', '┘'));
+    out.push('\n');
 
-    // the labels below the chart
-    if !bottom.is_empty() {
-        let mut line = vec![vec![' '; grid_w]; bottom.len()];
-        for (i, (col, name)) in bottom.iter().enumerate() {
-            let start = col * cell_w;
-            let text: Vec<char> = name.chars().collect();
-            for (j, c) in text.iter().enumerate() {
-                if start + j < grid_w {
-                    line[i][start + j] = *c;
-                }
-            }
-        }
-        for l in &line {
-            out.push_str(&format!("{}{}\n", " ".repeat(left_w + 1), l.iter().collect::<String>()));
-        }
+    for row in label_layer(&lower, grid_w) {
+        out.push_str(&row);
+        out.push('\n');
     }
 
     out.trim_end().to_string()
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Quadrant {
-    TopLeft,
-    TopRight,
-    BottomLeft,
-    BottomRight,
-}
+/// One layer of labels: each label centred on the column of its item, laid
+/// out left to right, wrapping to the next line when two of them collide.
+fn label_layer(items: &[&Placed], width: usize) -> Vec<String> {
+    let mut rows: Vec<Vec<Option<char>>> = Vec::new();
+    let mut row = vec![None; width];
+    let mut last_end = 0usize;
+    let _ = &last_end;
 
-fn quadrant_of(x: f64, y: f64) -> Quadrant {
-    match (x >= 0.5, y >= 0.5) {
-        (false, true) => Quadrant::TopLeft,
-        (true, true) => Quadrant::TopRight,
-        (false, false) => Quadrant::BottomLeft,
-        (true, false) => Quadrant::BottomRight,
+    let mut sorted: Vec<&&Placed> = items.iter().collect();
+    sorted.sort_by_key(|p| p.col);
+
+    for item in sorted {
+        let text: Vec<char> = item.name.chars().collect();
+        let text_w: usize = text.iter().map(|c| c.width().unwrap_or(1)).sum();
+        let mut start = item.col.saturating_sub(text_w / 2);
+        if start < last_end && last_end > 0 {
+            start = last_end + 1;
+        }
+        // does it fit on this line?
+        if start + text_w > width {
+            // wrap to a new line, or pull it back to fit
+            if last_end > 0 {
+                rows.push(std::mem::take(&mut row));
+                row = vec![None; width];
+                start = item.col.min(width.saturating_sub(text_w));
+                last_end = 0;
+            }
+            if start + text_w > width {
+                start = width.saturating_sub(text_w);
+            }
+        }
+        let mut cell = start;
+        for c in &text {
+            let w = c.width().unwrap_or(1);
+            if cell < width {
+                row[cell] = Some(*c);
+            }
+            // a wide character covers the next cell too: that cell is part of
+            // it, not a space in the middle of a word
+            for k in 1..w {
+                if cell + k < width {
+                    row[cell + k] = Some('\u{0}');
+                }
+            }
+            cell += w;
+        }
+        last_end = cell;
     }
+    if row.iter().any(|c| c.is_some()) {
+        rows.push(row);
+    }
+    rows.into_iter()
+        .map(|r| {
+            r.into_iter()
+                .filter_map(|c| match c {
+                    Some('\u{0}') => None,
+                    Some(c) => Some(c),
+                    None => Some(' '),
+                })
+                .collect::<String>()
+        })
+        .collect()
 }
 
 struct Placed {
     name: String,
+    /// Where the item sits, in cells from the left edge.
     col: usize,
     row: usize,
     symbol: String,
-    quadrant: Quadrant,
+    /// Whether it sits in the upper half.
+    upper: bool,
 }
 
 fn groups_at(spec: &Spec) -> Vec<String> {
@@ -1183,7 +1150,6 @@ fn quadrant_row(
     cell_w: usize,
     r: usize,
     rows: usize,
-    placed: &[Placed],
 ) -> String {
     let mid_col = cols / 2;
     let mid_row = rows / 2;
@@ -1219,7 +1185,6 @@ fn quadrant_row(
             }
         }
     }
-    let _ = placed;
     out
 }
 
@@ -1234,16 +1199,3 @@ fn quadrant_border(cols: usize, grid_w: usize, left: char, mid: char, right: cha
     out
 }
 
-fn quadrant_frame_top(
-    _placed: &[Placed],
-    _groups: &[String],
-    cols: usize,
-    grid_w: usize,
-    _cell_w: usize,
-) -> String {
-    format!("{}\n", quadrant_border(cols, grid_w, '┌', '─', '┐'))
-}
-
-fn quadrant_frame_bottom(cols: usize, grid_w: usize) -> String {
-    quadrant_border(cols, grid_w, '└', '─', '┘')
-}

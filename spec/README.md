@@ -120,9 +120,10 @@ backend that cannot draw one refuses it by name.
 - `value` — how big the item is; the colour block shows it (darker means bigger).
 - `groups` — the names of the four quadrants (they are not drawn yet).
 - `width` / `height` — the size of the grid, in columns and rows (15 × 9 by default).
-- **Every label goes on the side its quadrant faces**: top left above, bottom left
-  left, bottom right below, top right right. When the chart does not fit the
-  width, every label moves below it.
+- **The labels are in two layers**: the upper half above the chart, the lower
+  half below it. Two layers, not four sides — a label beside the chart has to
+  be padded to the widest label on that side, and wide characters make that
+  padding wrong.
 
 ## Options
 

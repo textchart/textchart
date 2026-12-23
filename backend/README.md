@@ -15,6 +15,9 @@ $ textchart bar ../demos/gonet-code-stats.json
 | option | what it does |
 |---|---|
 | `--mode block\|emoji` | block glyphs (safe in a code block) or emoji (for a table cell) |
+
+The layout follows git, docker and go: the subcommand first, then the flags,
+then the file to draw — `textchart bar --mode emoji spec.json`.
 | `--width N` | the width of the drawn area, in cells |
 | `--cell` | print the bar glyphs only — the label and the numbers get their own table columns |
 | `--mini` | print the shape only: no value columns, no legend |
