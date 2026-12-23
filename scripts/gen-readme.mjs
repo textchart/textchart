@@ -33,104 +33,69 @@ if (!bin) {
   process.exit(1);
 }
 
-const NAMES = {
-  bar: '横条',
-  stacked: '堆叠条',
-  sparkline: '迷你趋势',
-  line: '折线',
-  dot: '点图',
-  heatmap: '热力网格',
-  pictogram: '象形图',
-  matrix: '状态矩阵',
-  gantt: '文本甘特',
-  bullet: '子弹图',
-  diverging: '发散条',
-  funnel: '漏斗',
-  boxplot: '箱线图',
-  quadrant: '四象限',
-};
-
-const ORDER = Object.keys(NAMES);
-
-const specs = readdirSync(DEMOS)
-  .filter((f) => f.endsWith('.json'))
-  .map((f) => ({ file: f, spec: JSON.parse(readFileSync(join(DEMOS, f), 'utf8')) }))
-  .filter((d) => ORDER.includes(d.spec.type));
-
-// one demo per form: the richest one, in a stable order
-function weight(d) {
-  const s = d.spec;
-  return (
-    (s.series?.length ?? 0) * 10 +
-    (s.data?.length ?? 0) +
-    (s.rows?.length ?? 0) +
-    (s.tasks?.length ?? 0) +
-    (s.points?.length ?? 0) / 10
-  );
-}
-const picked = [];
-for (const type of ORDER) {
-  const hits = specs.filter((d) => d.spec.type === type);
-  if (!hits.length) continue;
-  hits.sort((a, b) => weight(b) - weight(a) || a.file.localeCompare(b.file));
-  picked.push(hits[0]);
-}
-
-function run(args) {
-  return execFileSync(bin, args, { encoding: 'utf8' }).trimEnd();
-}
-
 const parts = [];
-parts.push('## CLI 能画的所有案例');
-parts.push('');
-parts.push('下面每一段都是这个二进制自己画的，命令与输出一一对应。数据在 [`demos/`](demos/) 里，规格见 [`spec/`](spec/)。');
-parts.push('');
-
-for (const { file, spec } of picked) {
-  const name = file.replace(/\.json$/, '');
-  const form = spec.type;
-  parts.push(`### \`${form}\` —— ${NAMES[form]}`);
-  parts.push('');
-  parts.push('```console');
-  parts.push(`$ textchart ${form} demos/${file}`);
-  parts.push(run([form, join(DEMOS, file)]));
-  parts.push('```');
-  parts.push('');
-  const block = run([form, join(DEMOS, file)]);
-  const emoji = run([form, join(DEMOS, file), '--mode', 'emoji']);
-  if (emoji === block) {
-    parts.push('emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。');
-    parts.push('');
-  } else {
-    parts.push('emoji 版（给表格单元格）：');
-    parts.push('');
-    parts.push('```text');
-    parts.push(emoji);
-    parts.push('```');
-    parts.push('');
-  }
-  if (form === 'bar') {
-    parts.push('只出条形那一段（表格里的一格）：');
-    parts.push('');
-    parts.push('```text');
-    parts.push(run([form, join(DEMOS, file), '--mode', 'emoji', '--cell']));
-    parts.push('```');
-    parts.push('');
-  }
-}
-
-parts.push('### 公共选项');
+parts.push('## Everything it can draw');
 parts.push('');
 parts.push('```console');
-parts.push('$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji 字形');
-parts.push('$ textchart bar --cell        demos/gonet-code-stats.json  # 只出条形');
-parts.push('$ textchart bar --mini        demos/gonet-code-stats.json  # 只出形状');
-parts.push('$ textchart bar --with-source demos/gonet-code-stats.json  # 图 + 数据原文');
+parts.push('$ cargo install textchart');
+parts.push('$ textchart bar --mode emoji demos/gonet-code-stats.json');
+parts.push('```');
+parts.push('');
+parts.push('The layout is the one git, docker and go use: the subcommand first, then the flags, then the file to draw.');
+parts.push('');
+parts.push('### The forms');
+parts.push('');
+parts.push(
+  readFileSync(join(DEMOS, 'out', 'capabilities.md'), 'utf8').trimEnd(),
+);
+parts.push('');
+parts.push('### The flags');
+parts.push('');
+parts.push('| flag | what it does |');
+parts.push('|---|---|');
+parts.push('| `--mode block\\|emoji` | block glyphs (safe in a code block) or emoji (for a table cell) |');
+parts.push('| `--width N` | the width of the drawn area, in cells |');
+parts.push('| `--height N` | the rows of a line chart, or of a quadrant grid |');
+parts.push('| `--cell` | the bar glyphs only — for a table cell that has its own columns |');
+parts.push('| `--mini` | the shape only: no value columns, no legend |');
+parts.push('| `--with-source` | the chart and the document it came from |');
+parts.push('| `--no-legend` | leave the legend out |');
+parts.push('');
+parts.push('```console');
+parts.push('$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji glyphs');
+parts.push('$ textchart bar --cell        demos/gonet-code-stats.json  # the bar alone');
+parts.push('$ textchart bar --mini        demos/gonet-code-stats.json  # the shape alone');
+parts.push('$ textchart bar --with-source demos/gonet-code-stats.json  # the chart and the data');
 parts.push('$ textchart line --width 60 --height 10 demos/tun-latency.json');
-parts.push('$ textchart render demos/gonet-code-stats.json             # 按文档里的 type 画');
+parts.push('$ textchart render demos/gonet-code-stats.json             # the shape in the document');
 parts.push('$ textchart validate demos/gonet-code-stats.json');
 parts.push('$ textchart kinds');
 parts.push('```');
+parts.push('');
+parts.push('### What the output always does');
+parts.push('');
+parts.push('1. **The numbers travel with the chart.** A bar has no scale, so the exact value goes with it; a sparkline shows a shape, so the last value and the range go with it.');
+parts.push('2. **Colour is never the only encoding.** Every glyph set comes with a legend; the state shapes carry a symbol as well.');
+parts.push('3. **Discrete data is not connected.** A scatter plot is dots; a line between them would be a claim the data does not make.');
+parts.push('4. **A share too small to see is still a share.** A non-zero value always gets at least one cell.');
+parts.push('');
+parts.push('### What it refuses');
+parts.push('');
+parts.push('| it says | why |');
+parts.push('|---|---|');
+parts.push('| `unknown type "heatmap"` | it lists the types it can draw |');
+parts.push('| `the document has no "type"` | name the shape, or use a subcommand |');
+parts.push('| `heatmap levels must be 1..=4` | two levels sharing a glyph is a lie |');
+parts.push('| `quadrant needs "items"` | it names the field it needs |');
+parts.push('');
+parts.push('A gantt task without a fixed date is not drawn at all — the output says how many it skipped.');
+parts.push('');
+parts.push('### The spec');
+parts.push('');
+parts.push('`textchart/v1` is one JSON document that several backends read: the characters here, SVG through [draw](https://x-cmd.com/draw) (`?d=`), mermaid source. The data half is a restricted profile of draw\'s payload; the extension half covers the shapes draw has no type for.');
+parts.push('');
+parts.push('- Specification: [`spec/README.md`](spec/README.md)');
+parts.push('- Example documents: [`demos/`](demos/)');
 parts.push('');
 
 const section = parts.join('\n');
@@ -144,4 +109,4 @@ if (begin === -1 || end === -1) {
 const next =
   readme.slice(0, begin + BEGIN.length) + '\n\n' + section + '\n' + readme.slice(end);
 writeFileSync(README, next);
-console.log(`README capability section: ${picked.length} forms`);
+console.log('README capability section written');

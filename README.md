@@ -78,11 +78,20 @@ runtime dependencies.
 
 <!-- BEGIN: capability -->
 
-## CLI 能画的所有案例
+## Everything it can draw
 
-下面每一段都是这个二进制自己画的，命令与输出一一对应。数据在 [`demos/`](demos/) 里，规格见 [`spec/`](spec/)。
+```console
+$ cargo install textchart
+$ textchart bar --mode emoji demos/gonet-code-stats.json
+```
 
-### `bar` —— 横条
+The layout is the one git, docker and go use: the subcommand first, then the flags, then the file to draw.
+
+### The forms
+
+### `bar` —— Bar
+
+The document wants: `data`
 
 ```console
 $ textchart bar demos/repo-langs.json
@@ -92,8 +101,7 @@ Shell      ██░░░░░░░░░░░░░░░░░░░░░
 Python     █░░░░░░░░░░░░░░░░░░░░░░░      1,610    4.9%
 文档       █░░░░░░░░░░░░░░░░░░░░░░░        980      3%
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 Go             18,420   55.7% 🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜
@@ -103,32 +111,25 @@ Python          1,610    4.9% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 文档              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 ```
 
-只出条形那一段（表格里的一格）：
+### `stacked` —— Stacked bar
 
-```text
-🟦🟦🟦🟦⬜⬜⬜⬜
-🟦🟦⬜⬜⬜⬜⬜⬜
-🟦⬜⬜⬜⬜⬜⬜⬜
-🟦⬜⬜⬜⬜⬜⬜⬜
-🟦⬜⬜⬜⬜⬜⬜⬜
-```
-
-### `stacked` —— 堆叠条
+The document wants: `data`
 
 ```console
 $ textchart stacked demos/repo-langs-share.json
 █████████████▓▓▓▓▓▓▓▒▒░▉
 legend: █ Go 55.7% 18,420 · ▓ TypeScript 28.2% 9,310 · ▒ Shell 8.3% 2,740 · ░ Python 4.9% 1,610 · ▉ 文档 3% 980
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 🟦🟦🟦🟦🟦🟦🟦🟩🟩🟩🟨🟧🟥
 legend: 🟦 Go 55.7% 18,420 · 🟩 TypeScript 28.2% 9,310 · 🟨 Shell 8.3% 2,740 · 🟧 Python 4.9% 1,610 · 🟥 文档 3% 980
 ```
 
-### `sparkline` —— 迷你趋势
+### `sparkline` —— Sparkline
+
+The document wants: `series`
 
 ```console
 $ textchart sparkline demos/test-duration.json
@@ -137,10 +138,11 @@ splitter ▂▁▃▂▅▃▇▅█▆        5.1  [4.1 – 5.4]
 tun      ▁▂▄▆█▇▅▄▄▃        5.9  [4.8 – 8.4]
 e2e      ▁▂▁▄▃▆▅▇▆█       10.8  [9.4 – 10.8]
 ```
+The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
+### `line` —— Line
 
-### `line` —— 折线
+The document wants: `series`
 
 ```console
 $ textchart line demos/tun-latency.json
@@ -150,10 +152,11 @@ $ textchart line demos/tun-latency.json
  4.80 ┼─────╯
               tun 套件的测试耗时（分钟）
 ```
+The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
+### `dot` —— Dot plot
 
-### `dot` —— 点图
+The document wants: `points`
 
 ```console
 $ textchart dot demos/review-scatter.json
@@ -168,10 +171,11 @@ $ textchart dot demos/review-scatter.json
         └────────────────────────
          12          620
 ```
+The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
+### `heatmap` —— Heatmap
 
-### `heatmap` —— 热力网格
+The document wants: `rows`
 
 ```console
 $ textchart heatmap demos/ci-duration.json
@@ -182,8 +186,7 @@ $ textchart heatmap demos/ci-duration.json
 周五 ·····▒▓███▓▒▓██▓▒░░░····
 legend: ░ 1 · ▒ 2 · ▓ 3 · █ 4
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 周一 ⬜⬜⬜⬜⬜🟦🟩🟨🟨🟧🟧🟧🟨🟨🟧🟧🟨🟩🟩🟦🟦⬜⬜⬜
@@ -194,7 +197,9 @@ emoji 版（给表格单元格）：
 legend: 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
 ```
 
-### `pictogram` —— 象形图
+### `pictogram` —— Pictogram
+
+The document wants: `rows`
 
 ```console
 $ textchart pictogram demos/weekly-commits.json
@@ -207,8 +212,7 @@ $ textchart pictogram demos/weekly-commits.json
 周日           4
 legend: 1 █ = 10
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 周一         34 🟩🟩🟩
@@ -221,7 +225,9 @@ emoji 版（给表格单元格）：
 legend: 1 🟩 = 10
 ```
 
-### `matrix` —— 状态矩阵
+### `matrix` —— State matrix
+
+The document wants: `rows` + `cols` + `cells`
 
 ```console
 $ textchart matrix demos/support-matrix.json
@@ -232,8 +238,7 @@ $ textchart matrix demos/support-matrix.json
 文本甘特       ✓       ✓       ▲
 legend: ✓ ok · ▲ warn · ✗ no
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
            linux  darwin windows
@@ -244,7 +249,9 @@ emoji 版（给表格单元格）：
 legend: ✅ ok · ⚠️ warn · ❌ no
 ```
 
-### `gantt` —— 文本甘特
+### `gantt` —— Text gantt
+
+The document wants: `tasks` + `scale`
 
 ```console
 $ textchart gantt demos/release-plan.json
@@ -256,8 +263,7 @@ $ textchart gantt demos/release-plan.json
 回归                       ███
 skipped 1 entry without a fixed date
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
            W1 W2 W3 W4 W5
@@ -269,7 +275,9 @@ emoji 版（给表格单元格）：
 skipped 1 entry without a fixed date
 ```
 
-### `bullet` —— 子弹图
+### `bullet` —— Bullet graph
+
+The document wants: `rows`
 
 ```console
 $ textchart bullet demos/coverage-budget.json
@@ -278,8 +286,7 @@ internal/session ███████████████████▏░
 internal/tun     ███████████████▏░░░░░░░░       61  target 80  max 100
 cmd              ██████████▏░░░░░░░░░░░░░       42  target 70  max 100
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 internal/conn          94  target 90  max 100 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦▏⬜
@@ -288,7 +295,9 @@ internal/tun           61  target 80  max 100 🟦🟦🟦🟦🟦🟦🟦▏⬜
 cmd                    42  target 70  max 100 🟦🟦🟦🟦🟦▏⬜⬜⬜⬜⬜⬜
 ```
 
-### `diverging` —— 发散条
+### `diverging` —— Diverging bar
+
+The document wants: `data`
 
 ```console
 $ textchart diverging demos/pr-diff.json
@@ -299,8 +308,7 @@ cmd/root.go                     ◀│                  -37
 test/session_test.go         ◀███│                 -126
 dist/stats.sh                    │█░░░░░░░░░░░       21
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 internal/session.go       412 ⬜⬜⬜⬜⬜⬜│🟦🟦🟦🟦🟦🟦
@@ -311,7 +319,9 @@ test/session_test.go     -126 ⬜⬜⬜⬜🟥🟥│⬜⬜⬜⬜⬜⬜
 dist/stats.sh              21 ⬜⬜⬜⬜⬜⬜│🟦⬜⬜⬜⬜⬜
 ```
 
-### `funnel` —— 漏斗
+### `funnel` —— Funnel
+
+The document wants: `data`
 
 ```console
 $ textchart funnel demos/release-stages.json
@@ -321,8 +331,7 @@ $ textchart funnel demos/release-stages.json
 签名并上传  ██████████████████████   92.2%
 发布公告    ██████████████████     75%
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
 合并到 main    100% 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦
@@ -332,7 +341,9 @@ emoji 版（给表格单元格）：
 发布公告        75% 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦
 ```
 
-### `boxplot` —— 箱线图
+### `boxplot` —— Box plot
+
+The document wants: `rows`
 
 ```console
 $ textchart boxplot demos/bench-latency.json
@@ -341,10 +352,11 @@ $ textchart boxplot demos/bench-latency.json
 /api/search ├██▮████───────────────┤  min 48  q1 140  med 310  q3 720  max 2,400
 /api/report ├█▮████────────────────┤  min 90  q1 280  med 620  q3 1,400  max 5,100
 ```
+The emoji version is the same — this shape is carried by height or by box drawing, and emoji has no glyph for that.
 
-emoji 版与字符版相同——这一种靠高度或框线，emoji 没有对应的字形。
+### `quadrant` —— Quadrant
 
-### `quadrant` —— 四象限
+The document wants: `items`
 
 ```console
 $ textchart quadrant demos/quadrant.json
@@ -363,8 +375,7 @@ $ textchart quadrant demos/quadrant.json
 └──────────────────────────────┘
      象形图 发散条  点图
 ```
-
-emoji 版（给表格单元格）：
+Emoji version:
 
 ```text
      热力网格 可达性矩阵 状态矩阵 文本甘特   
@@ -382,18 +393,53 @@ emoji 版（给表格单元格）：
          象形图发散条          点图
 ```
 
-### 公共选项
+### The flags
+
+| flag | what it does |
+|---|---|
+| `--mode block\|emoji` | block glyphs (safe in a code block) or emoji (for a table cell) |
+| `--width N` | the width of the drawn area, in cells |
+| `--height N` | the rows of a line chart, or of a quadrant grid |
+| `--cell` | the bar glyphs only — for a table cell that has its own columns |
+| `--mini` | the shape only: no value columns, no legend |
+| `--with-source` | the chart and the document it came from |
+| `--no-legend` | leave the legend out |
 
 ```console
-$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji 字形
-$ textchart bar --cell        demos/gonet-code-stats.json  # 只出条形
-$ textchart bar --mini        demos/gonet-code-stats.json  # 只出形状
-$ textchart bar --with-source demos/gonet-code-stats.json  # 图 + 数据原文
+$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji glyphs
+$ textchart bar --cell        demos/gonet-code-stats.json  # the bar alone
+$ textchart bar --mini        demos/gonet-code-stats.json  # the shape alone
+$ textchart bar --with-source demos/gonet-code-stats.json  # the chart and the data
 $ textchart line --width 60 --height 10 demos/tun-latency.json
-$ textchart render demos/gonet-code-stats.json             # 按文档里的 type 画
+$ textchart render demos/gonet-code-stats.json             # the shape in the document
 $ textchart validate demos/gonet-code-stats.json
 $ textchart kinds
 ```
+
+### What the output always does
+
+1. **The numbers travel with the chart.** A bar has no scale, so the exact value goes with it; a sparkline shows a shape, so the last value and the range go with it.
+2. **Colour is never the only encoding.** Every glyph set comes with a legend; the state shapes carry a symbol as well.
+3. **Discrete data is not connected.** A scatter plot is dots; a line between them would be a claim the data does not make.
+4. **A share too small to see is still a share.** A non-zero value always gets at least one cell.
+
+### What it refuses
+
+| it says | why |
+|---|---|
+| `unknown type "heatmap"` | it lists the types it can draw |
+| `the document has no "type"` | name the shape, or use a subcommand |
+| `heatmap levels must be 1..=4` | two levels sharing a glyph is a lie |
+| `quadrant needs "items"` | it names the field it needs |
+
+A gantt task without a fixed date is not drawn at all — the output says how many it skipped.
+
+### The spec
+
+`textchart/v1` is one JSON document that several backends read: the characters here, SVG through [draw](https://x-cmd.com/draw) (`?d=`), mermaid source. The data half is a restricted profile of draw's payload; the extension half covers the shapes draw has no type for.
+
+- Specification: [`spec/README.md`](spec/README.md)
+- Example documents: [`demos/`](demos/)
 
 <!-- END: capability -->
 

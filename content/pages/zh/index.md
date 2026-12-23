@@ -23,7 +23,7 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
 
 <div class="hero-points">
   <div class="point"><span class="ic">▚</span>终端、日志、git diff、纯文本邮件——这些地方不用装任何东西就能看图。</div>
-  <div class="point"><span class="ic">▚</span>十二种形式：排行、构成、趋势、分布、计划、目标——都是字符。</div>
+  <div class="point"><span class="ic">▚</span>十四种形式：排行、构成、趋势、分布、计划、目标、四象限——都是字符。</div>
   <div class="point"><span class="ic">▚</span>图旁边永远带着数——字符是有损编码，只剩形状就废了。</div>
 </div>
 
@@ -90,7 +90,7 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
   </a>
 </div>
 
-<p class="fig-note">这十二种各有各的脾气与禁忌：<strong>手里有一堆数，能画成哪几种样子</strong> · {{datalink:gonet-code-stats}}</p>
+<p class="fig-note">这十四种各有各的脾气与禁忌：<strong>手里有一堆数，能画成哪几种样子</strong> · {{datalink:gonet-code-stats}}</p>
 
 ## 一张真的图
 
@@ -100,7 +100,8 @@ desc: "SVG 图要渲染器，也要网络，而 CI 输出、提交信息、纯�
 
 ## 往下读
 
-- **[手里有一堆数，字符能画成哪几种样子](/zh/docs/textchart/)** —— 第一篇：十二种形式，按你手里的数据来挑
+- **[textchart 能做的全部](/zh/docs/capabilities/)** —— 十四种形式、七个参数、输出的约定、后端拒绝什么，一页看完
+- **[手里有一堆数，字符能画成哪几种样子](/zh/docs/textchart/)** —— 第一篇：十四种形式，按你手里的数据来挑
 - **[同一批形式，用 emoji 画](/zh/docs/emojichart/)** —— 第二篇：每一种形式的 emoji 版，与 emoji 的代价
 - **[用 ASCII 画结构图](/zh/docs/ascii-diagram/)** —— 第三篇：框线字符画架构图、树与矩阵
 - **[画得对，读者才不会看错](/zh/docs/rules/)** —— 十二条真咬过人的坑，和它们各自的解法

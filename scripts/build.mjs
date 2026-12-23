@@ -173,7 +173,7 @@ function datalink(name) {
   return `https://github.com/textchart/textchart.github.io/blob/main/demos/${name}.json`;
 }
 
-function expand(content) {
+function expand(content, lang = 'en') {
   content = content.replace(/\{\{datalink:([a-z0-9-]+)\}\}/g, (_, name) => {
     const url = datalink(name);
     if (!url) return `<!-- missing datalink: ${name} -->`;
@@ -184,7 +184,7 @@ function expand(content) {
   // {{chart:<backend>:<name>}}    the same, bare — for grids
   // {{fig:<name>::<caption>}}     a caption of your own
   return content.replace(
-    /\{\{(fig|chart)(?::(demo|emoji|cell|line|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
+    /\{\{(fig|chart|capabilities)(?::(demo|emoji|cell|line|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
     (_, kind, backend, name, caption) => {
       if (!name) return '';
       backend = backend || 'demo';
@@ -255,7 +255,7 @@ function loadDocs(lang) {
     .map((f) => {
       const file = join(dir, f);
       const { data, content } = matter(readFileSync(file, 'utf8'));
-      const html = md.render(expand(content));
+      const html = md.render(expand(content, lang));
       return {
         lang,
         stem: f.replace(/\.md$/, ''),
@@ -564,7 +564,7 @@ function loadPage(lang) {
   const file = join(ROOT, 'content/pages', lang, 'index.md');
   if (!existsSync(file)) return null;
   const { data, content } = matter(readFileSync(file, 'utf8'));
-  const html = md.render(expand(content));
+  const html = md.render(expand(content, lang));
   const p = { title: data.title || site.name, desc: data.desc || '', html, outline: outlineOf(html) };
   landings[lang] = p.outline;
   return p;

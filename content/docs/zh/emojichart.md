@@ -6,7 +6,7 @@ order: 2
 ---
 
 <!--
-第二篇：emojichart —— 同一批十二种形式，换 emoji 画。
+第二篇：emojichart —— 同一批形式，换 emoji 画（趋势、点图、箱线这三种 emoji 画不了，文章里说了为什么）。
 第一篇是字符版（textchart），第三篇是 ASCII 折线（asciigraph）。
 -->
 

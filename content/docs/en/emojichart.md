@@ -6,7 +6,7 @@ order: 2
 ---
 
 <!--
-Second article: emojichart — the same twelve forms, drawn with emoji.
+Second article: emojichart — the same forms, drawn with emoji (a trend, a dot plot and a box plot cannot be done in emoji; the article says why).
 First is characters (textchart), third is ASCII lines (asciigraph).
 -->
 

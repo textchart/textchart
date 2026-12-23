@@ -90,7 +90,7 @@ desc: "An SVG chart needs a renderer and a network; CI output, commit messages a
   </a>
 </div>
 
-<p class="fig-note">Each of the twelve has its own temper and its own taboos: <strong>what your numbers can look like</strong> · {{datalink:gonet-code-stats}}</p>
+<p class="fig-note">Each of the fourteen has its own temper and its own taboos: <strong>what your numbers can look like</strong> · {{datalink:gonet-code-stats}}</p>
 
 ## One real chart
 
@@ -100,7 +100,8 @@ desc: "An SVG chart needs a renderer and a network; CI output, commit messages a
 
 ## Read on
 
-- **[What your numbers can look like in characters](/docs/textchart/)** — first: twelve forms, picked by the shape of your data
+- **[Everything textchart can do](/docs/capabilities/)** — fourteen forms, seven flags, the output conventions, what it refuses: on one page
+- **[What your numbers can look like in characters](/docs/textchart/)** — first: fourteen forms, picked by the shape of your data
 - **[The same forms, drawn with emoji](/docs/emojichart/)** — second: every form in emoji, and what emoji costs
 - **[Drawing structure in ASCII](/docs/ascii-diagram/)** — third: architecture diagrams, trees and matrices in box-drawing characters
 - **[Draw it so nobody reads it wrong](/docs/rules/)** — twelve traps that have bitten us, and the fix for each

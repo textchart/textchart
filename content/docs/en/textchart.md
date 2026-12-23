@@ -7,21 +7,21 @@ order: 1
 
 <!--
 读者画像：初级=手里有一组数，想知道能画成什么样；高级=要给 agent 选形式。
-价值：按"手里是什么数据"选，不用背 12 个 API。
+价值：按"手里是什么数据"选，不用背 API。
 目标：读者下次拿到数据能立刻挑出一种形式。
 -->
 
 <!--
 This is the first article: textchart — drawing with characters.
-The same twelve forms in emoji are in the second: emojichart. ASCII line
-charts have their own: asciigraph.
+The same forms in emoji are in the second: emojichart. ASCII structure
+diagrams have their own: ascii-diagram.
 -->
 
 You have a set of numbers. Before you go looking for a charting library, **ask what the numbers are**: a few amounts to rank? One whole made of parts? A series over time?
 
 Fourteen forms, grouped by the shape of the data. Every block below is the character backend's own output, not a hand-placed sample — the site build re-runs the backend, so the chart on the page is what it draws today.
 
-> The same twelve forms drawn **with emoji** are in the second article: [emojichart](/docs/emojichart/). Line charts have their own: [asciigraph](/docs/asciigraph/).
+> The same forms drawn **with emoji** are in the second article: [emojichart](/docs/emojichart/). ASCII structure diagrams have their own: [ascii-diagram](/docs/ascii-diagram/). The complete list of what this can draw is in [capabilities](/docs/capabilities/).
 
 <div class="gallery">
   <a class="gallery-cell" href="#a-few-numbers-ranked">

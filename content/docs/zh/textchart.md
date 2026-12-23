@@ -20,7 +20,7 @@ order: 1
 
 十四种形式，按数据的样子分好了。每一段都是字符后端自己的输出，不是手摆的样例——站点构建时重新跑一遍后端，页面上的图就是它今天画出来的东西。
 
-> 同样的十二种形式，**用 emoji 画**在第二篇：[emojichart](/zh/docs/emojichart/)。折线图另有一篇：[asciigraph](/zh/docs/asciigraph/)。
+> 同样的形式，**用 emoji 画**在第二篇：[emojichart](/zh/docs/emojichart/)。ASCII 结构图另有一篇：[ascii-diagram](/zh/docs/ascii-diagram/)。**能做什么的完整清单**在[这一页](/zh/docs/capabilities/)。
 
 <div class="gallery">
   <a class="gallery-cell" href="#几个数比大小">
