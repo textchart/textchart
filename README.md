@@ -470,6 +470,33 @@ structure side (`n=` / `e=` / `b=` turned into characters) is not built yet.
 
 Everything the site shows as a **data** chart comes from this CLI.
 
+## Related, in case you need them
+
+These are separate projects, not part of textchart — each one answers a
+different need, and none of them replaces a character chart.
+
+**The same document as SVG** — [x-cmd/draw](https://github.com/x-cmd/draw).
+The other half of the spec: the chart types draw knows, every parameter, and a
+skill with the full list. Read it when you want the drawing, not the drawing
+in a terminal.
+
+**A chart right now, with nothing installed** — [x-cmd.com/draw](https://x-cmd.com/draw).
+Hand it a document, get a chart back. One URL: no install, no local render, and
+the result can be linked, embedded or explored with the numbers changed.
+
+**A structure diagram GitHub will render for you** — [mermaid-cookbook.github.io](https://mermaid-cookbook.github.io).
+37 diagram types and 72 runnable examples, a page for "which diagram should I
+draw", and a list of the gotchas people measured rather than copied. Worth a
+look when the shape is a state machine, a sequence or a class diagram — the
+ones a character chart cannot carry.
+
+**A link that carries the data itself** — [datalink.ac](https://datalink.ac).
+The data lives in the URL: a reader opens it and sees the picture, an agent
+reads the same link and gets the numbers. Useful when the link has to travel
+farther than the page it came from.
+
+textchart covers the case none of them do: a place with no renderer at all.
+
 ## License
 
 MIT.

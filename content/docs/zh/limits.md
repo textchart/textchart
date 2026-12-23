@@ -93,6 +93,18 @@ https://x-cmd.com/draw?type=bar&d=<URL 编码后的 JSON>
 2. **这个介质能渲染什么** —— SVG？纯文本？只有终端？
 3. **能渲染 SVG 的地方用 draw，不能的地方用 textchart。**
 
+## 相关的几处（不是同一个东西，各答一件事）
+
+**同一份文档要 SVG** —— [x-cmd/draw](https://github.com/x-cmd/draw)。spec 的另一半：draw 认的图种、每一个参数，还有一份列全的 skill。想看"画出来"而不是"终端里的画法"时看它。
+
+**马上要一张图，什么都不装** —— [x-cmd.com/draw](https://x-cmd.com/draw)。把文档给它，图就回来：一个 URL，不用装、不用本地渲染，出来的图还能改数、能分享。
+
+**要 GitHub 替你渲染的结构图** —— [mermaid-cookbook.github.io](https://mermaid-cookbook.github.io)。37 种图、72 个跑得通的样例、一页"我该画哪种图"，还有一份实测出来的坑。当形状是状态机、时序、类图这类字符图扛不住的，去看它。
+
+**要一条自带数据的链接** —— [datalink.ac](https://datalink.ac)。数据就在 URL 里：人打开看到图，agent 读同一条链接拿到数。链接要比页面走得更远的时候，它有用。
+
+字符图补的是这四处都没有的那一格：**一个连渲染器都没有的地方**。
+
 ## 收一句
 
 字符图不是 SVG 的廉价替代品，它是**另一种介质的答案**。先看介质，再选渲染器——顺序反了，两边都做不好。
