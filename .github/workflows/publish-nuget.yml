@@ -131,6 +131,9 @@ jobs:
   package:
     name: the NuGet package
     needs: [gate, binaries]
+    # the macOS runners are not always available; pack whatever arrived and
+    # say which runtimes are missing
+    if: always() && needs.gate.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -147,8 +150,17 @@ jobs:
           for f in artifacts/*/*.tar.gz; do
             tar -xzf "$f"
           done
-          find . -name 'textchart*' -type f -not -path './backend/*' | head -20
+          echo "the runtimes in this package:"
           ls tools
+          missing=""
+          for rid in linux-x64 osx-arm64 osx-x64 win-x64; do
+            if [ ! -d "tools/$rid" ]; then
+              missing="$missing $rid"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "missing runtimes (their runners were unavailable):$missing" >&2
+          fi
 
       - name: Pack
         run: dotnet pack backend/nuget/textchart.csproj -p:Version=${{ needs.gate.outputs.version }} -o out
