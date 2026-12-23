@@ -186,6 +186,12 @@ function expand(content, lang = 'en') {
   return content.replace(
     /\{\{(fig|chart|capabilities)(?::(demo|emoji|cell|line|mermaid|draw|spec))?(?::([a-z0-9-]+))?(?:::([^}]+))?\}\}/g,
     (_, kind, backend, name, caption) => {
+      if (kind === 'capabilities') {
+        // the shared capability section, written by the demo renderer
+        const file = join(DEMOS, 'out', lang === 'zh' ? 'capabilities.zh.md' : 'capabilities.md');
+        if (!existsSync(file)) return '<!-- missing capability section -->';
+        return readFileSync(file, 'utf8').trimEnd();
+      }
       if (!name) return '';
       backend = backend || 'demo';
       // the third slot is either a caption of your own, or "mini" (the shape

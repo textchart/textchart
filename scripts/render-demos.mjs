@@ -107,16 +107,18 @@ for (const [form, nameZh, nameEn, fields] of FORMS) {
   const emoji = execFileSync(bin, [form, join(DEMOS, demo.file), '--mode', 'emoji'], {
     encoding: 'utf8',
   }).trimEnd();
+  // the command is highlighted; the output is plain text — a chart is not
+  // source code, and the colours would only get in the way
   const block = (name, doc) =>
     `### \`${form}\` —— ${name}\n\n` +
       `${doc}\n\n` +
       '```console\n' +
       `$ textchart ${form} ${path}\n` +
-      `${plain}\n` +
-      '```\n';
+      '```\n\n' +
+      `<pre class="chart"><code>${plain}\n</code></pre>\n`;
   const emojiBlock = (label, same) =>
     emoji !== plain
-      ? `${label}\n\n\`\`\`text\n${emoji}\n\`\`\`\n`
+      ? `${label}\n\n<pre class="chart"><code>${emoji}\n</code></pre>\n`
       : `${same}\n`;
 
   sections.push(
