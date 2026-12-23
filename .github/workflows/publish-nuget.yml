@@ -69,7 +69,7 @@ jobs:
             os: ubuntu-latest
             rid: linux-x64
           - target: aarch64-apple-darwin
-            os: macos-14
+            os: macos-15
             rid: osx-arm64
           - target: x86_64-apple-darwin
             os: macos-15-intel
@@ -167,8 +167,12 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: rust-lang/crates-io-auth-action@v1
+      - name: Get a crates.io token
+        id: auth
         if: steps.check.outputs.published != 'true'
-        with:
-          command: publish
-          working-directory: backend
+        uses: rust-lang/crates-io-auth-action@v1
+
+      - name: Publish
+        if: steps.check.outputs.published != 'true'
+        working-directory: backend
+        run: cargo publish --token ${{ steps.auth.outputs.token }}
