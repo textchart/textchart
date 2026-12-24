@@ -8,7 +8,7 @@ output.
 - [`spec/`](https://github.com/textchart/textchart/blob/main/spec/) — the spec: `textchart/v1`, one JSON document, several backends
 - [`backend/`](https://github.com/textchart/textchart/blob/main/backend/) — the character backend (Rust): a spec in, characters out
 - [`demos/`](https://github.com/textchart/textchart/blob/main/demos/) — example documents, and the rendered output
-- [`.x-cmd/skillset/`](https://github.com/textchart/textchart/tree/main/.x-cmd/skillset) — the rules for agents, in one skill with four sub-skills; mirrored at [textchart.github.io/skillset](https://textchart.github.io/skillset/)
+- [`skills/`](https://github.com/textchart/textchart/tree/main/skills) — the skill for agents, named after the project; mirrored at [textchart.github.io/skills](https://textchart.github.io/skills/)
 
 ## The repositories
 

@@ -1,10 +1,3 @@
----
-name: practice
-description: "Where a chart goes: the terminal, CI output, release notes, an issue, a README. One data document rendered four ways, the counting rules that come before the chart, and what each medium can render. Load when placing a chart into an artifact people read, or when a chart and a table end up saying the same thing twice."
-metadata:
-  related: "textchart"
----
-
 # Where the chart goes
 
 One set of statistics lands in four places when you ship: **the terminal** (the
@@ -96,5 +89,5 @@ of characters in a README: **they never break**.
 
 ## See also
 
-- [forms](../forms/SKILL.md) — the fourteen forms
+- [forms](forms.md) — the fourteen forms
 - [the textchart skill](../SKILL.md) — the rules

@@ -43,7 +43,7 @@ becomes the only encoding, so it needs a legend.
 **Data chart vs structure chart**: a data chart asks "how much" (needs a scale
 and exact values → textchart). A structure chart asks "who connects to whom"
 (needs only shape and hierarchy → box-drawing characters, no scale). Never mix
-the two in one picture. See [diagrams](diagrams/SKILL.md).
+the two in one picture. See [diagrams](references/diagrams.md).
 
 ## The commands
 
@@ -79,10 +79,10 @@ Install: `cargo install textchart` — one binary, no runtime dependencies.
 
 ## Where to go next
 
-- [forms](forms/SKILL.md) — the fourteen forms, picked by the shape of the data
-- [spec](spec/SKILL.md) — the `textchart/v1` document, field by field
-- [diagrams](diagrams/SKILL.md) — ASCII structure diagrams: trees, matrices, boxes
-- [practice](practice/SKILL.md) — where the chart goes: terminal, CI, release notes, issue, README
+- [forms](references/forms.md) — the fourteen forms, picked by the shape of the data
+- [spec](references/spec.md) — the `textchart/v1` document, field by field
+- [diagrams](references/diagrams.md) — ASCII structure diagrams: trees, matrices, boxes
+- [practice](references/practice.md) — where the chart goes: terminal, CI, release notes, issue, README
 
 The same rules written for people: <https://textchart.github.io>
 The repository: <https://github.com/textchart/textchart>

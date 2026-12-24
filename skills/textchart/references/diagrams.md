@@ -1,10 +1,3 @@
----
-name: diagrams
-description: "ASCII structure diagrams — trees, reachability matrices, boxes and layered views, drawn in box-drawing characters. No scale and no numbers, only shape and hierarchy, so they drop straight into a README, an issue or a commit message. Load when the question is who connects to whom rather than how much."
-metadata:
-  related: "textchart, code-structure-matrix"
----
-
 # ASCII structure diagrams
 
 A data chart answers "how much". A structure chart answers "**who connects to

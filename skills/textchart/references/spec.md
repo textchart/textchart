@@ -1,10 +1,3 @@
----
-name: spec
-description: "The textchart/v1 document — one JSON that several backends read. The version tag, the type field, the fields each type wants, the shared profile with x-cmd/draw's payload, the eight shapes draw has no type for, the optional fields, and what the backend refuses. Load when writing, reading or validating a spec document."
-metadata:
-  related: "textchart"
----
-
 # The `textchart/v1` document
 
 One JSON document, several backends. The document is the data; a renderer is a
@@ -96,6 +89,6 @@ many it skipped.
 
 ## See also
 
-- [forms](../forms/SKILL.md) — the fourteen forms and their fields
+- [forms](forms.md) — the fourteen forms and their fields
 - the full specification: <https://github.com/textchart/textchart/blob/main/spec/README.md>
 - example documents: <https://github.com/textchart/textchart/tree/main/demos>

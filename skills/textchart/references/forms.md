@@ -1,10 +1,3 @@
----
-name: forms
-description: "The fourteen forms of the textchart backend, picked by the shape of the data — ranking, composition, trend, relation, spread, count, support matrix, plan, value against a target, signed change, stages, distribution, position, and a bar inside a table. Each with the fields the document wants, the subcommand that draws it, and when not to use it."
-metadata:
-  related: "textchart"
----
-
 # The fourteen forms
 
 **The subcommand says which shape to draw; the document says what to draw.**
@@ -83,5 +76,5 @@ for one picture either.
 
 ## See also
 
-- [spec](../spec/SKILL.md) — the document, field by field
-- [practice](../practice/SKILL.md) — where the chart goes
+- [spec](spec.md) — the document, field by field
+- [practice](practice.md) — where the chart goes
