@@ -175,6 +175,11 @@ jobs:
       # credential `dotnet nuget push` can use.
       # A secret cannot be named in an `if:` — so the API key path reads it
       # from the environment and decides there.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-nuget-package
+          path: out/*.nupkg
+
       - name: Sign in to NuGet
         id: nuget-login
         continue-on-error: true
@@ -200,6 +205,47 @@ jobs:
           echo "the package is built, but publishing needs a credential:" >&2
           echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
           echo "  - or the NUGET_API_KEY secret" >&2
+
+  release:
+    name: the GitHub release
+    needs: [gate, binaries]
+    if: always() && needs.gate.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect what to publish
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for f in artifacts/*/*.tar.gz; do
+            cp "$f" dist/
+          done
+          for f in artifacts/*/*.nupkg; do
+            cp "$f" dist/
+          done
+          ls dist
+
+      - name: The release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.gate.outputs.version }}
+        run: |
+          set -euo pipefail
+          printf 'The character backend: one binary, no runtime dependencies.\n\n    cargo install textchart\n\nOr take a binary for your platform from the assets below.\n' > notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "the release for $TAG exists — its assets are replaced"
+            gh release upload "$TAG" dist/* --clobber
+            exit 0
+          fi
+          gh release create "$TAG" dist/* --title "textchart $VERSION" --notes-file notes.md
 
   crates:
     name: crates.io

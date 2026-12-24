@@ -34,6 +34,9 @@ publishing, no token) and to NuGet as a tool package.
 
 ## The backend
 
+The crate lives in [`backend/`](backend/). It is the whole tool: a spec in,
+characters out, one binary, no runtime dependencies.
+
 ```console
 $ cargo install textchart
 $ textchart bar demos/gonet-code-stats.json

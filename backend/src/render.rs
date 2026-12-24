@@ -1024,11 +1024,10 @@ fn render_quadrant(spec: &Spec, opts: &Options) -> String {
         let block = quad_block(rank, ranked.len(), opts.mode);
         let symbol = QUAD_SYMBOLS[rank % QUAD_SYMBOLS.len()].to_string();
         cells[row][col] = Some((block, symbol.clone()));
+        let _ = symbol;
         placed.push(Placed {
             name: item.name.clone(),
             col: col * cell_w,
-            row,
-            symbol,
             upper: item.y >= 0.5,
         });
     }
@@ -1068,7 +1067,6 @@ fn label_layer(items: &[&Placed], width: usize) -> Vec<String> {
     let mut rows: Vec<Vec<Option<char>>> = Vec::new();
     let mut row = vec![None; width];
     let mut last_end = 0usize;
-    let _ = &last_end;
 
     let mut sorted: Vec<&&Placed> = items.iter().collect();
     sorted.sort_by_key(|p| p.col);
@@ -1087,7 +1085,6 @@ fn label_layer(items: &[&Placed], width: usize) -> Vec<String> {
                 rows.push(std::mem::take(&mut row));
                 row = vec![None; width];
                 start = item.col.min(width.saturating_sub(text_w));
-                last_end = 0;
             }
             if start + text_w > width {
                 start = width.saturating_sub(text_w);
@@ -1130,17 +1127,8 @@ struct Placed {
     name: String,
     /// Where the item sits, in cells from the left edge.
     col: usize,
-    row: usize,
-    symbol: String,
     /// Whether it sits in the upper half.
     upper: bool,
-}
-
-fn groups_at(spec: &Spec) -> Vec<String> {
-    spec.groups
-        .as_ref()
-        .map(|g| g.iter().map(|x| x.name.clone()).collect())
-        .unwrap_or_default()
 }
 
 /// One row of the grid: the cells, with the axes in the middle.

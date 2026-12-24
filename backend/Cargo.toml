@@ -7,7 +7,7 @@ license = "MIT"
 repository = "https://github.com/textchart/textchart"
 homepage = "https://textchart.github.io"
 documentation = "https://textchart.github.io/docs/textchart/"
-readme = "README.md"  # backend/README.md
+readme = "../README.md"  # one README: the repository one is what the package page shows
 keywords = ["chart", "ascii", "terminal", "text", "visualization"]
 categories = ["command-line-utilities", "visualization"]
 
