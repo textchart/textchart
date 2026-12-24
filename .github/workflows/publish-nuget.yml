@@ -179,10 +179,13 @@ jobs:
         id: nuget-login
         continue-on-error: true
         uses: NuGet/login@v1
+        with:
+          user: edwinjhlee
 
       - name: Publish to NuGet
         env:
           NUGET_KEY: ${{ secrets.NUGET_API_KEY }}
+          OIDC_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
           set -euo pipefail
           source="https://api.nuget.org/v3/index.json"
@@ -190,8 +193,8 @@ jobs:
             dotnet nuget push out/*.nupkg --source "$source" --skip-duplicate --api-key "${NUGET_KEY}"
             exit 0
           fi
-          if [ "${{ steps.nuget-login.outcome }}" = "success" ]; then
-            dotnet nuget push out/*.nupkg --source "$source" --skip-duplicate
+          if [ -n "${OIDC_KEY}" ]; then
+            dotnet nuget push out/*.nupkg --source "$source" --skip-duplicate --api-key "${OIDC_KEY}"
             exit 0
           fi
           echo "the package is built, but publishing needs a credential:" >&2
