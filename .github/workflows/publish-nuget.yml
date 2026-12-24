@@ -208,7 +208,7 @@ jobs:
 
   release:
     name: the GitHub release
-    needs: [gate, binaries]
+    needs: [gate, binaries, package]
     if: always() && needs.gate.result == 'success'
     runs-on: ubuntu-latest
     permissions:
@@ -223,11 +223,9 @@ jobs:
       - name: Collect what to publish
         run: |
           set -euo pipefail
+          shopt -s nullglob
           mkdir -p dist
-          for f in artifacts/*/*.tar.gz; do
-            cp "$f" dist/
-          done
-          for f in artifacts/*/*.nupkg; do
+          for f in artifacts/*/*.tar.gz artifacts/*/*.nupkg; do
             cp "$f" dist/
           done
           ls dist
