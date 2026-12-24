@@ -5,9 +5,9 @@ the places with no renderer: terminals, logs, git diffs, plain-text mail, CI
 output.
 
 - https://textchart.github.io — the site
-- [`spec/`](spec/) — the spec: `textchart/v1`, one JSON document, several backends
-- [`backend/`](backend/) — the character backend (Rust): a spec in, characters out
-- [`demos/`](demos/) — example documents, and the rendered output
+- [`spec/`](https://github.com/textchart/textchart/blob/main/spec/) — the spec: `textchart/v1`, one JSON document, several backends
+- [`backend/`](https://github.com/textchart/textchart/blob/main/backend/) — the character backend (Rust): a spec in, characters out
+- [`demos/`](https://github.com/textchart/textchart/blob/main/demos/) — example documents, and the rendered output
 
 ## The repositories
 
@@ -34,7 +34,7 @@ publishing, no token) and to NuGet as a tool package.
 
 ## The backend
 
-The crate lives in [`backend/`](backend/). It is the whole tool: a spec in,
+The crate lives in [`backend/`](https://github.com/textchart/textchart/blob/main/backend/). It is the whole tool: a spec in,
 characters out, one binary, no runtime dependencies.
 
 ```console
@@ -439,8 +439,8 @@ A gantt task without a fixed date is not drawn at all — the output says how ma
 
 `textchart/v1` is one JSON document that several backends read: the characters here, SVG through [draw](https://x-cmd.com/draw) (`?d=`), mermaid source. The data half is a restricted profile of draw's payload; the extension half covers the shapes draw has no type for.
 
-- Specification: [`spec/README.md`](spec/README.md)
-- Example documents: [`demos/`](demos/)
+- Specification: [`spec/README.md`](https://github.com/textchart/textchart/blob/main/spec/README.md)
+- Example documents: [`demos/`](https://github.com/textchart/textchart/tree/main/demos/)
 
 <!-- END: capability -->
 

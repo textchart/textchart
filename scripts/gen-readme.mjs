@@ -94,8 +94,8 @@ parts.push('### The spec');
 parts.push('');
 parts.push('`textchart/v1` is one JSON document that several backends read: the characters here, SVG through [draw](https://x-cmd.com/draw) (`?d=`), mermaid source. The data half is a restricted profile of draw\'s payload; the extension half covers the shapes draw has no type for.');
 parts.push('');
-parts.push('- Specification: [`spec/README.md`](spec/README.md)');
-parts.push('- Example documents: [`demos/`](demos/)');
+parts.push('- Specification: [`spec/README.md`](https://github.com/textchart/textchart/blob/main/spec/README.md)');
+parts.push('- Example documents: [`demos/`](https://github.com/textchart/textchart/tree/main/demos/)');
 parts.push('');
 
 const section = parts.join('\n');
