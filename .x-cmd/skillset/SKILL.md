@@ -1,0 +1,88 @@
+---
+name: textchart
+description: "Draw charts in plain text where no renderer exists — terminals, logs, git diffs, plain-text mail, CI output. One JSON document (textchart/v1) renders as characters, as emoji in a table cell, or as SVG through x-cmd/draw; the exact values always travel with the picture. Load when the task is to put a chart, a bar, a trend, a heatmap or a structure diagram into text output."
+metadata:
+  related: "x-cmd/draw, code-structure-matrix"
+---
+
+# textchart — charts that survive in plain text
+
+**No renderer, no chart.** A terminal, a log file, a git diff, a plain-text mail
+and CI output cannot show SVG. Characters can: they need nothing loaded, they
+are just text.
+
+One document — `textchart/v1` — renders three ways: **characters** in a code
+block, **emoji** in a table cell, **SVG** through [draw](https://x-cmd.com/draw).
+The picture is never the data: the exact value, and a link to the document,
+travel with it.
+
+## Decide before you draw
+
+1. **Who reads it** — a person, an agent, or both.
+2. **What the medium can render** — SVG, plain text, or a terminal only.
+3. **Pick the exit** — where SVG renders, use draw; where it cannot, use characters.
+
+Characters are **lossy**: nobody can get a number back out of a row of squares.
+So the number goes next to the picture, or the picture carries a link to the
+document. Three cases where characters are the wrong answer: dozens of rows
+(a table), a scale the reader will interrogate (SVG), anything interactive (SVG).
+
+## Three ways to draw, and the three costs of emoji
+
+| mode | where it goes | how |
+|---|---|---|
+| characters | terminal, log, diff, mail, CI | `textchart bar spec.json` (`--mode block`) |
+| emoji | table cells; release notes, issues | `textchart bar spec.json --mode emoji --cell` |
+| SVG | README, blog, anywhere GitHub renders | `https://x-cmd.com/draw?type=<type>&d=<payload>` |
+
+Emoji costs: a glyph is **two cells wide** (and not consistently), so it only
+belongs in a table cell where the table does the aligning; the shape goes
+**last** (label, number, shape) or the columns after it lean; and colour
+becomes the only encoding, so it needs a legend.
+
+**Data chart vs structure chart**: a data chart asks "how much" (needs a scale
+and exact values → textchart). A structure chart asks "who connects to whom"
+(needs only shape and hierarchy → box-drawing characters, no scale). Never mix
+the two in one picture. See [diagrams](diagrams/SKILL.md).
+
+## The commands
+
+```console
+$ textchart bar      spec.json    # one subcommand per form
+$ textchart line     spec.json
+$ textchart heatmap  spec.json
+$ textchart render   spec.json    # the shape named in the document
+$ textchart validate spec.json
+$ textchart kinds
+```
+
+Flags: `--mode block|emoji`, `--width N`, `--height N`, `--cell` (the bar
+glyphs only, for a table cell), `--mini` (the shape only), `--with-source`
+(the chart plus the document), `--no-legend`.
+
+Install: `cargo install textchart` — one binary, no runtime dependencies.
+
+## The rules a backend keeps
+
+1. **The numbers stay.** A bar has no scale, so the exact value travels with it.
+2. **The data is one click away.** `--with-source` appends the document; the
+   draw URL is a plain transformation of it.
+3. **Colour is never the only encoding.** Every glyph set carries a legend.
+4. **Discrete data is not connected.** A scatter plot is dots.
+5. **A share too small to see is still a share.** A non-zero value gets a cell.
+6. **Wide characters count twice.** Measure display width, not character count.
+7. **Counting rules are fixed** — physical or logical lines, vendor in or out.
+8. **One chart answers one question.** Two units, two charts.
+9. **Draw the same fact once.** A table with a bar and a chart of the same
+   thing read as two different facts.
+10. **An entry without a fixed date is not drawn** — it would be made up.
+
+## Where to go next
+
+- [forms](forms/SKILL.md) — the fourteen forms, picked by the shape of the data
+- [spec](spec/SKILL.md) — the `textchart/v1` document, field by field
+- [diagrams](diagrams/SKILL.md) — ASCII structure diagrams: trees, matrices, boxes
+- [practice](practice/SKILL.md) — where the chart goes: terminal, CI, release notes, issue, README
+
+The same rules written for people: <https://textchart.github.io>
+The repository: <https://github.com/textchart/textchart>

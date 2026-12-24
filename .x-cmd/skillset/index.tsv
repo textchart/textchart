@@ -1,0 +1,5 @@
+name	description
+forms	The fourteen forms, picked by the shape of the data: ranking, composition, trend, relation, spread, count, support matrix, plan, value against target, signed change, stages, distribution, position, and the bar inside a table. Load when you know the data but not the form.
+spec	The textchart/v1 document: one JSON that several backends read. Fields per type, the shared profile with x-cmd/draw, the eight shapes draw has no type for, the options, and what the backend refuses. Load when writing, reading or validating a spec document.
+diagrams	ASCII structure diagrams: trees, reachability matrices, boxes and layered views, in box-drawing characters. No scale, no numbers, just shape and hierarchy. Load when the question is who connects to whom, not how much.
+practice	Where a chart goes: the terminal, CI output, release notes, an issue, a README. One data document, four renderings; the counting rules come first. Load when placing a chart into an artifact people read.
