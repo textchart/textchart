@@ -169,33 +169,34 @@ jobs:
       - name: Pack
         run: dotnet pack backend/nuget/textchart.csproj -p:Version=${{ needs.gate.outputs.version }} -o out
 
-      # NuGet publishing needs one of: a trusted publisher on nuget.org
-      # (owner, id pattern "textchart", repo textchart/textchart, workflow
-      # publish-nuget.yml), or the NUGET_API_KEY secret.
-      # A secret cannot be named in an `if:` — so the key path reads it from
-      # the environment and decides there.
+      # NuGet publishing goes through the trusted publisher on nuget.org (owner,
+      # id pattern "textchart", repo textchart/textchart, workflow
+      # publish-nuget.yml). The login action turns the OIDC token into a
+      # credential `dotnet nuget push` can use.
+      # A secret cannot be named in an `if:` — so the API key path reads it
+      # from the environment and decides there.
       - name: Sign in to NuGet
+        id: nuget-login
+        continue-on-error: true
         uses: NuGet/login@v1
-        if: ${{ vars.NUGET_TRUSTED_PUBLISHING == '1' }}
 
-      - name: Publish
-        if: ${{ vars.NUGET_TRUSTED_PUBLISHING == '1' }}
-        run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate
-
-      - name: Publish with an API key
-        if: ${{ vars.NUGET_TRUSTED_PUBLISHING != '1' }}
+      - name: Publish to NuGet
         env:
           NUGET_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${NUGET_KEY}" ]; then
-            echo "the package is built, but publishing needs a credential:" >&2
-            echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
-            echo "    then set the repository variable NUGET_TRUSTED_PUBLISHING=1" >&2
-            echo "  - or the NUGET_API_KEY secret" >&2
+          source="https://api.nuget.org/v3/index.json"
+          if [ -n "${NUGET_KEY}" ]; then
+            dotnet nuget push out/*.nupkg --source "$source" --skip-duplicate --api-key "${NUGET_KEY}"
             exit 0
           fi
-          dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate --api-key "${NUGET_KEY}"
+          if [ "${{ steps.nuget-login.outcome }}" = "success" ]; then
+            dotnet nuget push out/*.nupkg --source "$source" --skip-duplicate
+            exit 0
+          fi
+          echo "the package is built, but publishing needs a credential:" >&2
+          echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
+          echo "  - or the NUGET_API_KEY secret" >&2
 
   crates:
     name: crates.io
