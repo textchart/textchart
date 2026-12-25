@@ -109,10 +109,14 @@ npm run readme   # regenerate the capability section below
 
 ## Release
 
-A tag cuts a release: `git tag v0.3.1 && git push --tags`. The workflow
-checks that the tag and `backend/Cargo.toml` agree, runs the tests, and
-publishes to [crates.io](https://crates.io/crates/textchart) (trusted
-publishing, no token) and to NuGet as a tool package.
+A tag cuts a release: `git tag v0.5.0 && git push --tags`. Two workflows watch
+the tag, and both refuse to publish anything the tests or the version do not
+agree with:
+
+| workflow | what it does |
+|---|---|
+| `publish-crates.yml` | publishes the crate to [crates.io](https://crates.io/crates/textchart) — trusted publishing (OIDC), no token in this repository |
+| `publish-nuget.yml` | builds the binaries for the four platforms, packs them as a NuGet tool package, and cuts the GitHub release with the tarballs and the nupkg |
 
 ## The backend
 

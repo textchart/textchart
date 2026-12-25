@@ -1,10 +1,11 @@
-name: publish
+name: publish-nuget
 
 # One tag cuts one release: the tag says the version, the workflow refuses to
 # publish anything the tests or the version do not agree with.
 #
-# The crate goes to crates.io (trusted publishing, no token) and the binaries go
-# to NuGet as a tool package (so a .NET user can install the CLI from there).
+# The crate goes to crates.io from `publish-crates.yml` (trusted publishing, no
+# token). This workflow puts the binaries on NuGet as a tool package (so a
+# .NET user can install the CLI from there) and cuts the GitHub release.
 
 on:
   push:
@@ -244,31 +245,3 @@ jobs:
             exit 0
           fi
           gh release create "$TAG" dist/* --title "textchart $VERSION" --notes-file notes.md
-
-  crates:
-    name: crates.io
-    needs: gate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - name: Is this version already on crates.io?
-        id: check
-        run: |
-          if curl -s "https://crates.io/api/v1/crates/textchart/${{ needs.gate.outputs.version }}" | grep -q '"vers"'; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "published=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Get a crates.io token
-        id: auth
-        if: steps.check.outputs.published != 'true'
-        uses: rust-lang/crates-io-auth-action@v1
-
-      - name: Publish
-        if: steps.check.outputs.published != 'true'
-        working-directory: backend
-        run: cargo publish --token ${{ steps.auth.outputs.token }}
