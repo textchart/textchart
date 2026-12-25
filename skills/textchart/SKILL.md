@@ -1,103 +1,34 @@
 ---
 name: textchart
-description: "Draw charts in plain text where no renderer exists — terminals, logs, git diffs, plain-text mail, CI output. One JSON document (textchart/v1) renders as characters, as emoji in a table cell, or as SVG through x-cmd/draw; the exact values always travel with the picture. Load when the task is to put a chart, a bar, a trend, a heatmap, a plan or a structure diagram into text output."
+description: "Draw charts as characters — for terminals, logs, git diffs, plain-text mail, CI output, where no renderer can run. Fourteen forms (bar, stacked, sparkline, line, dot, heatmap, pictogram, matrix, gantt, bullet, diverging, funnel, boxplot, quadrant), one JSON document that also renders as SVG through x-cmd/draw, and the exact output shape for each. Load when the task is to put a chart, a bar, a trend, a heatmap, a plan or a structure diagram into text output."
 metadata:
   related: "x-cmd/draw, code-structure-matrix"
 ---
 
-# textchart — charts that survive in plain text
+# textchart — draw charts as characters
 
-**No renderer, no chart.** A terminal, a log file, a git diff, a plain-text mail
-and CI output cannot show SVG. Characters can: they need nothing loaded, they
-are just text.
+Output is text. A terminal, a log, a git diff, a plain-text mail and CI output
+cannot show SVG; characters need nothing loaded.
 
-One document — `textchart/v1` — renders three ways: **characters** in a code
-block, **emoji** in a table cell, **SVG** through [draw](https://x-cmd.com/draw).
-The picture is never the data: the exact value travels with it.
+Pick the form that fits the data, print the characters. The examples below are
+the backend's own output — copy the shape, not the numbers.
 
-## You do not need the CLI
+## What you can draw
 
-**You can draw the chart yourself** — you have the rules, and the output is
-text. Pick the form that fits the data, print the characters. Nothing to
-install, nothing to run.
-
-The CLI is for the other case: the same chart every time, or numbers that come
-from a pipeline (a CI job, a release script, a cron job).
-
-If you are asking an agent to draw one, hand it this:
-
-```text
-Draw this data as a character chart. The rules are in
-https://textchart.github.io/skills/textchart/ — read them first.
-
-What matters:
-- pick the form by the shape of the data (a ranking → bar, a whole → stacked,
-  a series over time → sparkline or line, a relation → dot, a two-dimensional
-  spread → heatmap, a count → pictogram, who supports what → matrix, a plan →
-  gantt, a value against a target → bullet, a signed change → diverging,
-  stages → funnel, a spread → boxplot, two measures → quadrant);
-- the exact values travel next to the picture — a bar has no scale;
-- colour is never the only encoding — every legend, every symbol;
-- emoji only inside a table cell; in a code block use one-cell glyphs only
-  (▁▂▃▄▅▆▇█  █░▒▓  │─├┤  ●  ·);
-- CJK is two cells wide — measure display width, not character count;
-- discrete data is not connected;
-- one chart answers one question — two units, two charts.
-
-Data: <the numbers>
-```
-
-## The ways it shows up
-
-| where it goes | what it can render | what to put |
-|---|---|---|
-| terminal, log, git diff, CI output | nothing at all | **characters** — block glyphs, one cell each |
-| a table cell: an issue, release notes, a PR | emoji | **emoji** — the shape alone, the numbers in their own columns |
-| README, blog, anywhere GitHub renders | SVG + tables | **table + character bar**, or SVG through draw |
-| any structure: who connects to whom | box-drawing characters | **characters** — no scale, no numbers |
-
-The same data reads all of them; what changes is the medium, not the numbers.
-The flags that switch: `--mode block|emoji`, `--cell` (the shape alone, for a
-table cell), `--mini` (the shape alone, no numbers, no legend), `--with-source`
-(the chart and the document it came from).
-
-## Before you draw
-
-**Three steps**: ① who reads it (a person, an agent, or both) ② what the medium
-can render (SVG, plain text, a terminal only) ③ pick the exit — where SVG
-renders, use draw; where it cannot, use characters.
-
-Characters are **lossy**: nobody can get a number back out of a row of squares,
-so the number goes next to the picture. Three cases where characters are the
-wrong answer: dozens of rows (a table), a scale the reader will interrogate
-(SVG), anything interactive (SVG).
-
-## The fourteen forms
-
-| form | the data is | data flags | do not use it when |
-|---|---|---|---|
-| `bar` | a few amounts, ranked | `--item LABEL=VALUE` | the reader needs a scale, or there are more than a dozen rows |
-| `stacked` | one whole made of parts | `--item LABEL=VALUE` | there are more than five or six parts, or two of them must be compared |
-| `sparkline` | a series over time | `--series NAME=V1,V2,…` | there are fewer than four points, or the points are not continuous |
-| `line` | a series over time, with the shape in view | `--series NAME=V1,V2,…` `--label NAME` | fewer than four points, or discrete data |
-| `dot` | how two measures relate | `--point X,Y` | the data is continuous and a line would be right |
-| `heatmap` | a two-dimensional spread | `--row LABEL=V1,V2,…` `--levels N` | there are more than 24 cells, or the reader wants exact values |
-| `pictogram` | a count | `--item LABEL=VALUE` `--unit N` | the values differ so much that the glyphs cannot show it |
-| `matrix` | who supports what | `--col NAME` `--row LABEL=STATE,STATE,…` | almost never — it is a table that happens to be a picture |
-| `gantt` | a plan | `--task LABEL=START,LEN` `--scale NAME` | there are more than ten entries, or the scale is harder to read than the bars |
-| `bullet` | a value against a target | `--item LABEL=VALUE,TARGET` | there is no target |
-| `diverging` | change with a sign | `--item LABEL=VALUE` | all the values have the same sign |
-| `funnel` | a series of stages | `--item LABEL=VALUE` | the stages are not strictly nested |
-| `boxplot` | the spread of one measure | `--row LABEL=MIN,Q1,MED,Q3,MAX` | the sample is too small |
-| `quadrant` | two measures, one position | `--item NAME=X,Y,VALUE` `--group NAME` | there are more than twenty items, or the reader wants exact coordinates |
-
-A value is split at the first `=`; what is left of it is split on commas. So a
-label may contain commas.
-
-**Emoji**: thirteen of the fourteen have an emoji version — all but `line`, which
-is carried by height and box drawing. Of those thirteen, three (`sparkline`,
-`dot`, `boxplot`) come out exactly as the character version, so ten are the ones
-that really change.
+- a few amounts, ranked → `bar`
+- one whole made of parts → `stacked`
+- a series over time → `sparkline` (a row each), `line` (the shape in view)
+- how two measures relate → `dot`
+- a two-dimensional spread → `heatmap`
+- a count → `pictogram`
+- who supports what → `matrix`
+- a plan → `gantt`
+- a value against a target → `bullet`
+- change with a sign → `diverging`
+- a series of stages → `funnel`
+- the spread of one measure → `boxplot`
+- two measures, one position → `quadrant`
+- who connects to whom → box-drawing characters, no numbers at all
 
 ## The commands
 
@@ -106,22 +37,56 @@ $ textchart apply   spec.json                       # the shape named in the doc
 $ textchart bar      --item dev=10192 --item test=12841
 $ textchart heatmap  --row "12-17=0,1,2" --row "18-24=3,2,1"
 $ textchart gantt    --task "design=0,1" --scale W1 --scale W2
-$ textchart validate spec.json
-$ textchart kinds
 ```
 
-Two paths: `apply` reads a document (`--type` draws another shape from it, `-`
-reads standard input); a form subcommand takes the data as flags, which is what
-a script wants — no file, no temporary directory. Files only go through
-`apply`; a form subcommand given a file says so and points at `apply`.
+Every form has its own data flags — `textchart --help` lists them all, and
+`textchart <form> --help` lists one form:
 
-Common flags: `--mode block|emoji`, `--width N`, `--height N`, `--title TEXT`,
-`--max N`, `--cell`, `--mini`, `--with-source`, `--no-legend`. `--type` belongs
-to `apply` alone.
+```console
+$ textchart --help
+textchart — draw data as characters
 
-Install: `cargo install textchart` — one binary, no runtime dependencies.
+USAGE
+    textchart apply <spec.json>       draw the document (its "type" says which shape)
+    textchart <form> [options]        draw with flags — the data on the command line
+    textchart validate <spec.json>
+    textchart kinds
 
-## The spec
+FORMS AND THEIR DATA FLAGS
+    bar        --item LABEL=VALUE
+    stacked    --item LABEL=VALUE
+    diverging  --item LABEL=VALUE
+    funnel     --item LABEL=VALUE
+    pictogram  --item LABEL=VALUE             --unit N
+    bullet     --item LABEL=VALUE,TARGET
+    sparkline  --series NAME=V1,V2,…
+    line       --series NAME=V1,V2,…           --label NAME
+    dot        --point X,Y
+    heatmap    --row LABEL=V1,V2,…             --levels N
+    matrix     --col NAME --row LABEL=STATE,STATE,…
+    gantt      --task LABEL=START,LEN          --scale NAME
+    boxplot    --row LABEL=MIN,Q1,MED,Q3,MAX
+    quadrant   --item NAME=X,Y,VALUE           --group NAME
+
+OPTIONS (every form)
+    --mode block|emoji   block glyphs (safe in code blocks) or emoji (table cells)
+    --width N            width of the drawn area, in cells
+    --height N           height of a line chart, in rows
+    --title TEXT         the caption
+    --max N              the upper bound of the value axis
+    --no-legend          leave the legend out
+    --with-source        append the document, so the data is never lost
+    --cell               the bar glyphs only, for a table cell that has
+                        its own columns for the label and the numbers
+    --mini               the shape only: no value columns, no legend
+```
+
+`cargo install textchart` — one binary, no runtime dependencies.
+
+## The document
+
+One JSON, several backends. The same document renders as characters and as
+SVG through draw.
 
 ```json
 {
@@ -132,9 +97,6 @@ Install: `cargo install textchart` — one binary, no runtime dependencies.
 }
 ```
 
-`type` decides the shape. The data half is a restricted profile of draw's `?d=`
-payload; the extension half covers the shapes draw has no type for.
-
 | textchart | draw | note |
 |---|---|---|
 | `bar` | `bar` | the same |
@@ -143,44 +105,32 @@ payload; the extension half covers the shapes draw has no type for.
 | `dot` | `scatter` | the same |
 
 The other nine — `heatmap`, `pictogram`, `matrix`, `gantt`, `bullet`,
-`diverging`, `funnel`, `boxplot`, `quadrant` — have **no draw counterpart**.
-Characters are their only road out.
-
-The SVG URL is a plain transformation of the same document:
+`diverging`, `funnel`, `boxplot`, `quadrant` — have no draw counterpart.
+The SVG URL is a plain transformation of the document:
 `https://x-cmd.com/draw?type=<type>&d=<URL-encoded payload>`.
 
-**Lines**: `textchart line` is the [asciigraph](https://github.com/guptarohit/asciigraph)
-algorithm (MIT; the original is the JavaScript `asciichart`) ported into this
-backend — the output is character-for-character the original, and a test holds
-it there. **Do not hand-roll a line chart**, and do not install a second library
-for one picture.
+## The rules that change the output
 
-## The rules
-
-1. **The numbers stay.** A bar has no scale, so the exact value travels with it.
-2. **The data is one click away.** `--with-source` appends the document; the
-   draw URL is a plain transformation of it.
-3. **Colour is never the only encoding.** Every glyph set carries a legend; the
+1. **The numbers travel with the picture.** A bar has no scale, so the exact
+   value and the share sit beside it.
+2. **Colour is never the only encoding.** Every glyph set carries a legend; the
    state shapes carry a symbol as well as a shade.
-4. **Discrete data is not connected.** A scatter plot is dots.
-5. **A share too small to see is still a share.** A non-zero value gets a cell.
-6. **Wide characters count twice.** Measure display width, not character count.
-7. **Counting rules are fixed** — physical or logical lines, vendor in or out.
-8. **One chart answers one question.** Two units, two charts.
-9. **Draw the same fact once.** A table with a bar and a chart of the same thing
-   read as two different facts.
-10. **An entry without a fixed date is not drawn** — it would be made up.
-11. **A hosted URL is public.** Sensitive data gets rendered locally, never linked.
-12. **A hand-rolled line chart is uglier than the library, and less accurate.**
+3. **Discrete data is not connected.** A scatter plot is dots.
+4. **A share too small to see is still a share.** A non-zero value gets a cell.
+5. **One cell per glyph.** In a code block use block glyphs only
+   (`▁▂▃▄▅▆▇█  █░▒▓  │─├┤  ●  ·`); emoji is two cells wide, so it belongs in
+   a table cell — and it goes **last** (label, number, shape) so the columns
+   after it do not lean.
+6. **Chinese is two cells wide.** Measure display width, not character count.
+7. **Draw the same fact once.** A table with a bar and a chart of the same
+   thing read as two different facts.
+8. **An entry without a fixed date is not drawn** — it would be made up.
 
-Two more the backend keeps on its own: a heatmap's shades are one hue, light to
-dark, one cell wide everywhere, and **every glyph that appears is in the legend**
-(a cell at level 0 draws `·`, so the legend names `· 0`); a gantt task without a
-fixed date is skipped, and the output says how many it skipped.
+A heatmap's shades are one hue, light to dark, and **every glyph that appears
+is in the legend** (a cell at level 0 draws `·`, so the legend names `· 0`).
+A gantt task without a fixed date is skipped, and the output says how many.
 
-## Worked examples
-
-The backend's own output, so you can copy the shape and not the numbers.
+## Examples
 
 **A bar in a code block** — label, bar, value, share. The bar is 24 cells wide,
 the filled part is `round(value ÷ largest × 24)` cells (at least one for a
@@ -243,10 +193,12 @@ the target marker.
 测试行数 ███████████████▏█████░░░   12,841  target 10,192  max 15,000
 ```
 
-## Structure diagrams
-
-Not a data chart: no scale, no numbers, only shape and hierarchy. Box-drawing
-characters, one cell each, under 80 columns, no emoji inside a frame.
+**A structure diagram** — no scale, no numbers, only shape and hierarchy.
+Box-drawing characters, one cell each, under 80 columns, no emoji inside a
+frame. A tree indents two spaces per level (`└─` last, `├─` the rest); a matrix
+puts the verbs in the rows and the modules in the columns (`●` main, `○` key,
+`·` shared); a box takes the width of its longest word (Chinese counts as two)
+and leaves two cells between boxes so the arrow fits.
 
 ```text
 client ──▶ worker ──▶ origin
@@ -254,12 +206,9 @@ client ──▶ worker ──▶ origin
   └──────────┘
 ```
 
-A **tree** indents two spaces per level (`└─` last, `├─` the rest); a **matrix**
-puts the verbs in the rows and the modules in the columns, with `●` main, `○`
-key, `·` shared; a **box diagram** gives each box the width of its longest word
-(count Chinese as two) and leaves two cells between boxes so the arrow fits.
-
 ASCII needs no renderer and shows up everywhere; mermaid is prettier on GitHub
-and nowhere else. **Simple structure in ASCII, complex structure in mermaid** —
-do not switch to mermaid to look more professional, you lose the copy anywhere
-else.
+and nowhere else. Simple structure in ASCII, complex structure in mermaid.
+
+**Lines**: `textchart line` is the asciigraph algorithm (MIT) ported into this
+backend — the output is character-for-character the original. Do not hand-roll
+a line chart.

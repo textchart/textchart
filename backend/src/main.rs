@@ -81,16 +81,16 @@ FORMS AND THEIR DATA FLAGS
     stacked    --item LABEL=VALUE
     diverging  --item LABEL=VALUE
     funnel     --item LABEL=VALUE
-    pictogram  --item LABEL=VALUE            --unit N
+    pictogram  --item LABEL=VALUE             --unit N
     bullet     --item LABEL=VALUE,TARGET
     sparkline  --series NAME=V1,V2,…
-    line       --series NAME=V1,V2,…          --label NAME
+    line       --series NAME=V1,V2,…           --label NAME
     dot        --point X,Y
-    heatmap    --row LABEL=V1,V2,…            --levels N
+    heatmap    --row LABEL=V1,V2,…             --levels N
     matrix     --col NAME --row LABEL=STATE,STATE,…
-    gantt      --task LABEL=START,LEN         --scale NAME
+    gantt      --task LABEL=START,LEN          --scale NAME
     boxplot    --row LABEL=MIN,Q1,MED,Q3,MAX
-    quadrant   --item NAME=X,Y,VALUE          --group NAME
+    quadrant   --item NAME=X,Y,VALUE           --group NAME
 
 OPTIONS (every form)
     --mode block|emoji   block glyphs (safe in code blocks) or emoji (table cells)
