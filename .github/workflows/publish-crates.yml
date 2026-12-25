@@ -78,8 +78,15 @@ jobs:
       - name: Is this version already on crates.io?
         id: check
         run: |
-          if curl -s "https://crates.io/api/v1/crates/textchart/${{ needs.gate.outputs.version }}" | grep -q '"vers"'; then
+          # crates.io wants a User-Agent, and answers without one with an
+          # empty body — which used to look like "not published yet"
+          version="${{ needs.gate.outputs.version }}"
+          code=$(curl -s -A "textchart-publish (https://github.com/textchart/textchart)" \
+            -o /dev/null -w '%{http_code}' \
+            "https://crates.io/api/v1/crates/textchart/$version")
+          if [ "$code" = "200" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "$version is already on crates.io — nothing to publish"
           else
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
