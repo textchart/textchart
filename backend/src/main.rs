@@ -1,17 +1,21 @@
 //! `textchart` — render a data spec as characters.
 //!
-//!     textchart apply <spec.json>       the document says what to draw
-//!     textchart <form> [options]        the flags say what to draw
-//!     textchart validate <spec.json>
-//!     textchart kinds
+//! ```text
+//! textchart apply <spec.json>       the document says what to draw
+//! textchart <form> [options]        the flags say what to draw
+//! textchart validate <spec.json>
+//! textchart kinds
+//! ```
 //!
 //! Two paths, one renderer. `apply` reads a document; a form subcommand takes
 //! the data as flags, which is what a script wants — no file, no temporary
 //! directory. Every form has its own data flags, because every form has its
 //! own shape:
 //!
-//!     textchart bar      --item dev=10192 --item test=12841
-//!     textchart heatmap --row "12-17=0,1,2" --row "18-24=3,2,1"
+//! ```text
+//! textchart bar      --item dev=10192 --item test=12841
+//! textchart heatmap --row "12-17=0,1,2" --row "18-24=3,2,1"
+//! ```
 
 use std::io::Read;
 use std::process::ExitCode;

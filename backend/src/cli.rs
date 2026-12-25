@@ -2,17 +2,20 @@
 //!
 //! The CLI has two paths:
 //!
-//!     textchart apply <file>       the document says what to draw
-//!     textchart <form> [flags]      the flags say what to draw
+//! ```text
+//! textchart apply <file>       the document says what to draw
+//! textchart <form> [flags]      the flags say what to draw
+//! ```
 //!
 //! The second path is the one scripts use: no file, no temporary directory,
 //! just the data on the command line. Every form has its own data flags,
 //! because every form has its own shape:
 //!
-//!     textchart bar      --item dev=10192 --item test=12841
-//!     textchart heatmap --row "12-17=0,1,2" --row "18-24=3,2,1"
-//!     textchart gantt    --task "design=0,1" --scale W1 --scale W2
-//!
+//! ```text
+//! textchart bar      --item dev=10192 --item test=12841
+//! textchart heatmap --row "12-17=0,1,2" --row "18-24=3,2,1"
+//! textchart gantt    --task "design=0,1" --scale W1 --scale W2
+//! ```
 //! A value is split at the first `=`; what is left of it is split on commas.
 //! So a label may contain commas, and a value may contain them too — as long
 //! as the label comes first.
