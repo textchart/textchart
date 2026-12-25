@@ -11,46 +11,45 @@ metadata:
 and CI output cannot show SVG. Characters can: they need nothing loaded, they
 are just text.
 
-One document — `textchart/v1` — renders three ways: **characters** in a code
-block, **emoji** in a table cell, **SVG** through [draw](https://x-cmd.com/draw).
-The picture is never the data: the exact value, and a link to the document,
-travel with it.
+One document — `textchart/v1` — renders as characters, as emoji, or as SVG. The
+picture is never the data: the exact value travels with it.
 
 ## Decide before you draw
 
-1. **Who reads it** — a person, an agent, or both.
-2. **What the medium can render** — SVG, plain text, or a terminal only.
-3. **Pick the exit** — where SVG renders, use draw; where it cannot, use characters.
+**Three steps**: ① who reads it ② what the medium can render (SVG, plain text, a
+terminal only) ③ pick the exit — where SVG renders, use draw; where it cannot,
+use characters.
 
-Characters are **lossy**: nobody can get a number back out of a row of squares.
-So the number goes next to the picture, or the picture carries a link to the document.
-Three cases where characters are the wrong answer: dozens of rows (a table), a
-scale the reader will interrogate (SVG), anything interactive (SVG).
+Characters are **lossy**: nobody can get a number back out of a row of squares, so
+the number goes next to the picture. Three cases where characters are the wrong
+answer: dozens of rows (a table), a scale the reader will interrogate (SVG),
+anything interactive (SVG).
 
-## Three ways to draw, and the three costs of emoji
+## Four ways to draw, and the three costs of emoji
 
 | mode | where it goes | how |
 |---|---|---|
 | characters | terminal, log, diff, mail, CI | `textchart apply spec.json` (`--mode block`) |
 | emoji | table cells; release notes, issues | `textchart apply spec.json --mode emoji --cell` |
 | SVG | README, blog, anywhere GitHub renders | `https://x-cmd.com/draw?type=<type>&d=<payload>` |
+| structure | anywhere, no numbers | box-drawing characters — see [diagrams](references/diagrams.md) |
 
-Emoji costs: a glyph is **two cells wide** (and not consistently), so it only
-belongs in a table cell where the table does the aligning; the shape goes
-**last** (label, number, shape) or the columns after it lean; and colour
-becomes the only encoding, so it needs a legend.
+The same data reads all of them; what changes is the medium, not the numbers.
 
-**Data chart vs structure chart**: a data chart asks "how much" (needs a scale
-and exact values → textchart). A structure chart asks "who connects to whom"
-(needs only shape and hierarchy → box-drawing characters, no scale). Never mix
-the two in one picture. See [diagrams](references/diagrams.md).
+Emoji costs: a glyph is **two cells wide** (and not consistently), so it belongs in
+a table cell where the table does the aligning; the shape goes **last** (label,
+number, shape) or the columns after it lean; colour becomes the only encoding, so
+it needs a legend.
+
+**Data chart vs structure chart**: a data chart asks "how much" (needs a scale and
+exact values → textchart); a structure chart asks "who connects to whom" (needs
+only shape and hierarchy → box-drawing characters, no scale). Never mix the two in
+one picture. See [diagrams](references/diagrams.md).
 
 ## You do not need the CLI to draw
 
-**You can draw the chart yourself** — you have the rules, and the output is
-text. Read the form you need, pick the shape that fits the data, print the
-characters.
-
+**You can draw the chart yourself** — you have the rules, and the output is text.
+Read the form you need, pick the shape that fits the data, print the characters.
 The CLI is for the other case: the same chart every time, or numbers that come
 from a pipeline.
 
@@ -91,10 +90,11 @@ Install: `cargo install textchart` — one binary, no runtime dependencies.
 
 ## Where to go next
 
+- [examples](references/examples.md) — worked cases: the data, the exact output
 - [forms](references/forms.md) — the fourteen forms, picked by the shape of the data
 - [spec](references/spec.md) — the `textchart/v1` document, field by field
 - [diagrams](references/diagrams.md) — ASCII structure diagrams: trees, matrices, boxes
 - [practice](references/practice.md) — where the chart goes: terminal, CI, release notes, issue, README
 
-The same rules written for people: <https://textchart.github.io>
-The repository: <https://github.com/textchart/textchart>
+The rules written for people: <https://textchart.github.io> · the repository:
+<https://github.com/textchart/textchart>

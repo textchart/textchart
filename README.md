@@ -52,6 +52,20 @@ What matters:
 Data: <the numbers>
 ```
 
+## The ways it shows up
+
+| where it goes | what it can render | what to put |
+|---|---|---|
+| terminal, log, git diff, CI output | nothing at all | **characters** — block glyphs, one cell each |
+| a table cell: an issue, release notes, a PR | emoji | **emoji** — the shape alone, the numbers in their own columns |
+| README, blog, anywhere GitHub renders | SVG + tables | **table + character bar**, or SVG through draw |
+| any structure: who connects to whom | box-drawing characters | **characters** — no scale, no numbers |
+
+The same data reads all of them; what changes is the medium, not the numbers.
+The flags that switch: `--mode block|emoji`, `--cell` (the shape alone, for a
+table cell), `--mini` (the shape alone, no numbers, no legend), `--with-source`
+(the chart and the data it came from).
+
 ## Using the CLI anyway
 
 ```console
@@ -247,7 +261,7 @@ $ textchart apply demos/ci-duration.json
 周三 ····░▓██▓▓▓████▓▒▒░░····
 周四 ····░▒▓██▓▓▓██▓▓▒▒░░····
 周五 ·····▒▓███▓▒▓██▓▒░░░····
-legend: ░ 1 · ▒ 2 · ▓ 3 · █ 4
+legend: · 0 · ░ 1 · ▒ 2 · ▓ 3 · █ 4
 </code></pre>
 Emoji version:
 
@@ -256,7 +270,7 @@ Emoji version:
 周三 ⬜⬜⬜⬜🟦🟨🟧🟧🟨🟨🟨🟧🟧🟧🟧🟨🟩🟩🟦🟦⬜⬜⬜⬜
 周四 ⬜⬜⬜⬜🟦🟩🟨🟧🟧🟨🟨🟨🟧🟧🟨🟨🟩🟩🟦🟦⬜⬜⬜⬜
 周五 ⬜⬜⬜⬜⬜🟩🟨🟧🟧🟧🟨🟩🟨🟧🟧🟨🟩🟦🟦🟦⬜⬜⬜⬜
-legend: 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
+legend: ⬜ 0 · 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
 </code></pre>
 
 #### `pictogram` —— Pictogram

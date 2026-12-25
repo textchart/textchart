@@ -276,3 +276,19 @@ fn a_wide_label_does_not_get_a_gap_in_the_middle() {
     assert!(label.contains("热力网格"), "a wide character takes two cells:\n{out}");
     assert!(!label.contains("热 力"), "no space inside a word:\n{out}");
 }
+
+#[test]
+fn a_heatmap_legend_names_every_glyph_it_uses() {
+    // a cell at level 0 draws the dimmest glyph, so the legend has to name it
+    let out = draw(
+        r#"{"type":"heatmap","levels":4,"rows":[{"label":"a","values":[0,1]},{"label":"b","values":[2,3]}]}"#,
+    );
+    assert!(out.contains("· 0"), "{out}");
+    assert!(out.contains("░ 1"), "{out}");
+
+    // and when nothing is at zero, the legend stays as it was
+    let out = draw(
+        r#"{"type":"heatmap","levels":4,"rows":[{"label":"a","values":[1,2]}]}"#,
+    );
+    assert!(!out.contains("· 0"), "{out}");
+}

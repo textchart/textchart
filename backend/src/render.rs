@@ -426,6 +426,23 @@ fn render_heatmap(spec: &Spec, opts: &Options) -> String {
     }
     if opts.legend {
         let mut legend = Vec::new();
+        // a cell at level 0 draws the dimmest glyph, so the legend has to
+        // name it — a glyph without a legend is a glyph nobody can read
+        let has_zero = rows.iter().any(|r| {
+            r.values
+                .as_ref()
+                .map(|vs| vs.iter().any(|v| v.round().max(0.0) < 1.0))
+                .unwrap_or(false)
+        });
+        if has_zero {
+            legend.push(format!(
+                "{} 0",
+                match opts.mode {
+                    Mode::Block => heat_glyph(0.0, levels),
+                    Mode::Emoji => heat_emoji(0.0, levels),
+                }
+            ));
+        }
         for l in 1..=levels {
             legend.push(format!(
                 "{} {}",
