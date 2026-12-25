@@ -113,10 +113,15 @@ A tag cuts a release: `git tag v0.5.0 && git push --tags`. Two workflows watch
 the tag, and both refuse to publish anything the tests or the version do not
 agree with:
 
-| workflow | what it does |
-|---|---|
-| `publish-crates.yml` | publishes the crate to [crates.io](https://crates.io/crates/textchart) — trusted publishing (OIDC), no token in this repository |
-| `publish-nuget.yml` | builds the binaries for the four platforms, packs them as a NuGet tool package, and cuts the GitHub release with the tarballs and the nupkg |
+One workflow, `publish.yml`, does all of it:
+
+- publishes the crate to [crates.io](https://crates.io/crates/textchart);
+- builds the binaries for the four platforms and packs them as a NuGet tool
+  package;
+- cuts the GitHub release with the tarballs and the nupkg.
+
+Both registries publish by trusted publishing (OIDC), so there is no token in
+this repository.
 
 ## The backend
 

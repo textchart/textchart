@@ -1,11 +1,19 @@
-name: publish-nuget
+name: publish
 
-# One tag cuts one release: the tag says the version, the workflow refuses to
+# One tag cuts one release. The tag says the version, the workflow refuses to
 # publish anything the tests or the version do not agree with.
 #
-# The crate goes to crates.io from `publish-crates.yml` (trusted publishing, no
-# token). This workflow puts the binaries on NuGet as a tool package (so a
-# .NET user can install the CLI from there) and cuts the GitHub release.
+# The crate goes to crates.io and the binaries go to NuGet as a tool package
+# (so a .NET user can install the CLI from there), and the GitHub release
+# carries the tarballs and the nupkg.
+#
+# Both package registries publish by trusted publishing (OIDC), so there is no
+# token in this repository:
+#
+#   crates.io  owner textchart, id pattern textchart, repo textchart/textchart,
+#              workflow publish.yml
+#   nuget.org  owner textchart, id pattern textchart, repo textchart/textchart,
+#              workflow publish.yml
 
 on:
   push:
@@ -179,7 +187,7 @@ jobs:
 
       # NuGet publishing goes through the trusted publisher on nuget.org (owner,
       # id pattern "textchart", repo textchart/textchart, workflow
-      # publish-nuget.yml). The login action turns the OIDC token into a
+      # publish.yml). The login action turns the OIDC token into a
       # credential `dotnet nuget push` can use.
       # A secret cannot be named in an `if:` — so the API key path reads it
       # from the environment and decides there.
@@ -211,7 +219,7 @@ jobs:
             exit 0
           fi
           echo "the package is built, but publishing needs a credential:" >&2
-          echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish-nuget.yml)" >&2
+          echo "  - a trusted publisher on nuget.org (owner, id pattern textchart, repo textchart/textchart, workflow publish.yml)" >&2
           echo "  - or the NUGET_API_KEY secret" >&2
 
   release:
@@ -252,3 +260,39 @@ jobs:
             exit 0
           fi
           gh release create "$TAG" dist/* --title "textchart $VERSION" --notes-file notes.md
+
+  crates:
+    name: crates.io
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Is this version already on crates.io?
+        id: check
+        run: |
+          # crates.io wants a User-Agent, and answers without one with an
+          # empty body — which used to look like "not published yet"
+          version="${{ needs.gate.outputs.version }}"
+          code=$(curl -s -A "textchart-publish (https://github.com/textchart/textchart)" \
+            -o /dev/null -w '%{http_code}' \
+            "https://crates.io/api/v1/crates/textchart/$version")
+          if [ "$code" = "200" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "$version is already on crates.io — nothing to publish"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # the action only hands out a token — publishing is the next step
+      - name: Get a crates.io token
+        id: auth
+        if: steps.check.outputs.published != 'true'
+        uses: rust-lang/crates-io-auth-action@v1
+
+      - name: Publish
+        if: steps.check.outputs.published != 'true'
+        working-directory: backend
+        run: cargo publish --token ${{ steps.auth.outputs.token }}
