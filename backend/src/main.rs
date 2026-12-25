@@ -128,6 +128,7 @@ fn apply_cmd(args: &[String]) -> ExitCode {
     let mut width_given = false;
     let mut title: Option<String> = None;
     let mut kind: Option<String> = None;
+    let mut max: Option<f64> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -174,6 +175,17 @@ fn apply_cmd(args: &[String]) -> ExitCode {
                 i += 1;
                 kind = args.get(i).cloned();
             }
+            "--max" => {
+                i += 1;
+                let v = args.get(i).cloned().unwrap_or_default();
+                match v.parse::<f64>() {
+                    Ok(n) => max = Some(n),
+                    Err(_) => {
+                        eprintln!("--max needs a number, got {v:?}");
+                        return ExitCode::FAILURE;
+                    }
+                }
+            }
             "--no-legend" => opts.legend = false,
             "--cell" => opts.cell = true,
             "--mini" => opts.mini = true,
@@ -217,6 +229,9 @@ fn apply_cmd(args: &[String]) -> ExitCode {
     };
     if let Some(t) = title {
         spec.title = Some(t);
+    }
+    if let Some(m) = max {
+        spec.max = Some(m);
     }
     if let Some(k) = kind {
         if !textchart::KINDS.contains(&k.as_str()) {
