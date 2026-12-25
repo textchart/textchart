@@ -53,6 +53,13 @@ jobs:
       - name: Tests
         run: cargo test --locked --manifest-path backend/Cargo.toml
 
+      # the smoke script exercises the installed binary: every form, every
+      # flag, and every example document against its committed snapshot
+      - name: The smoke test
+        run: |
+          cargo build --release --locked --manifest-path backend/Cargo.toml
+          BIN="$PWD/backend/target/release/textchart" REPO="$PWD" ./scripts/smoke.sh
+
       - name: The capability section in the README must be current
         run: |
           node scripts/gen-readme.mjs
