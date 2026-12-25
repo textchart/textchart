@@ -3,7 +3,7 @@
 The document wants: `data`
 
 ```console
-$ textchart bar demos/repo-langs.json
+$ textchart apply demos/repo-langs.json
 ```
 
 <pre class="chart"><code>Go         █████████████░░░░░░░░░░░     18,420   55.7%
@@ -26,7 +26,7 @@ docs              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 The document wants: `data`
 
 ```console
-$ textchart stacked demos/repo-langs-share.json
+$ textchart apply demos/repo-langs-share.json
 ```
 
 <pre class="chart"><code>█████████████▓▓▓▓▓▓▓▒▒░▉
@@ -43,7 +43,7 @@ legend: 🟦 Go 55.7% 18,420 · 🟩 TypeScript 28.2% 9,310 · 🟨 Shell 8.3% 2
 The document wants: `series`
 
 ```console
-$ textchart sparkline demos/test-duration.json
+$ textchart apply demos/test-duration.json
 ```
 
 <pre class="chart"><code>join     ▁▃▂▅▃▆▄▇▆█          5  [4.1 – 5]
@@ -58,7 +58,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `series`
 
 ```console
-$ textchart line demos/tun-latency.json
+$ textchart apply demos/tun-latency.json
 ```
 
 <pre class="chart"><code> 8.34 ┤                  ╭─────────╮
@@ -74,7 +74,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `points`
 
 ```console
-$ textchart dot demos/review-scatter.json
+$ textchart apply demos/review-scatter.json
 ```
 
 <pre class="chart"><code>     900│                       ●
@@ -95,7 +95,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `rows`
 
 ```console
-$ textchart heatmap demos/ci-duration.json
+$ textchart apply demos/ci-duration.json
 ```
 
 <pre class="chart"><code>周一 ·····░▒▓▓███▓▓██▓▒▒░░···
@@ -120,7 +120,7 @@ legend: 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
 The document wants: `rows`
 
 ```console
-$ textchart pictogram demos/weekly-commits.json
+$ textchart apply demos/weekly-commits.json
 ```
 
 <pre class="chart"><code>周一 ███         34
@@ -149,7 +149,7 @@ legend: 1 🟩 = 10
 The document wants: `rows` + `cols` + `cells`
 
 ```console
-$ textchart matrix demos/support-matrix.json
+$ textchart apply demos/support-matrix.json
 ```
 
 <pre class="chart"><code>           linux  darwin windows
@@ -174,7 +174,7 @@ legend: ✅ ok · ⚠️ warn · ❌ no
 The document wants: `tasks` + `scale`
 
 ```console
-$ textchart gantt demos/release-plan.json
+$ textchart apply demos/release-plan.json
 ```
 
 <pre class="chart"><code>           W1  W2  W3  W4  W5  
@@ -201,7 +201,7 @@ skipped 1 entry without a fixed date
 The document wants: `rows`
 
 ```console
-$ textchart bullet demos/coverage-budget.json
+$ textchart apply demos/coverage-budget.json
 ```
 
 <pre class="chart"><code>internal/conn    █████████████████████▏█░       94  target 90  max 100
@@ -222,7 +222,7 @@ cmd                    42  target 70  max 100 🟦🟦🟦🟦🟦▏⬜⬜⬜�
 The document wants: `data`
 
 ```console
-$ textchart diverging demos/pr-diff.json
+$ textchart apply demos/pr-diff.json
 ```
 
 <pre class="chart"><code>internal/session.go              │████████████      412
@@ -247,7 +247,7 @@ dist/stats.sh              21 ⬜⬜⬜⬜⬜⬜│🟦⬜⬜⬜⬜⬜
 The document wants: `data`
 
 ```console
-$ textchart funnel demos/release-stages.json
+$ textchart apply demos/release-stages.json
 ```
 
 <pre class="chart"><code>合并到 main ████████████████████████    100%
@@ -270,7 +270,7 @@ Emoji version:
 The document wants: `rows`
 
 ```console
-$ textchart boxplot demos/bench-latency.json
+$ textchart apply demos/bench-latency.json
 ```
 
 <pre class="chart"><code>/api/list   ├──██▮████─────────────┤  min 12  q1 34  med 58  q3 91  max 210
@@ -285,7 +285,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `items`
 
 ```console
-$ textchart quadrant demos/quadrant.json
+$ textchart apply demos/quadrant.json
 ```
 
 <pre class="chart"><code>  热力网格 可达性矩阵 状态矩阵

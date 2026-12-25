@@ -43,7 +43,7 @@ Anything a backend does not know is an error, not a shrug:
 $ textchart validate spec.json
 ok: spec.json is a valid textchart/v1 (bar)
 
-$ textchart render spec.json
+$ textchart apply spec.json
 unknown type "nope" — this backend draws: bar, stacked, sparkline, dot, heatmap, pictogram, matrix, gantt, bullet, diverging, funnel, boxplot
 ```
 
@@ -159,7 +159,7 @@ ignores that is a chart that leans.
 1. **The numbers stay.** A bar has no scale, so the exact value travels with
    it. A sparkline shows a shape, so the last value and the range travel with
    it.
-2. **The data is one click away.** `textchart render spec.json --with-source`
+2. **The data is one click away.** `textchart apply spec.json --with-source`
    appends the source document, and the draw URL for the same document is a
    plain transformation of it.
 3. **Colour is never the only encoding.** Every glyph set comes with a legend,
@@ -180,22 +180,38 @@ ignores that is a chart that leans.
 ## The CLI
 
 ```console
-$ textchart bar demos/gonet-code-stats.json
+$ textchart apply demos/gonet-code-stats.json
 开发 ███████████████████░░░░░     10,192   42.9%
 测试 ████████████████████████     12,841   54.1%
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
 
-$ textchart render demos/gonet-code-stats.json --mode emoji
-$ textchart render demos/gonet-code-stats.json --mode emoji --cell   # just the bar, for a table cell
-$ textchart render demos/gonet-code-stats.json --mini               # the shape only: no numbers, no legend
-$ textchart render demos/gonet-code-stats.json --with-source         # the chart and the document
+$ textchart apply demos/gonet-code-stats.json --mode emoji
+$ textchart apply demos/gonet-code-stats.json --mode emoji --cell   # just the bar, for a table cell
+$ textchart apply demos/gonet-code-stats.json --mini               # the shape only: no numbers, no legend
+$ textchart apply demos/gonet-code-stats.json --with-source         # the chart and the document
+$ textchart apply demos/gonet-code-stats.json --type line           # another shape, from the same document
 $ textchart validate demos/gonet-code-stats.json
 $ textchart kinds
 ```
 
+The same document, without a file — this is the path a script takes:
+
+```console
+$ textchart bar --item dev=10192 --item test=12841
+$ textchart heatmap --row "12-17=0,1,2" --row "18-24=3,2,1" --levels 4
+$ textchart gantt --task "design=0,1" --scale W1 --scale W2
+```
+
+Every form has its own data flags, because every form has its own shape.
+
 `--cell` prints the bar glyphs and nothing else, so the label and the numbers
 can sit in their own table columns — which is the "bar inside a table" form
 the whole site is built around.
+
+A form subcommand takes the data as flags instead of a file, which is what a
+script wants — no temporary document. The data flags differ per form
+(`--item`, `--row`, `--series`, `--point`, `--task`); `textchart <form> --help`
+lists them.
 
 `--mini` prints the shape and nothing else: no value columns, no legend. It is
 what an index of forms wants — the numbers belong to the section below, not to

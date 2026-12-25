@@ -1,8 +1,23 @@
 # The fourteen forms
 
-**The subcommand says which shape to draw; the document says what to draw.**
-`textchart bar spec.json` forces the bar shape; `textchart render spec.json`
-draws the shape named in the document's `type`.
+**The document says what to draw; the subcommand says how to pass it.**
+`textchart apply spec.json` draws the shape named in the document's `type`,
+`textchart apply --type bar spec.json` forces another shape.
+A form subcommand takes the data as flags instead of a file — that is the path
+a script takes:
+
+| form | data flags |
+|---|---|
+| `bar` `stacked` `diverging` `funnel` | `--item LABEL=VALUE` |
+| `pictogram` | `--item LABEL=VALUE` `--unit N` |
+| `bullet` | `--item LABEL=VALUE,TARGET` |
+| `sparkline` `line` | `--series NAME=V1,V2,…` `--label NAME` |
+| `dot` | `--point X,Y` |
+| `heatmap` | `--row LABEL=V1,V2,…` `--levels N` |
+| `matrix` | `--col NAME` `--row LABEL=STATE,STATE,…` |
+| `gantt` | `--task LABEL=START,LEN` `--scale NAME` |
+| `boxplot` | `--row LABEL=MIN,Q1,MED,Q3,MAX` |
+| `quadrant` | `--item NAME=X,Y,VALUE` `--group NAME` |
 
 | subcommand | the data is | the document wants | do not use it when |
 |---|---|---|---|
@@ -47,7 +62,7 @@ cell carry the proportion**. The cell holds the shape only; label and numbers
 have their own columns.
 
 ```console
-$ textchart render spec.json --mode emoji --cell
+$ textchart apply spec.json --mode emoji --cell
 🟦🟦🟦🟦🟦🟦⬜⬜
 ```
 

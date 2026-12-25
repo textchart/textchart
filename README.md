@@ -1,14 +1,81 @@
 # textchart
 
-The character backend for **textchart** — drawing charts with characters, for
-the places with no renderer: terminals, logs, git diffs, plain-text mail, CI
-output.
+**Data visualization that survives in plain text.** Terminals, logs, git diffs,
+plain-text mail and CI output have no renderer — SVG never arrives there.
+Characters do: they need nothing loaded, they are just text.
 
 - https://textchart.github.io — the site
 - [`spec/`](https://github.com/textchart/textchart/blob/main/spec/) — the spec: `textchart/v1`, one JSON document, several backends
 - [`backend/`](https://github.com/textchart/textchart/blob/main/backend/) — the character backend (Rust): a spec in, characters out
 - [`demos/`](https://github.com/textchart/textchart/blob/main/demos/) — example documents, and the rendered output
 - [`skills/`](https://github.com/textchart/textchart/tree/main/skills) — the skill for agents, named after the project; mirrored at [textchart.github.io/skills](https://textchart.github.io/skills/)
+
+## You do not need the CLI
+
+**Most of the time an agent can draw the chart itself.** It reads the rules —
+this README, or the [skill](https://textchart.github.io/skills/textchart/) —
+picks the form that fits the data, and prints the characters. That is the point
+of the project: the output is text, so an agent can produce it without
+anything installed.
+
+The CLI is for the other half of the job:
+
+- **the same chart every time** — the output does not drift with the model;
+- **the numbers come from a pipeline** — a CI job, a release script, a cron
+  job: the data is not retyped into a prompt, it is piped in;
+- **the document is the unit of work** — one JSON file that several backends
+  read: characters here, SVG through [draw](https://x-cmd.com/draw).
+
+## The prompt to copy
+
+Hand this to the agent that has the numbers:
+
+```text
+Draw this data as a character chart. The rules are in
+https://textchart.github.io/skills/textchart/ — read them first.
+
+What matters:
+- pick the form by the shape of the data: a ranking → bar, a whole → stacked,
+  a series over time → sparkline or line, a relation → dot, a two-dimensional
+  spread → heatmap, a count → pictogram, who supports what → matrix, a plan →
+  gantt, a value against a target → bullet, a signed change → diverging,
+  stages → funnel, a spread → boxplot, two measures → quadrant;
+- the exact values travel next to the picture — a bar has no scale, so the
+  number has to be there;
+- colour is never the only encoding — every legend, every symbol;
+- emoji only inside a table cell; in a code block use one-cell glyphs only
+  (▁▂▃▄▅▆▇█  █░▒▓  │─├┤  ●  ·);
+- CJK is two cells wide — measure display width, not character count;
+- discrete data is not connected;
+- one chart answers one question — two units, two charts.
+
+Data: <the numbers>
+```
+
+## Using the CLI anyway
+
+```console
+$ cargo install textchart
+$ textchart bar --item dev=10192 --item test=12841      # flags, no file
+$ textchart apply demos/gonet-code-stats.json             # a document
+```
+
+`apply` draws the document — its `type` says which shape. A form subcommand
+takes the data as flags, which is what a script wants. Every form has its own
+data flags:
+
+| form | flags |
+|---|---|
+| `bar` `stacked` `diverging` `funnel` | `--item LABEL=VALUE` |
+| `pictogram` | `--item LABEL=VALUE` `--unit N` |
+| `bullet` | `--item LABEL=VALUE,TARGET` |
+| `sparkline` `line` | `--series NAME=V1,V2,…` `--label NAME` |
+| `dot` | `--point X,Y` |
+| `heatmap` | `--row LABEL=V1,V2,…` `--levels N` |
+| `matrix` | `--col NAME` `--row LABEL=STATE,STATE,…` |
+| `gantt` | `--task LABEL=START,LEN` `--scale NAME` |
+| `boxplot` | `--row LABEL=MIN,Q1,MED,Q3,MAX` |
+| `quadrant` | `--item NAME=X,Y,VALUE` `--group NAME` |
 
 ## The repositories
 
@@ -40,7 +107,7 @@ characters out, one binary, no runtime dependencies.
 
 ```console
 $ cargo install textchart
-$ textchart bar demos/gonet-code-stats.json
+$ textchart apply demos/gonet-code-stats.json
 开发 ███████████████████░░░░░     10,192   42.9%
 测试 ████████████████████████     12,841   54.1%
 构建 █░░░░░░░░░░░░░░░░░░░░░░░        697    2.9%
@@ -48,7 +115,8 @@ $ textchart bar demos/gonet-code-stats.json
 
 Every form has its own subcommand — `bar`, `stacked`, `sparkline`, `line`,
 `dot`, `heatmap`, `pictogram`, `matrix`, `gantt`, `bullet`, `diverging`,
-`funnel`, `boxplot` — and `render` draws the shape the document asks for.
+`funnel`, `boxplot`, `quadrant` — and `apply` draws the shape the document
+asks for (`--type` draws another one).
 
 `--mode emoji` swaps the block glyphs for emoji (for table cells), `--cell`
 prints the bar alone, `--mini` prints the shape alone, `--with-source`
@@ -66,10 +134,11 @@ runtime dependencies.
 
 ```console
 $ cargo install textchart
-$ textchart bar --mode emoji demos/gonet-code-stats.json
+$ textchart apply demos/gonet-code-stats.json
+$ textchart bar --item dev=10192 --item test=12841
 ```
 
-The layout is the one git, docker and go use: the subcommand first, then the flags, then the file to draw.
+Two paths: `apply` draws a document — its `type` says which shape. A form subcommand takes the data as flags, which is what a script wants: no file, no temporary directory. Every form has its own data flags; the table above lists them.
 
 ### The forms
 
@@ -78,7 +147,7 @@ The layout is the one git, docker and go use: the subcommand first, then the fla
 The document wants: `data`
 
 ```console
-$ textchart bar demos/repo-langs.json
+$ textchart apply demos/repo-langs.json
 ```
 
 <pre class="chart"><code>Go         █████████████░░░░░░░░░░░     18,420   55.7%
@@ -101,7 +170,7 @@ docs              980      3% 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 The document wants: `data`
 
 ```console
-$ textchart stacked demos/repo-langs-share.json
+$ textchart apply demos/repo-langs-share.json
 ```
 
 <pre class="chart"><code>█████████████▓▓▓▓▓▓▓▒▒░▉
@@ -118,7 +187,7 @@ legend: 🟦 Go 55.7% 18,420 · 🟩 TypeScript 28.2% 9,310 · 🟨 Shell 8.3% 2
 The document wants: `series`
 
 ```console
-$ textchart sparkline demos/test-duration.json
+$ textchart apply demos/test-duration.json
 ```
 
 <pre class="chart"><code>join     ▁▃▂▅▃▆▄▇▆█          5  [4.1 – 5]
@@ -133,7 +202,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `series`
 
 ```console
-$ textchart line demos/tun-latency.json
+$ textchart apply demos/tun-latency.json
 ```
 
 <pre class="chart"><code> 8.34 ┤                  ╭─────────╮
@@ -149,7 +218,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `points`
 
 ```console
-$ textchart dot demos/review-scatter.json
+$ textchart apply demos/review-scatter.json
 ```
 
 <pre class="chart"><code>     900│                       ●
@@ -170,7 +239,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `rows`
 
 ```console
-$ textchart heatmap demos/ci-duration.json
+$ textchart apply demos/ci-duration.json
 ```
 
 <pre class="chart"><code>周一 ·····░▒▓▓███▓▓██▓▒▒░░···
@@ -195,7 +264,7 @@ legend: 🟦 1 · 🟩 2 · 🟨 3 · 🟧 4
 The document wants: `rows`
 
 ```console
-$ textchart pictogram demos/weekly-commits.json
+$ textchart apply demos/weekly-commits.json
 ```
 
 <pre class="chart"><code>周一 ███         34
@@ -224,7 +293,7 @@ legend: 1 🟩 = 10
 The document wants: `rows` + `cols` + `cells`
 
 ```console
-$ textchart matrix demos/support-matrix.json
+$ textchart apply demos/support-matrix.json
 ```
 
 <pre class="chart"><code>           linux  darwin windows
@@ -249,7 +318,7 @@ legend: ✅ ok · ⚠️ warn · ❌ no
 The document wants: `tasks` + `scale`
 
 ```console
-$ textchart gantt demos/release-plan.json
+$ textchart apply demos/release-plan.json
 ```
 
 <pre class="chart"><code>           W1  W2  W3  W4  W5  
@@ -276,7 +345,7 @@ skipped 1 entry without a fixed date
 The document wants: `rows`
 
 ```console
-$ textchart bullet demos/coverage-budget.json
+$ textchart apply demos/coverage-budget.json
 ```
 
 <pre class="chart"><code>internal/conn    █████████████████████▏█░       94  target 90  max 100
@@ -297,7 +366,7 @@ cmd                    42  target 70  max 100 🟦🟦🟦🟦🟦▏⬜⬜⬜�
 The document wants: `data`
 
 ```console
-$ textchart diverging demos/pr-diff.json
+$ textchart apply demos/pr-diff.json
 ```
 
 <pre class="chart"><code>internal/session.go              │████████████      412
@@ -322,7 +391,7 @@ dist/stats.sh              21 ⬜⬜⬜⬜⬜⬜│🟦⬜⬜⬜⬜⬜
 The document wants: `data`
 
 ```console
-$ textchart funnel demos/release-stages.json
+$ textchart apply demos/release-stages.json
 ```
 
 <pre class="chart"><code>合并到 main ████████████████████████    100%
@@ -345,7 +414,7 @@ Emoji version:
 The document wants: `rows`
 
 ```console
-$ textchart boxplot demos/bench-latency.json
+$ textchart apply demos/bench-latency.json
 ```
 
 <pre class="chart"><code>/api/list   ├──██▮████─────────────┤  min 12  q1 34  med 58  q3 91  max 210
@@ -360,7 +429,7 @@ The emoji version is the same — this shape is carried by height or by box draw
 The document wants: `items`
 
 ```console
-$ textchart quadrant demos/quadrant.json
+$ textchart apply demos/quadrant.json
 ```
 
 <pre class="chart"><code>  热力网格 可达性矩阵 状态矩阵
@@ -406,14 +475,16 @@ Emoji version:
 | `--mini` | the shape only: no value columns, no legend |
 | `--with-source` | the chart and the document it came from |
 | `--no-legend` | leave the legend out |
+| `--title TEXT` | the caption |
+| `--max N` | the upper bound of the value axis |
 
 ```console
-$ textchart bar --mode emoji   demos/gonet-code-stats.json  # emoji glyphs
-$ textchart bar --cell        demos/gonet-code-stats.json  # the bar alone
-$ textchart bar --mini        demos/gonet-code-stats.json  # the shape alone
-$ textchart bar --with-source demos/gonet-code-stats.json  # the chart and the data
-$ textchart line --width 60 --height 10 demos/tun-latency.json
-$ textchart render demos/gonet-code-stats.json             # the shape in the document
+$ textchart apply --mode emoji   demos/gonet-code-stats.json  # emoji glyphs
+$ textchart apply --cell        demos/gonet-code-stats.json  # the bar alone
+$ textchart apply --mini        demos/gonet-code-stats.json  # the shape alone
+$ textchart apply --with-source demos/gonet-code-stats.json  # the chart and the data
+$ textchart line --series "tun=4.1,4.6,5.0,4.2" --width 60 --height 10
+$ textchart apply demos/gonet-code-stats.json             # the shape in the document
 $ textchart validate demos/gonet-code-stats.json
 $ textchart kinds
 ```
@@ -430,7 +501,7 @@ $ textchart kinds
 | it says | why |
 |---|---|
 | `unknown type "heatmap"` | it lists the types it can draw |
-| `the document has no "type"` | name the shape, or use a subcommand |
+| `the document has no "type"` | name the shape — the document's `type`, or a form subcommand |
 | `heatmap levels must be 1..=4` | two levels sharing a glyph is a lie |
 | `quadrant needs "items"` | it names the field it needs |
 

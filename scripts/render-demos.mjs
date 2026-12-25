@@ -42,22 +42,22 @@ const specs = readdirSync(DEMOS)
 let count = 0;
 for (const file of specs) {
   const name = file.replace(/\.json$/, '');
-  const out = execFileSync(bin, ['render', join(DEMOS, file)], { encoding: 'utf8' });
+  const out = execFileSync(bin, ['apply', join(DEMOS, file)], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.txt`), out.trimEnd() + '\n');
   // the shape alone, for the gallery: no value columns, no legend
-  const mini = execFileSync(bin, ['render', join(DEMOS, file), '--mini'], { encoding: 'utf8' });
+  const mini = execFileSync(bin, ['apply', join(DEMOS, file), '--mini'], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.mini.txt`), mini.trimEnd() + '\n');
   // the same chart drawn with emoji
-  const emoji = execFileSync(bin, ['render', join(DEMOS, file), '--mode', 'emoji'], { encoding: 'utf8' });
+  const emoji = execFileSync(bin, ['apply', join(DEMOS, file), '--mode', 'emoji'], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.emoji.txt`), emoji.trimEnd() + '\n');
   // the bar alone, for a table cell that has its own columns
-  const cell = execFileSync(bin, ['render', join(DEMOS, file), '--mode', 'emoji', '--cell'], { encoding: 'utf8' });
+  const cell = execFileSync(bin, ['apply', join(DEMOS, file), '--mode', 'emoji', '--cell'], { encoding: 'utf8' });
   writeFileSync(join(OUT, `${name}.cell.txt`), cell.trimEnd() + '\n');
   // the same series as a line chart — the backend draws it, with the
   // asciigraph algorithm ported into it
   const spec = JSON.parse(readFileSync(join(DEMOS, file), 'utf8'));
   if (spec.series?.length) {
-    const line = execFileSync(bin, ['line', join(DEMOS, file)], { encoding: 'utf8' });
+    const line = execFileSync(bin, ['apply', join(DEMOS, file), '--type', 'line'], { encoding: 'utf8' });
     writeFileSync(join(OUT, `${name}.line.txt`), line.trimEnd() + '\n');
   }
   count += 1;
@@ -103,8 +103,8 @@ for (const [form, nameZh, nameEn, fields] of FORMS) {
   hits.sort((a, b) => weight(b.spec) - weight(a.spec) || a.file.localeCompare(b.file));
   const demo = hits[0];
   const path = `demos/${demo.file}`;
-  const plain = execFileSync(bin, [form, join(DEMOS, demo.file)], { encoding: 'utf8' }).trimEnd();
-  const emoji = execFileSync(bin, [form, join(DEMOS, demo.file), '--mode', 'emoji'], {
+  const plain = execFileSync(bin, ['apply', join(DEMOS, demo.file)], { encoding: 'utf8' }).trimEnd();
+  const emoji = execFileSync(bin, ['apply', join(DEMOS, demo.file), '--mode', 'emoji'], {
     encoding: 'utf8',
   }).trimEnd();
   // the command is highlighted; the output is plain text — a chart is not
@@ -113,7 +113,7 @@ for (const [form, nameZh, nameEn, fields] of FORMS) {
     `#### \`${form}\` —— ${name}\n\n` +
       `${doc}\n\n` +
       '```console\n' +
-      `$ textchart ${form} ${path}\n` +
+      `$ textchart apply ${path}\n` +
       '```\n\n' +
       `<pre class="chart"><code>${plain}\n</code></pre>\n`;
   const emojiBlock = (label, same) =>

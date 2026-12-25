@@ -22,7 +22,7 @@ Anything the backend does not know is an error, not a shrug:
 $ textchart validate spec.json
 ok: spec.json is a valid textchart/v1 (bar)
 
-$ textchart render spec.json
+$ textchart apply spec.json
 unknown type "nope" — this backend draws: bar, stacked, sparkline, dot, heatmap, pictogram, matrix, gantt, bullet, diverging, funnel, boxplot
 ```
 

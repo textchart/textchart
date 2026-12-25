@@ -23,16 +23,16 @@ travel with it.
 3. **Pick the exit** — where SVG renders, use draw; where it cannot, use characters.
 
 Characters are **lossy**: nobody can get a number back out of a row of squares.
-So the number goes next to the picture, or the picture carries a link to the
-document. Three cases where characters are the wrong answer: dozens of rows
-(a table), a scale the reader will interrogate (SVG), anything interactive (SVG).
+So the number goes next to the picture, or the picture carries a link to the document.
+Three cases where characters are the wrong answer: dozens of rows (a table), a
+scale the reader will interrogate (SVG), anything interactive (SVG).
 
 ## Three ways to draw, and the three costs of emoji
 
 | mode | where it goes | how |
 |---|---|---|
-| characters | terminal, log, diff, mail, CI | `textchart bar spec.json` (`--mode block`) |
-| emoji | table cells; release notes, issues | `textchart bar spec.json --mode emoji --cell` |
+| characters | terminal, log, diff, mail, CI | `textchart apply spec.json` (`--mode block`) |
+| emoji | table cells; release notes, issues | `textchart apply spec.json --mode emoji --cell` |
 | SVG | README, blog, anywhere GitHub renders | `https://x-cmd.com/draw?type=<type>&d=<payload>` |
 
 Emoji costs: a glyph is **two cells wide** (and not consistently), so it only
@@ -45,20 +45,32 @@ and exact values → textchart). A structure chart asks "who connects to whom"
 (needs only shape and hierarchy → box-drawing characters, no scale). Never mix
 the two in one picture. See [diagrams](references/diagrams.md).
 
+## You do not need the CLI to draw
+
+**You can draw the chart yourself** — you have the rules, and the output is
+text. Read the form you need, pick the shape that fits the data, print the
+characters.
+
+The CLI is for the other case: the same chart every time, or numbers that come
+from a pipeline.
+
 ## The commands
 
 ```console
-$ textchart bar      spec.json    # one subcommand per form
-$ textchart line     spec.json
-$ textchart heatmap  spec.json
-$ textchart render   spec.json    # the shape named in the document
+$ textchart apply   spec.json    # the shape named in the document
+$ textchart bar      --item dev=10192 --item test=12841   # flags, no file
+$ textchart heatmap  --row "12-17=0,1,2" --row "18-24=3,2,1"
 $ textchart validate spec.json
 $ textchart kinds
 ```
 
-Flags: `--mode block|emoji`, `--width N`, `--height N`, `--cell` (the bar
-glyphs only, for a table cell), `--mini` (the shape only), `--with-source`
-(the chart plus the document), `--no-legend`.
+Two paths: `apply` reads a document (`--type` draws another shape from it); a
+form subcommand takes the data as flags, which is what a script wants. Every
+form has its own data flags — `--item`, `--row`, `--series`, `--point`, `--task`.
+
+Flags: `--mode block|emoji`, `--width N`, `--height N`, `--title TEXT`, `--max N`,
+`--cell` (the bar glyphs only, for a table cell), `--mini` (the shape only),
+`--with-source` (the chart plus the document), `--no-legend`.
 
 Install: `cargo install textchart` — one binary, no runtime dependencies.
 

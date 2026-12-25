@@ -14,9 +14,10 @@
 //! - **color is never the only encoding.** Every glyph set comes with a
 //!   legend, and state shapes carry a symbol as well as a shade.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub mod cli;
 pub mod line;
 pub mod render;
 
@@ -40,95 +41,116 @@ pub const KINDS: &[&str] = &[
     "quadrant",
 ];
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Spec {
     /// The spec version. Defaults to `textchart/v1` when absent.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub spec: Option<String>,
     /// The shape. Same name draw uses for the charts it shares with us.
     /// It may be left out when the subcommand says which shape to draw.
     #[serde(rename = "type", default)]
     pub kind: String,
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
 
     // --- single-series data: bar, stacked, bullet, diverging, funnel ---
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<Vec<Labeled>>,
     /// Series names for the multi-series forms; also the x axis of a line.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub labels: Option<Vec<String>>,
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub series: Option<Vec<Series>>,
     /// Scatter points as `[x, y]` pairs.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub points: Option<Vec<Vec<f64>>>,
     /// Row-shaped forms: heatmap, pictogram, boxplot, bullet.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<Row>>,
     /// Column headers of a matrix.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub cols: Option<Vec<String>>,
     /// Matrix cells, row-major.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub cells: Option<Vec<Vec<Cell>>>,
     /// Gantt tasks.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub tasks: Option<Vec<Task>>,
     /// Quadrant items: where they sit and how big they are.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<QuadItem>>,
     /// The names of the four quadrants.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<Group>>,
     /// Gantt scale header.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub scale: Option<Vec<String>>,
 
     // --- options ---
     /// Upper bound of the value axis. Defaults to the largest value.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub max: Option<f64>,
     /// What the bars are measured against: "max" (the largest value, the
     /// default) or "total" (the sum, so a bar is the share of the whole).
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub basis: Option<String>,
     /// How much one pictogram glyph stands for.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub unit: Option<f64>,
     /// How many shades a heatmap has.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub levels: Option<usize>,
     /// Width of the drawn area, in cells. For a quadrant it is the number of
     /// columns of the grid.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub width: Option<usize>,
     /// Height of the drawn area, in rows. For a quadrant it is the number of
     /// rows of the grid.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub height: Option<usize>,
     /// Which glyph set to draw with.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub mode: Option<String>,
     /// Whether to print the legend.
     #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub legend: Option<bool>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Labeled {
     pub label: String,
     pub value: f64,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Series {
     #[serde(default)]
     pub name: Option<String>,
     pub values: Vec<f64>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Row {
     pub label: String,
     #[serde(default)]
@@ -152,7 +174,7 @@ pub struct Row {
 }
 
 /// One item on a quadrant chart.
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct QuadItem {
     /// What the item is called.
     #[serde(alias = "label")]
@@ -166,13 +188,13 @@ pub struct QuadItem {
     pub value: Option<f64>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Group {
     #[serde(alias = "label")]
     pub name: String,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Task {
     pub label: String,
     /// Where the task starts, counted in scale units.
@@ -185,11 +207,17 @@ pub struct Task {
     pub tentative: bool,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum Cell {
     Text(String),
     Num(f64),
+}
+
+impl Default for Cell {
+    fn default() -> Self {
+        Cell::Text(String::new())
+    }
 }
 
 impl Cell {
